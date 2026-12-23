@@ -25,7 +25,7 @@ WORD_NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "sev
             "nine": 9, "ten": 10, "half an": 0.5, "an": 1, "a": 1}
 
 FLIGHT_RE = re.compile(r"\b([A-Z][A-Z0-9]|[0-9][A-Z])\s?-?\s?(\d{1,4})\b")
-POLICY_RE = re.compile(r"\bPOL\s?-?(\d{1,5})\b", re.I)
+POLICY_RE = re.compile(r"\bPOL\s?-?(\d{1,6})\b", re.I)
 MONTHS = r"(jan(?:uary)?|dec(?:ember)?)"
 DATE_RE = re.compile(rf"\b(?:{MONTHS}\s+(\d{{1,2}})|(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?{MONTHS})\b"
                      r"|\b(201[45])-(\d{2})-(\d{2})\b", re.I)
@@ -126,6 +126,8 @@ class TripShield:
             return None
         pid = f"POL{int(m.group(1)):05d}"
         p = self.data.policy(pid)
+        if p:
+            pid = p["policy_id"]
         if not p:
             return self._out("policy_lookup", f"I couldn't find policy {pid} in our payout records. Please check "
                              "the number on your confirmation email, or contact customer support.",

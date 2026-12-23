@@ -1,0 +1,314 @@
+{
+  "properties": {
+    "description": "Flight Delay Insurance: Bronze -> Silver -> Gold on Azure Databricks",
+    "activities": [
+      {
+        "name": "01 Setup",
+        "type": "DatabricksNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookPath": {
+            "value": "@concat(pipeline().parameters.notebook_folder, '/01_setup')",
+            "type": "Expression"
+          },
+          "baseParameters": {
+            "catalog": {
+              "value": "@pipeline().parameters.catalog",
+              "type": "Expression"
+            },
+            "load_step": {
+              "value": "@pipeline().parameters.load_step",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "<YOUR_AZURE_DATABRICKS_CONNECTION_ID>"
+        }
+      },
+      {
+        "name": "02 Bronze Autoloader",
+        "type": "DatabricksNotebook",
+        "dependsOn": [
+          {
+            "activity": "01 Setup",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookPath": {
+            "value": "@concat(pipeline().parameters.notebook_folder, '/02_bronze_autoloader')",
+            "type": "Expression"
+          },
+          "baseParameters": {
+            "catalog": {
+              "value": "@pipeline().parameters.catalog",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "<YOUR_AZURE_DATABRICKS_CONNECTION_ID>"
+        }
+      },
+      {
+        "name": "03 Silver Reference",
+        "type": "DatabricksNotebook",
+        "dependsOn": [
+          {
+            "activity": "02 Bronze Autoloader",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookPath": {
+            "value": "@concat(pipeline().parameters.notebook_folder, '/03_silver_reference')",
+            "type": "Expression"
+          },
+          "baseParameters": {
+            "catalog": {
+              "value": "@pipeline().parameters.catalog",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "<YOUR_AZURE_DATABRICKS_CONNECTION_ID>"
+        }
+      },
+      {
+        "name": "04 Silver Plans Scd2",
+        "type": "DatabricksNotebook",
+        "dependsOn": [
+          {
+            "activity": "02 Bronze Autoloader",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookPath": {
+            "value": "@concat(pipeline().parameters.notebook_folder, '/04_silver_plans_scd2')",
+            "type": "Expression"
+          },
+          "baseParameters": {
+            "catalog": {
+              "value": "@pipeline().parameters.catalog",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "<YOUR_AZURE_DATABRICKS_CONNECTION_ID>"
+        }
+      },
+      {
+        "name": "05 Silver Policies Incremental",
+        "type": "DatabricksNotebook",
+        "dependsOn": [
+          {
+            "activity": "03 Silver Reference",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          },
+          {
+            "activity": "04 Silver Plans Scd2",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookPath": {
+            "value": "@concat(pipeline().parameters.notebook_folder, '/05_silver_policies_incremental')",
+            "type": "Expression"
+          },
+          "baseParameters": {
+            "catalog": {
+              "value": "@pipeline().parameters.catalog",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "<YOUR_AZURE_DATABRICKS_CONNECTION_ID>"
+        }
+      },
+      {
+        "name": "06 Silver Payouts",
+        "type": "DatabricksNotebook",
+        "dependsOn": [
+          {
+            "activity": "02 Bronze Autoloader",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookPath": {
+            "value": "@concat(pipeline().parameters.notebook_folder, '/06_silver_payouts')",
+            "type": "Expression"
+          },
+          "baseParameters": {
+            "catalog": {
+              "value": "@pipeline().parameters.catalog",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "<YOUR_AZURE_DATABRICKS_CONNECTION_ID>"
+        }
+      },
+      {
+        "name": "07 Gold Business Tables",
+        "type": "DatabricksNotebook",
+        "dependsOn": [
+          {
+            "activity": "05 Silver Policies Incremental",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          },
+          {
+            "activity": "06 Silver Payouts",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookPath": {
+            "value": "@concat(pipeline().parameters.notebook_folder, '/07_gold_business_tables')",
+            "type": "Expression"
+          },
+          "baseParameters": {
+            "catalog": {
+              "value": "@pipeline().parameters.catalog",
+              "type": "Expression"
+            },
+            "scenario_threshold": {
+              "value": "@pipeline().parameters.scenario_threshold",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "<YOUR_AZURE_DATABRICKS_CONNECTION_ID>"
+        }
+      },
+      {
+        "name": "08 Validation",
+        "type": "DatabricksNotebook",
+        "dependsOn": [
+          {
+            "activity": "07 Gold Business Tables",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookPath": {
+            "value": "@concat(pipeline().parameters.notebook_folder, '/08_validation')",
+            "type": "Expression"
+          },
+          "baseParameters": {
+            "catalog": {
+              "value": "@pipeline().parameters.catalog",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "<YOUR_AZURE_DATABRICKS_CONNECTION_ID>"
+        }
+      }
+    ],
+    "parameters": {
+      "catalog": {
+        "type": "string",
+        "defaultValue": "flight_insurance"
+      },
+      "load_step": {
+        "type": "string",
+        "defaultValue": "initial"
+      },
+      "scenario_threshold": {
+        "type": "string",
+        "defaultValue": "120"
+      },
+      "notebook_folder": {
+        "type": "string",
+        "defaultValue": "/Workspace/Users/<you@company.com>/flight-delay-insurance-capstone/payout-platform/notebooks"
+      }
+    },
+    "annotations": [
+      "capstone",
+      "flight-delay-insurance"
+    ]
+  }
+}

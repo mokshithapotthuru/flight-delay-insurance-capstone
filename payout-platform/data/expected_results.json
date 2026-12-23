@@ -1,0 +1,50 @@
+{
+  "source": "stand-in",
+  "seed": 42,
+  "rows": {
+    "flights": 1500,
+    "policies_batch1": 5111,
+    "policies_batch2": 3049,
+    "payouts": 1306,
+    "exchange_rates": 186,
+    "plans_batch1": 3,
+    "plans_batch2": 3
+  },
+  "policies": {
+    "raw_rows": 8160,
+    "unique_policies": 8000,
+    "duplicate_rows": 160,
+    "unique_in_batch1": 5031,
+    "new_in_batch2": 2969,
+    "batch2_updates_of_batch1": 35
+  },
+  "nulls_unique_policies": {
+    "premium": 164,
+    "currency": 120,
+    "status": 84,
+    "customer_id": 40
+  },
+  "bought_after_flight": 80,
+  "cancelled_status": 238,
+  "eligible_policies": 1283,
+  "eligible_by_plan": {
+    "PL01": 431,
+    "PL02": 427,
+    "PL03": 425
+  },
+  "reconciliation": {
+    "eligible_not_paid": 36,
+    "paid_not_eligible": 38,
+    "paid_twice": 21
+  },
+  "flights": {
+    "cancelled": 100,
+    "delay_180": 118,
+    "delay_120": 96,
+    "normal": 1186
+  },
+  "scd2": {
+    "plan_versions": 4,
+    "rule_change": "2015-01-10"
+  }
+}

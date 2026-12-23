@@ -39,6 +39,8 @@ class DataTools:
         self.flights = _read(config.FLIGHTS_CSV)
         self.plans = _read(config.PLANS_CSV)
         self.gold = {r["policy_id"].upper(): r for r in _read(config.GOLD_CSV)}
+        # look up by number so POL00002 and POL000002 (data project format) both work
+        self.gold_by_num = {int(re.sub(r"\D", "", k)): r for k, r in self.gold.items() if re.search(r"\d", k)}
         self.rates = {(r["rate_date"], r["currency"]): float(r["rate_to_inr"]) for r in _read(config.RATES_CSV)}
         self.rate_dates = sorted({k[0] for k in self.rates})
 
@@ -171,4 +173,7 @@ class DataTools:
 
     # ---------- Gold payout table ----------
     def policy(self, policy_id: str) -> Optional[Dict[str, str]]:
-        return self.gold.get(policy_id.upper())
+        row = self.gold.get(policy_id.upper())
+        if row is None and re.search(r"\d", policy_id):
+            row = self.gold_by_num.get(int(re.sub(r"\D", "", policy_id)))
+        return row

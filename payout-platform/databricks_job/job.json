@@ -1,0 +1,152 @@
+{
+  "name": "flight-delay-insurance-pipeline",
+  "description": "Bronze -> Silver -> Gold. Same order as the Fabric pipeline. Runs on serverless compute. Notebook paths point to the Git folder cloned in the workspace: replace <you@company.com>.",
+  "parameters": [
+    {
+      "name": "catalog",
+      "default": "flight_insurance"
+    },
+    {
+      "name": "load_step",
+      "default": "initial"
+    },
+    {
+      "name": "scenario_threshold",
+      "default": "120"
+    }
+  ],
+  "tasks": [
+    {
+      "task_key": "01_setup",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/<you@company.com>/flight-delay-insurance-capstone/payout-platform/notebooks/01_setup",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "catalog": "{{job.parameters.catalog}}",
+          "load_step": "{{job.parameters.load_step}}"
+        }
+      },
+      "timeout_seconds": 3600
+    },
+    {
+      "task_key": "02_bronze_autoloader",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/<you@company.com>/flight-delay-insurance-capstone/payout-platform/notebooks/02_bronze_autoloader",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "catalog": "{{job.parameters.catalog}}"
+        }
+      },
+      "timeout_seconds": 3600,
+      "depends_on": [
+        {
+          "task_key": "01_setup"
+        }
+      ]
+    },
+    {
+      "task_key": "03_silver_reference",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/<you@company.com>/flight-delay-insurance-capstone/payout-platform/notebooks/03_silver_reference",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "catalog": "{{job.parameters.catalog}}"
+        }
+      },
+      "timeout_seconds": 3600,
+      "depends_on": [
+        {
+          "task_key": "02_bronze_autoloader"
+        }
+      ]
+    },
+    {
+      "task_key": "04_silver_plans_scd2",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/<you@company.com>/flight-delay-insurance-capstone/payout-platform/notebooks/04_silver_plans_scd2",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "catalog": "{{job.parameters.catalog}}"
+        }
+      },
+      "timeout_seconds": 3600,
+      "depends_on": [
+        {
+          "task_key": "02_bronze_autoloader"
+        }
+      ]
+    },
+    {
+      "task_key": "05_silver_policies_incremental",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/<you@company.com>/flight-delay-insurance-capstone/payout-platform/notebooks/05_silver_policies_incremental",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "catalog": "{{job.parameters.catalog}}"
+        }
+      },
+      "timeout_seconds": 3600,
+      "depends_on": [
+        {
+          "task_key": "03_silver_reference"
+        },
+        {
+          "task_key": "04_silver_plans_scd2"
+        }
+      ]
+    },
+    {
+      "task_key": "06_silver_payouts",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/<you@company.com>/flight-delay-insurance-capstone/payout-platform/notebooks/06_silver_payouts",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "catalog": "{{job.parameters.catalog}}"
+        }
+      },
+      "timeout_seconds": 3600,
+      "depends_on": [
+        {
+          "task_key": "02_bronze_autoloader"
+        }
+      ]
+    },
+    {
+      "task_key": "07_gold_business_tables",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/<you@company.com>/flight-delay-insurance-capstone/payout-platform/notebooks/07_gold_business_tables",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "catalog": "{{job.parameters.catalog}}",
+          "scenario_threshold": "{{job.parameters.scenario_threshold}}"
+        }
+      },
+      "timeout_seconds": 3600,
+      "depends_on": [
+        {
+          "task_key": "05_silver_policies_incremental"
+        },
+        {
+          "task_key": "06_silver_payouts"
+        }
+      ]
+    },
+    {
+      "task_key": "08_validation",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/<you@company.com>/flight-delay-insurance-capstone/payout-platform/notebooks/08_validation",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "catalog": "{{job.parameters.catalog}}"
+        }
+      },
+      "timeout_seconds": 3600,
+      "depends_on": [
+        {
+          "task_key": "07_gold_business_tables"
+        }
+      ]
+    }
+  ],
+  "max_concurrent_runs": 1
+}

@@ -1,0 +1,4 @@
+plan_id,plan_name,threshold_minutes,payout_amount_usd,last_updated
+PL01,BASIC,180,40,2014-12-01
+PL02,STANDARD,180,60,2014-12-01
+PL03,PREMIUM,120,100,2014-12-01
