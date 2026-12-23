@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TripShield Help Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f1ea;          /* warm paper */
+    --surface: #ffffff;
+    --surface-2: #faf8f3;
+    --ink: #14202e;         /* deep navy ink */
+    --ink-2: #44505e;
+    --muted: #7a838d;
+    --line: #e4ded2;
+    --navy: #0f2a44;
+    --navy-2: #173a5c;
+    --brass: #b08a4a;       /* accent */
+    --brass-soft: #f3ead9;
+    --ok: #2f6b4f;  --ok-soft: #e6f0ea;
+    --no: #8a4b2a;  --no-soft: #f6ebe3;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(20,32,46,.05), 0 8px 24px -12px rgba(20,32,46,.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#0d141c; --surface:#131c26; --surface-2:#18222e; --ink:#e9edf1; --ink-2:#b7c0ca; --muted:#8994a0;
+      --line:#243140; --navy:#0a1622; --navy-2:#13263a; --brass:#cfa868; --brass-soft:#2a2418;
+      --ok:#7cc4a0; --ok-soft:#13261d; --no:#e0a37f; --no-soft:#2b1c14;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:#0d141c; --surface:#131c26; --surface-2:#18222e; --ink:#e9edf1; --ink-2:#b7c0ca; --muted:#8994a0;
+    --line:#243140; --navy:#0a1622; --navy-2:#13263a; --brass:#cfa868; --brass-soft:#2a2418;
+    --ok:#7cc4a0; --ok-soft:#13261d; --no:#e0a37f; --no-soft:#2b1c14;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; }
+
+  /* ---------- top bar ---------- */
+  .topbar { background: var(--navy); color: #f4f1ea; }
+  .topbar-inner { max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 14px; }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
+  .brand svg { width: 30px; height: 30px; flex: none; }
+  .brand b { font: 600 20px/1 var(--serif); letter-spacing: .2px; }
+  .brand small { display: block; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #c9b48d; margin-top: 3px; }
+  .topbar nav { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+  .topbar nav a, .topbar nav button { color: #d9dee4; text-decoration: none; font-size: 13.5px; padding: 7px 12px; border-radius: 8px; background: none; border: 0; cursor: pointer; }
+  .topbar nav a:hover, .topbar nav button:hover { background: rgba(255,255,255,.07); color: #fff; }
+  .topbar nav .pill { border: 1px solid rgba(201,180,141,.5); color: #ecdcbc; }
+
+  /* ---------- layout ---------- */
+  .shell { max-width: 1240px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; height: calc(100vh - 60px); }
+  .rail { overflow: auto; padding-right: 4px; }
+  .rail h3 { font: 600 11.5px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 4px 2px 12px; }
+
+  .plans { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px; margin-bottom: 22px; box-shadow: var(--shadow); }
+  .plan { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 12px; border-radius: 10px; }
+  .plan + .plan { border-top: 1px dashed var(--line); border-radius: 0; }
+  .plan .n { font: 600 15px/1.3 var(--serif); }
+  .plan .p { font-weight: 600; color: var(--navy-2); text-align: right; }
+  :root[data-theme="dark"] .plan .p { color: var(--brass); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plan .p { color: var(--brass); } }
+  .plan .inr { grid-column: 2; grid-row: 2; text-align: right; font-size: 12.5px; color: var(--muted); }
+  .plan .t { grid-row: 2; grid-column: 1; font-size: 12.5px; color: var(--muted); }
+  .plan .per { grid-column: 1 / -1; font-size: 11.5px; color: var(--brass); letter-spacing: .01em; }
+
+  details.topic { border-bottom: 1px solid var(--line); }
+  details.topic summary { list-style: none; cursor: pointer; padding: 11px 2px; display: flex; justify-content: space-between; align-items: center; font-weight: 500; font-size: 14px; }
+  details.topic summary::-webkit-details-marker { display: none; }
+  details.topic summary::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); transition: transform .2s; margin-right: 4px; }
+  details.topic[open] summary::after { transform: rotate(-135deg); }
+  details.topic .q { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 7px 10px 7px 12px; margin: 0 0 2px; border-left: 2px solid var(--line); color: var(--ink-2); font-size: 13.5px; line-height: 1.45; cursor: pointer; }
+  details.topic .q:hover { border-left-color: var(--brass); color: var(--ink); background: var(--surface-2); }
+  details.topic div { padding-bottom: 10px; }
+
+  /* ---------- conversation ---------- */
+  .desk { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .desk-head { padding: 16px 24px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; }
+  .agent { width: 36px; height: 36px; border-radius: 50%; background: var(--brass-soft); display: grid; place-items: center; flex: none; }
+  .agent svg { width: 18px; height: 18px; }
+  .desk-head .who b { display: block; font-weight: 600; font-size: 14.5px; }
+  .desk-head .who span { font-size: 12.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+  .desk-head .who span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3e9a6c; }
+  .desk-head .reset { margin-left: auto; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+  .desk-head .reset:hover { border-color: var(--brass); color: var(--ink); }
+
+  #log { flex: 1; overflow: auto; padding: 28px 28px 12px; scroll-behavior: smooth; }
+  .welcome { max-width: 640px; margin: 8px auto 28px; text-align: center; }
+  .welcome h1 { font: 600 30px/1.2 var(--serif); margin: 0 0 8px; letter-spacing: -.2px; }
+  .welcome p { color: var(--ink-2); margin: 0 auto 22px; max-width: 520px; }
+  .starters { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; text-align: left; }
+  .starter { text-align: left; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; cursor: pointer; transition: border-color .15s, transform .15s; }
+  .starter:hover { border-color: var(--brass); transform: translateY(-1px); }
+  .starter b { display: block; font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+  .starter span { font-size: 13px; color: var(--muted); }
+
+  .row { display: flex; margin: 0 0 18px; }
+  .row.me { justify-content: flex-end; }
+  .bubble-me { background: var(--navy); color: #f4f1ea; padding: 10px 16px; border-radius: 16px 16px 4px 16px; max-width: 72%; white-space: pre-wrap; }
+  .reply { max-width: 82%; }
+  .reply .by { font-size: 12px; color: var(--muted); margin: 0 0 6px 2px; letter-spacing: .02em; }
+  .card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px 16px 16px 16px; padding: 14px 18px; }
+  .card p { margin: 0 0 8px; }
+  .card p:last-child { margin-bottom: 0; }
+  .card p.note { font-size: 13px; color: var(--muted); }
+  .card ul { list-style: none; padding: 0; margin: 4px 0 10px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+  .card li { padding: 9px 12px; font-size: 14px; display: flex; gap: 10px; align-items: baseline; }
+  .card li + li { border-top: 1px solid var(--line); }
+  .card li .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--muted); transform: translateY(-1px); }
+  .card li.yes .dot { background: var(--ok); }
+  .card li.no .dot { background: var(--no); }
+  .verdict { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+  .verdict.yes { background: var(--ok-soft); color: var(--ok); }
+  .verdict.no { background: var(--no-soft); color: var(--no); }
+  .card.soft { background: var(--brass-soft); border-color: transparent; }
+  .refs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .ref { font-size: 12px; color: var(--ink-2); border: 1px solid var(--line); background: var(--surface); padding: 3px 9px; border-radius: 999px; }
+  .ref::before { content: "§ "; color: var(--brass); font-weight: 600; }
+
+  .typing { display: inline-flex; gap: 4px; padding: 14px 18px; }
+  .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: blink 1.2s infinite; }
+  .typing i:nth-child(2) { animation-delay: .2s; } .typing i:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+
+  .composer { border-top: 1px solid var(--line); padding: 14px 20px 16px; background: var(--surface); }
+  .composer form { display: flex; gap: 10px; align-items: center; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 6px 6px 6px 16px; transition: border-color .15s; }
+  .composer form:focus-within { border-color: var(--brass); }
+  .composer input { flex: 1; border: 0; outline: 0; background: transparent; font: inherit; color: var(--ink); padding: 8px 0; min-width: 0; }
+  .composer button { background: var(--navy); color: #fff; border: 0; border-radius: 10px; width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer; flex: none; }
+  .composer button:disabled { opacity: .5; cursor: default; }
+  .composer button svg { width: 18px; height: 18px; }
+  .hint { font-size: 12px; color: var(--muted); margin: 8px 4px 0; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  @media (min-width: 901px) { body { overflow: hidden; } .shell { height: calc(100vh - 58px); } }
+
+  /* ---------- small screens ---------- */
+  .rail-toggle { display: none; }
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: 1fr; padding: 12px 16px; height: auto; min-height: calc(100vh - 60px); }
+    .rail { display: none; }
+    .rail.open { display: block; }
+    .rail-toggle { display: inline-block; }
+    .desk { height: calc(100vh - 100px); }
+    .starters { grid-template-columns: 1fr; }
+    .reply, .bubble-me { max-width: 92%; }
+    #log { padding: 20px 16px 8px; }
+    .topbar nav a { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 4.5 6.8v8.1c0 7.1 4.8 12.6 11.5 14.6 6.7-2 11.5-7.5 11.5-14.6V6.8L16 2.5Z" fill="#c9b48d"/><path d="M16 5.6 7.4 8.9v6c0 5.6 3.6 10 8.6 11.7V5.6Z" fill="#0f2a44" opacity=".22"/><path d="m9.5 16.8 9.8-5.3 2.9.4-3.8 3.5 3.3 3.9-1.3.6-3.6-2.6-3.4 1.8-.3 2-1 .5-.6-2.6-2-2.2Z" fill="#0f2a44"/></svg>
+      <span><b>TripShield</b><small>Flight Delay Cover</small></span>
+    </a>
+    <nav>
+      <button class="rail-toggle" id="railToggle" type="button">Topics</button>
+      <a href="#" data-ask="Compare the Basic, Standard and Premium plans.">Plans</a>
+      <a href="#" data-ask="How soon will I receive the money after a qualifying delay?">Payouts</a>
+      <a href="#" class="pill" data-fill="What's the payout status of policy POL">Check my policy</a>
+    </nav>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="rail" id="rail">
+    <h3>Our plans</h3>
+    <div class="plans" id="plans"></div>
+    <h3>Common questions</h3>
+    <div id="topics"></div>
+  </aside>
+
+  <section class="desk" aria-label="Conversation">
+    <div class="desk-head">
+      <div class="agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.5 5.6v5.6c0 4.7 3.2 8.4 7.5 9.9 4.3-1.5 7.5-5.2 7.5-9.9V5.6L12 2.8Z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg></div>
+      <div class="who"><b>TripShield Policy Desk</b><span>Answers from your policy wording</span></div>
+      <button class="reset" id="reset" type="button">New conversation</button>
+    </div>
+
+    <div id="log" aria-live="polite"></div>
+
+    <div class="composer">
+      <form id="f">
+        <input id="q" placeholder="Ask about your cover, a delay, a flight or your policy number" autocomplete="off" maxlength="1000" aria-label="Your question">
+        <button id="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <div class="hint"><span>Tip: mention your plan, the length of the delay, or your policy number for a precise answer.</span><span id="kb"></span></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const log = document.getElementById('log'), q = document.getElementById('q'), send = document.getElementById('send');
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const time = () => new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+
+const STARTERS = [
+  ['Check a delay', 'Does a 3-hour delay qualify on my plan?', "My flight left 3 hours late and I'm on the Standard plan. Will I get a payout?"],
+  ['Look up a flight', 'See the recorded delay for a January 2015 flight', 'Was flight UA 1962 on 3 January late enough for a Premium payout?'],
+  ['Explain my payout', 'Status, reason and amount in rupees', "Why didn't my policy POL00002 pay out? The flight was almost 3 hours late."],
+  ["What's not covered", 'Hotels, baggage, late purchases and more', 'Will you reimburse my hotel and meals while I wait for a delayed flight?'],
+];
+
+function welcome() {
+  log.innerHTML = '';
+  const w = el('div', 'welcome');
+  w.append(el('h1', null, 'How can we help with your trip?'),
+           el('p', null, 'Ask about your flight delay cover in your own words. Every answer comes from our policy wording, with the section it is based on.'));
+  const grid = el('div', 'starters');
+  STARTERS.forEach(([t, s, ask]) => { const b = el('button', 'starter'); b.type = 'button'; b.append(el('b', null, t), el('span', null, s)); b.onclick = () => go(ask); grid.append(b); });
+  w.append(grid); log.append(w);
+}
+
+function renderAnswer(card, text) {
+  text = text.replace(/\n*\s*Source:[^\n]*$/s, '').trim();
+  const first = text.match(/^(Yes|No)\.\s*/);
+  if (first) { card.append(el('span', 'verdict ' + (first[1] === 'Yes' ? 'yes' : 'no'), first[1] === 'Yes' ? 'Qualifies' : 'Does not qualify')); text = text.slice(first[0].length); }
+  let list = null;
+  text.split('\n').forEach(line => {
+    line = line.trim();
+    if (!line) { list = null; return; }
+    if (line.startsWith('- ')) {
+      if (!list) { list = el('ul'); card.append(list); }
+      const body = line.slice(2), li = el('li', /does not qualify/.test(body) ? 'no' : /qualifies|pays/.test(body) ? 'yes' : '');
+      li.append(el('span', 'dot'), el('span', null, body)); list.append(li); return;
+    }
+    list = null;
+    card.append(el('p', /^Note:|^This applies|^This comes|^Rupee amounts|^Your actual payout|^We use the rate/.test(line) ? 'note' : null, line));
+  });
+}
+
+function addMe(text) { const r = el('div', 'row me'); r.append(el('div', 'bubble-me', text)); log.append(r); log.scrollTop = log.scrollHeight; }
+function addReply(res) {
+  const r = el('div', 'row'), wrap = el('div', 'reply'), card = el('div', 'card' + (res.declined ? ' soft' : ''));
+  wrap.append(el('div', 'by', 'TripShield · ' + time()));
+  renderAnswer(card, res.answer);
+  if (res.sources && res.sources.length) {
+    const refs = el('div', 'refs');
+    res.sources.forEach(s => refs.append(el('span', 'ref', s.replace(', section ', ' ').replace(/^(\w+ ?\w*) Process and Currency/, '$1 & Currency'))));
+    card.append(refs);
+  }
+  card.dataset.route = res.intent;
+  wrap.append(card); r.append(wrap); log.append(r); log.scrollTop = log.scrollHeight;
+}
+
+async function go(text) {
+  text = (text || '').trim();
+  if (!text || send.disabled) return;
+  if (log.querySelector('.welcome')) log.innerHTML = '';
+  addMe(text); q.value = ''; send.disabled = true;
+  const t = el('div', 'row'); const ty = el('div', 'card typing'); ty.append(el('i'), el('i'), el('i')); t.append(ty); log.append(t); log.scrollTop = log.scrollHeight;
+  try {
+    const [r] = await Promise.all([fetch('/api/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: text})}), new Promise(ok => setTimeout(ok, 450))]);
+    const j = await r.json(); t.remove();
+    addReply(j.error ? {answer: 'Sorry, something went wrong on our side. Please try again.', declined: true} : j);
+  } catch (e) { t.remove(); addReply({answer: 'We could not reach the policy desk. Please check your connection and try again.', declined: true}); }
+  send.disabled = false; q.focus();
+}
+
+document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); go(q.value); });
+document.getElementById('reset').onclick = welcome;
+document.getElementById('railToggle').onclick = () => document.getElementById('rail').classList.toggle('open');
+document.querySelectorAll('[data-ask]').forEach(a => a.onclick = e => { e.preventDefault(); go(a.dataset.ask); });
+document.querySelectorAll('[data-fill]').forEach(a => a.onclick = e => { e.preventDefault(); q.value = a.dataset.fill; q.focus(); });
+
+fetch('/api/info').then(r => r.json()).then(j => {
+  const plans = document.getElementById('plans');
+  j.plans.forEach(p => {
+    const d = el('div', 'plan');
+    d.append(el('span', 'n', p.name), el('span', 'p', p.payout + ' USD'),
+             el('span', 'inr', '≈ ₹' + p.inr.toLocaleString('en-IN')),
+             el('span', 't', `Pays when ${p.threshold / 60}+ hours late`));
+    if (p.period) d.append(el('span', 'per', p.period.charAt(0).toUpperCase() + p.period.slice(1)));
+    plans.append(d);
+  });
+  const groups = {};
+  j.examples.forEach(x => (groups[x.group === 'Outside our policy' ? 'Other questions' : x.group] ||= []).push(x.question));
+  const topics = document.getElementById('topics');
+  Object.entries(groups).forEach(([g, qs], i) => {
+    const d = el('details', 'topic'); if (i === 0) d.open = true;
+    d.append(el('summary', null, g));
+    const box = el('div');
+    qs.forEach(t => { const b = el('button', 'q', t); b.type = 'button'; b.onclick = () => go(t); box.append(b); });
+    d.append(box); topics.append(d);
+  });
+  document.getElementById('kb').textContent = `Policy library: 4 documents · ${j.sections} sections`;
+});
+welcome();
+</script>
+</body>
+</html>
