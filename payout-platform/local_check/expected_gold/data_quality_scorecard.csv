@@ -1,0 +1,11 @@
+metric,value
+raw_rows,8160
+unique_policies,8000
+duplicate_rows,160
+null_premium,164
+null_currency,120
+null_status,84
+null_customer_id,40
+bought_after_flight,80
+unparsed_dates,0
+date_formats_seen,3

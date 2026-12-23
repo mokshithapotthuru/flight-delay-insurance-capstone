@@ -1,0 +1,5 @@
+plan_id,plan_name,threshold,payout_usd,valid_from,valid_to,is_current
+PL01,BASIC,180,40.0,2014-12-01,9999-12-31,True
+PL02,STANDARD,180,60.0,2014-12-01,2015-01-09,False
+PL03,PREMIUM,120,100.0,2014-12-01,9999-12-31,True
+PL02,STANDARD,120,60.0,2015-01-10,9999-12-31,True
