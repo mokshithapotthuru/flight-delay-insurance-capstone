@@ -1,7 +1,7 @@
 # Payout Process and Currency
 
 ## 3.1 No claim form needed
-Payouts are automatic. You do not need to file a claim. After the flight date, the payout platform matches your policy to the official flight record and checks the eligibility rules.
+Payouts are automatic. You do not need to file a claim or send any documents, receipts or proof. After the flight date, the payout platform matches your policy to the official flight record and checks the eligibility rules.
 
 ## 3.2 How long payment takes
 An eligible payout is normally paid within 7 days after the flight date. If the flight record needs manual review, payment can take up to 30 days. Payout turnaround is measured as the number of days between the flight date and the paid date.

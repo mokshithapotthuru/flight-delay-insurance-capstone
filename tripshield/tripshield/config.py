@@ -12,6 +12,11 @@ PLANS_CSV = DATA_DIR / "plans_history.csv"
 GOLD_CSV = DATA_DIR / "gold_payout_sample.csv"
 RATES_CSV = DATA_DIR / "exchange_rates.csv"
 
+# Live data. Exchange rates: on by default (falls back to data/exchange_rates.csv when offline).
+LIVE_RATES = os.getenv("TRIPSHIELD_LIVE_RATES", "1") != "0"
+# Live flight status (optional): a free key from https://aviationstack.com switches it on.
+AVIATIONSTACK_API_KEY = os.getenv("AVIATIONSTACK_API_KEY", "")
+
 # Retrieval
 TOP_K = 3
 # Share of the question's important words that must appear in the best section.

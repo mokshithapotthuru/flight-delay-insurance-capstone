@@ -4,7 +4,10 @@ Locally these read CSV files in data/. On Databricks, point them at the Silver/G
 Delta tables instead (see databricks/tripshield_rag_databricks.py).
 """
 import csv
+import json
 import re
+import time
+import urllib.request
 from collections import defaultdict
 from datetime import date, timedelta
 from typing import Dict, List, Optional
@@ -45,8 +48,40 @@ class DataTools:
         self.rate_dates = sorted({k[0] for k in self.rates})
 
     # ---------- currency ----------
+    # Live rates: today's official reference rates, refreshed at most once an hour.
+    # Order: European Central Bank (Frankfurter) -> ExchangeRate-API -> the stored daily table.
+    _live_checked = 0.0
+    live_source = None
+
+    def _refresh_live(self):
+        if not config.LIVE_RATES or time.time() - self._live_checked < 3600:
+            return
+        self._live_checked = time.time()
+        sources = [
+            ("European Central Bank", "https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR,EUR",
+             lambda j: (j["date"], j["rates"]["INR"], j["rates"]["EUR"])),
+            ("ExchangeRate-API", "https://open.er-api.com/v6/latest/USD",
+             lambda j: (time.strftime("%Y-%m-%d", time.gmtime(j["time_last_update_unix"])),
+                        j["rates"]["INR"], j["rates"]["EUR"])),
+        ]
+        for name, url, parse in sources:
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "tripshield"})
+                with urllib.request.urlopen(req, timeout=6) as r:
+                    day, inr_per_usd, eur_per_usd = parse(json.load(r))
+                self.rates.update({(day, "USD"): float(inr_per_usd), (day, "EUR"): float(inr_per_usd) / float(eur_per_usd),
+                                   (day, "INR"): 1.0})
+                if day not in self.rate_dates:
+                    self.rate_dates = sorted(self.rate_dates + [day])
+                self.live_date, self.live_source = day, name
+                return
+            except Exception:
+                continue  # offline or service down: try the next one, then fall back to the table
+
     def rate_date_for(self, on: Optional[date] = None) -> Optional[str]:
-        """Closest rate date on or before `on` (latest available if `on` is None or out of range)."""
+        """Closest rate date on or before `on`; with no date, today's live rate (or the latest stored one)."""
+        if on is None:
+            self._refresh_live()
         if not self.rate_dates:
             return None
         if on is None:
@@ -72,7 +107,35 @@ class DataTools:
         rd = self.rate_date_for(on)
         if not rd:
             return ""
+        if self.live_source and rd == getattr(self, "live_date", None):
+            return (f"Rupee amounts use today's live rate from the {self.live_source} "
+                    f"({_nice(rd)}): ₹{self.rates[(rd, 'USD')]:.2f} per US dollar.")
         return f"Rupee amounts use the {_nice(rd)} rate of ₹{self.rates[(rd, 'USD')]:.2f} per US dollar."
+
+    # ---------- live flight status (optional, AviationStack) ----------
+    def live_flight(self, code: str, number: str) -> Optional[Dict]:
+        """Today's (or the latest) status of a flight, or None when no key is set or nothing is found.
+        Needs AVIATIONSTACK_API_KEY. Note: AviationStack's free plan only allows http, not https."""
+        key = config.AVIATIONSTACK_API_KEY
+        if not key:
+            return None
+        url = (f"http://api.aviationstack.com/v1/flights?access_key={key}"
+               f"&flight_iata={code.upper()}{int(number)}&limit=10")
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "tripshield"}),
+                                        timeout=8) as r:
+                rows = json.load(r).get("data") or []
+        except Exception:
+            return None
+        if not rows:
+            return None
+        f = sorted(rows, key=lambda x: x.get("flight_date") or "", reverse=True)[0]
+        dep, arr = f.get("departure") or {}, f.get("arrival") or {}
+        return {"date": f.get("flight_date"), "status": (f.get("flight_status") or "unknown").lower(),
+                "airline": (f.get("airline") or {}).get("name") or self.airline_name(code) or code,
+                "origin": dep.get("iata"), "destination": arr.get("iata"),
+                "scheduled": dep.get("scheduled"), "actual": dep.get("actual") or dep.get("estimated"),
+                "delay": dep.get("delay")}
 
     # ---------- airlines ----------
     def airline_name(self, code: str) -> Optional[str]:
@@ -136,14 +199,16 @@ class DataTools:
             rows = [p for p in rows if p["valid_from"] <= purchase.isoformat() <= p["valid_to"]] or rows
         return rows
 
-    def thresholds_for_delay(self, minutes: int, plans=None, on: Optional[date] = None) -> List[str]:
+    def thresholds_for_delay(self, minutes: int, plans=None, on: Optional[date] = None,
+                             show_period: bool = True) -> List[str]:
         lines = []
         for p in plans or self.plans:
             thr = int(p["threshold_minutes"])
             usd = int(p["payout_amount_usd"])
             verdict = (f"qualifies for the fixed {usd} USD payout{self.inr(usd, on)}" if minutes >= thr
                        else f"does not qualify ({thr - minutes} minutes short)")
-            lines.append(f"- {p['plan_name'].title()}{self.period_label(p)}, {_hm(thr)} limit: {verdict}")
+            period = self.period_label(p) if show_period else ""
+            lines.append(f"- {p['plan_name'].title()}{period}, {_hm(thr)} limit: {verdict}")
         return lines
 
     # ---------- historical delay insights ----------

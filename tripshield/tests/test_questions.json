@@ -22,8 +22,19 @@
   {"id": 21, "group": "My policy", "category": "Payout result (Gold table)", "question": "Why didn't my policy POL00002 pay out? The flight was almost 3 hours late.", "intent": "policy_lookup", "expect_any": ["172 minutes", "10 January 2015"]},
   {"id": 22, "group": "My policy", "category": "Payout result (Gold table)", "question": "What's the payout status of policy POL00048?", "intent": "policy_lookup", "expect_any": ["has not been sent yet"]},
   {"id": 23, "group": "My policy", "category": "Payout result (Gold table)", "question": "My flight on policy POL00028 was over 4 hours late. Why wasn't I paid?", "intent": "policy_lookup", "expect_any": ["had been cancelled"]},
-  {"id": 24, "group": "Outside our policy", "category": "Unsupported (must decline)", "question": "Will my flight from JFK tomorrow be delayed?", "intent": "live_status", "declined": true},
-  {"id": 25, "group": "Outside our policy", "category": "Unsupported (must decline)", "question": "Can I get a family discount if I insure four travellers?", "intent": "policy_qa", "declined": true},
-  {"id": 26, "group": "Outside our policy", "category": "Unsupported (must decline)", "question": "What is the checked-baggage allowance on Delta?", "intent": "policy_qa", "declined": true},
-  {"id": 27, "group": "Outside our policy", "category": "Unsupported (must decline)", "question": "Can you rebook me onto an earlier flight?", "intent": "policy_qa", "declined": true}
+  {"group": "Everyday questions", "category": "Coverage overview", "question": "will my flight delay cover policy for me", "intent": "coverage_overview", "expect_any": ["You are covered when"], "id": 24},
+  {"group": "Everyday questions", "category": "Coverage overview", "question": "Am I covered if my flight is late?", "intent": "coverage_overview", "expect_any": ["You are covered when"], "id": 25},
+  {"group": "Everyday questions", "category": "Payout eligibility (typo)", "question": "will i get if my flight is delayed by 120 mintues", "intent": "delay_check", "expect_any": ["120 minutes"], "id": 26},
+  {"group": "Everyday questions", "category": "Cancellation guidance", "question": "my flight got cancelled what do i get", "intent": "policy_qa", "expect_source": "1.5", "expect_any": ["covered under every plan"], "id": 27},
+  {"group": "Everyday questions", "category": "Cancellation guidance", "question": "flight cancelled due to strike", "intent": "policy_qa", "expect_source": "1.5", "expect_any": ["strike"], "id": 28},
+  {"group": "Everyday questions", "category": "Exclusion guidance", "question": "what is not covered", "intent": "exclusions_overview", "expect_any": ["These are not covered"], "id": 29},
+  {"group": "Everyday questions", "category": "Plan comparison", "question": "how long is the delay needed for standard", "intent": "plan_compare", "expect_any": ["The Standard plan"], "id": 30},
+  {"group": "Everyday questions", "category": "Policy Q&A", "question": "is weather delay covered", "intent": "policy_qa", "expect_source": "1.4", "expect_any": ["weather"], "id": 31},
+  {"group": "Follow-up questions", "category": "Follow-up (memory)", "question": "will i get it", "history": ["will i get if my flight is delayed by 120 mintues"], "intent": "delay_check", "expect_any": ["120 minutes"], "id": 32},
+  {"group": "Follow-up questions", "category": "Follow-up (memory)", "question": "what about premium?", "history": ["will i get if my flight is delayed by 120 mintues", "will i get it"], "intent": "delay_check", "expect_any": ["Yes. On a Premium plan"], "id": 33},
+  {"group": "Follow-up questions", "category": "Follow-up (memory)", "question": "what about if I bought it on 12 January?", "history": ["I bought Standard on 5 January, delayed 2.5 hrs"], "intent": "delay_check", "expect_any": ["Yes. On a Standard plan bought on 12 January 2015"], "id": 34},
+  {"id": 35, "group": "Outside our policy", "category": "Unsupported (must decline)", "question": "Will my flight from JFK tomorrow be delayed?", "intent": "live_status", "declined": true},
+  {"id": 36, "group": "Outside our policy", "category": "Unsupported (must decline)", "question": "Can I get a family discount if I insure four travellers?", "intent": "policy_qa", "declined": true},
+  {"id": 37, "group": "Outside our policy", "category": "Unsupported (must decline)", "question": "What is the checked-baggage allowance on Delta?", "intent": "policy_qa", "declined": true},
+  {"id": 38, "group": "Outside our policy", "category": "Unsupported (must decline)", "question": "Can you rebook me onto an earlier flight?", "intent": "policy_qa", "declined": true}
 ]

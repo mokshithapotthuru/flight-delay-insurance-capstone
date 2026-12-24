@@ -4,10 +4,13 @@ Run from the project root:  python tests/run_eval.py
 Exit code is 1 if any question fails.
 """
 import json
+import os
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Tests use the stored rate table so expected rupee amounts never change with the live rate.
+os.environ.setdefault("TRIPSHIELD_LIVE_RATES", "0")
 sys.path.insert(0, str(ROOT))
 from tripshield import TripShield  # noqa: E402
 
@@ -32,7 +35,7 @@ def main():
     cases = json.loads((ROOT / "tests" / "test_questions.json").read_text(encoding="utf-8"))
     rows, failed = [], 0
     for c in cases:
-        res = bot.ask(c["question"])
+        res = bot.ask(c["question"], c.get("history"))
         probs = check(c, res)
         failed += bool(probs)
         status = "PASS" if not probs else "FAIL"

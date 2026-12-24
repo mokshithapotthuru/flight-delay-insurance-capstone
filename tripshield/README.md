@@ -39,7 +39,20 @@ Run the test questions:
 python3 tests/run_eval.py
 ```
 
-Current result: **27/27 passed** in local mode. See [tests/eval_results.md](tests/eval_results.md).
+Current result: **38/38 passed** in local mode. See [tests/eval_results.md](tests/eval_results.md).
+
+## Live data
+
+- **Exchange rates are live by default.** Today's USD/EUR to INR rate comes from the European Central Bank
+  (frankfurter.dev, no key needed), with ExchangeRate-API as a backup, refreshed hourly. With no internet it
+  falls back to `data/exchange_rates.csv`. Questions about a past date (e.g. "the rate on 15 January 2015")
+  use the stored table. Set `TRIPSHIELD_LIVE_RATES=0` to switch live rates off (the tests do this).
+- **Live flight status is optional.** Get a free key at https://aviationstack.com (100 lookups a month), then
+  set `AVIATIONSTACK_API_KEY` before starting the app. Questions like "Is flight AI 101 delayed today?" then
+  show today's status and compare the delay with each plan. Without a key, flight lookups use the
+  January 2015 historical records. (This route is tested with a simulated response, not yet with a real key.)
+- **Follow-up questions** ("will I get it?", "what about Premium?") are read together with the customer's
+  previous question; the chat screen sends the last 5 questions with each request.
 
 ## Switch on Azure OpenAI (generative answers + embeddings)
 
@@ -84,7 +97,7 @@ docs/        4 policy documents: coverage & eligibility, exclusions, payout & cu
 data/        airlines.csv, plans_history.csv, exchange_rates.csv*, flights_sample.csv*, gold_payout_sample.csv*
 tripshield/  knowledge.py (split), retriever.py (index/search), llm.py (answer), data_tools.py, assistant.py (router)
 app.py, web/ chat screen
-tests/       test_questions.json (27 questions), run_eval.py, eval_results.md
+tests/       test_questions.json (38 questions), run_eval.py, eval_results.md
 databricks/  Azure Databricks notebook (Vector Search + Model Serving)
 scripts/     make_sample_data.py
 USE_CASES.md 10 AI use cases + the test question list
