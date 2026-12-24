@@ -77,7 +77,7 @@ class LocalRetriever:
         self.vecs = [self._vec(Counter(d)) for d in docs]
         self.sets = [set(d) for d in docs]
         # Word pairs in each heading, e.g. "cancelled flights" -> ("cancel", "flight").
-        self.head_pairs = [set(zip(h, h[1:])) for h in (tokenize(c.section) for c in chunks)]
+        self.head_pairs = [{frozenset(p) for p in zip(h, h[1:])} for h in (tokenize(c.section) for c in chunks)]
 
     def _vec(self, tf: Counter) -> Dict[str, float]:
         v = {t: (1 + math.log(c)) * self.idf.get(t, 0.0) for t, c in tf.items()}
@@ -91,13 +91,13 @@ class LocalRetriever:
         qv = self._vec(Counter(q))
         key = [t for t in set(q) if t not in GENERIC] or list(set(q))
         key_w = sum(self.idf.get(t, 3.0) for t in key) or 1.0
-        q_pairs = set(zip(q, q[1:]))
+        q_pairs = {frozenset(p) for p in zip(q, q[1:])}
         res, rank = [], {}
         for c, v, s, hp in zip(self.chunks, self.vecs, self.sets, self.head_pairs):
             sim = sum(w * v.get(t, 0.0) for t, w in qv.items())
             cov = sum(self.idf.get(t, 3.0) for t in key if t in s) / key_w
             res.append((c, sim, cov))
-            rank[c.chunk_id] = sim * (0.5 + cov) + 0.15 * len(q_pairs & hp)
+            rank[c.chunk_id] = sim * (0.5 + cov) + 0.3 * len(q_pairs & hp)
         res.sort(key=lambda r: rank[r[0].chunk_id], reverse=True)
         return res[:k]
 

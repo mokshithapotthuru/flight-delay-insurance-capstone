@@ -69,6 +69,7 @@
   .plan .p { font-weight: 600; color: var(--navy-2); text-align: right; }
   :root[data-theme="dark"] .plan .p { color: var(--brass); }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plan .p { color: var(--brass); } }
+  .rate-note { font-size: 11px; color: var(--muted); padding: 8px 12px 4px; border-top: 1px solid var(--line); }
   .plan .inr { grid-column: 2; grid-row: 2; text-align: right; font-size: 12.5px; color: var(--muted); }
   .plan .t { grid-row: 2; grid-column: 1; font-size: 12.5px; color: var(--muted); }
   .plan .per { grid-column: 1 / -1; font-size: 11.5px; color: var(--brass); letter-spacing: .01em; }
@@ -175,7 +176,7 @@
 
 <div class="shell">
   <aside class="rail" id="rail">
-    <h3>Our plans</h3>
+    <h3>Our plans today</h3>
     <div class="plans" id="plans"></div>
     <h3>Common questions</h3>
     <div id="topics"></div>
@@ -184,7 +185,7 @@
   <section class="desk" aria-label="Conversation">
     <div class="desk-head">
       <div class="agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.5 5.6v5.6c0 4.7 3.2 8.4 7.5 9.9 4.3-1.5 7.5-5.2 7.5-9.9V5.6L12 2.8Z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg></div>
-      <div class="who"><b>TripShield Policy Desk</b><span>Answers from your policy wording</span></div>
+      <div class="who"><b>TripShield Policy Desk</b><span id="today">Answers from your policy wording</span></div>
       <button class="reset" id="reset" type="button">New conversation</button>
     </div>
 
@@ -202,6 +203,7 @@
 
 <script>
 const log = document.getElementById('log'), q = document.getElementById('q'), send = document.getElementById('send');
+let history = [];   // this chat's earlier questions, for follow-ups like "will I get it?"
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const time = () => new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
 
@@ -213,7 +215,7 @@ const STARTERS = [
 ];
 
 function welcome() {
-  log.innerHTML = '';
+  log.innerHTML = ''; history = [];
   const w = el('div', 'welcome');
   w.append(el('h1', null, 'How can we help with your trip?'),
            el('p', null, 'Ask about your flight delay cover in your own words. Every answer comes from our policy wording, with the section it is based on.'));
@@ -222,9 +224,9 @@ function welcome() {
   w.append(grid); log.append(w);
 }
 
-function renderAnswer(card, text) {
+function renderAnswer(card, text, intent) {
   text = text.replace(/\n*\s*Source:[^\n]*$/s, '').trim();
-  const first = text.match(/^(Yes|No)\.\s*/);
+  const first = intent === 'delay_check' ? text.match(/^(Yes|No)\.\s*/) : null;
   if (first) { card.append(el('span', 'verdict ' + (first[1] === 'Yes' ? 'yes' : 'no'), first[1] === 'Yes' ? 'Qualifies' : 'Does not qualify')); text = text.slice(first[0].length); }
   let list = null;
   text.split('\n').forEach(line => {
@@ -244,7 +246,7 @@ function addMe(text) { const r = el('div', 'row me'); r.append(el('div', 'bubble
 function addReply(res) {
   const r = el('div', 'row'), wrap = el('div', 'reply'), card = el('div', 'card' + (res.declined ? ' soft' : ''));
   wrap.append(el('div', 'by', 'TripShield · ' + time()));
-  renderAnswer(card, res.answer);
+  renderAnswer(card, res.answer, res.intent);
   if (res.sources && res.sources.length) {
     const refs = el('div', 'refs');
     res.sources.forEach(s => refs.append(el('span', 'ref', s.replace(', section ', ' ').replace(/^(\w+ ?\w*) Process and Currency/, '$1 & Currency'))));
@@ -261,8 +263,9 @@ async function go(text) {
   addMe(text); q.value = ''; send.disabled = true;
   const t = el('div', 'row'); const ty = el('div', 'card typing'); ty.append(el('i'), el('i'), el('i')); t.append(ty); log.append(t); log.scrollTop = log.scrollHeight;
   try {
-    const [r] = await Promise.all([fetch('/api/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: text})}), new Promise(ok => setTimeout(ok, 450))]);
+    const [r] = await Promise.all([fetch('/api/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: text, history: history.slice(-5)})}), new Promise(ok => setTimeout(ok, 450))]);
     const j = await r.json(); t.remove();
+    history.push(text);
     addReply(j.error ? {answer: 'Sorry, something went wrong on our side. Please try again.', declined: true} : j);
   } catch (e) { t.remove(); addReply({answer: 'We could not reach the policy desk. Please check your connection and try again.', declined: true}); }
   send.disabled = false; q.focus();
@@ -281,7 +284,6 @@ fetch('/api/info').then(r => r.json()).then(j => {
     d.append(el('span', 'n', p.name), el('span', 'p', p.payout + ' USD'),
              el('span', 'inr', '≈ ₹' + p.inr.toLocaleString('en-IN')),
              el('span', 't', `Pays when ${p.threshold / 60}+ hours late`));
-    if (p.period) d.append(el('span', 'per', p.period.charAt(0).toUpperCase() + p.period.slice(1)));
     plans.append(d);
   });
   const groups = {};
@@ -295,6 +297,9 @@ fetch('/api/info').then(r => r.json()).then(j => {
     d.append(box); topics.append(d);
   });
   document.getElementById('kb').textContent = `Policy library: 4 documents · ${j.sections} sections`;
+  document.getElementById('today').textContent = `Today, ${j.today} · ${j.live_rates ? 'live exchange rates' : 'stored exchange rates'}${j.live_flights ? ' · live flight status' : ''}`;
+  const note = el('div', 'rate-note', j.live_rates ? j.rate_note.replace('Rupee amounts use', '₹ at') : 'Rupee amounts use stored rates');
+  plans.append(note);
 });
 welcome();
 </script>

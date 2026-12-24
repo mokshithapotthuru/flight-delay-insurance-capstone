@@ -17,10 +17,10 @@ Each plan has a delay threshold, measured in minutes of departure delay.
 - PREMIUM (PL03): delay of at least 120 minutes (2 hours). Fixed payout of 100 USD.
 
 ## 1.4 How the delay is measured
-The delay is the departure delay in minutes recorded in the official flight record: actual departure time minus scheduled departure time. A positive value means the flight left late. A negative value means it left early. Early or on-time flights do not qualify. Arrival delay is not used to decide eligibility.
+The delay is the departure delay in minutes recorded in the official flight record: actual departure time minus scheduled departure time. A positive value means the flight left late. A negative value means it left early. Early or on-time flights do not qualify. Arrival delay is not used to decide eligibility. The cause of the delay does not matter: weather, airline, air traffic or any other reason is covered in the same way.
 
 ## 1.5 Cancelled flights
-A cancelled flight is covered under every plan. If the covered flight is recorded as cancelled, an ACTIVE policy bought before the flight date receives the full fixed payout of its plan, whatever the cancellation reason (airline, weather or national air system). Cancellation codes in the flight record are A for airline, B for weather and C for national air system.
+A cancelled flight is covered under every plan. If the covered flight is recorded as cancelled, an ACTIVE policy bought before the flight date receives the full fixed payout of its plan, whatever the cancellation reason (airline, weather, strike, air traffic control or national air system). Cancellation codes in the flight record are A for airline, B for weather and C for national air system.
 
 ## 1.6 One flight per policy
 Each policy covers exactly one flight, identified by a flight key made from the airline code, flight number, flight date and origin airport. The policy does not cover other flights, connecting flights or return flights unless each has its own policy.
