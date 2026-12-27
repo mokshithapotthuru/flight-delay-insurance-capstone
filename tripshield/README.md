@@ -51,12 +51,14 @@ TripShield can call a free AI model running on your own laptop through Ollama (n
 | Rule-based mode (default) | **72%** |
 | qwen2.5:3b decides and answers | 52% |
 | qwen2.5:3b rewrites the question, rules answer | 57–61% |
+| qwen2.5:7b rewrites, rules answer (use rewrite only if clearly more confident) | 72% (no gain, 4–13 s per answer) |
+| qwen2.5:7b rewrites, rules answer (prefer the rewrite) | 70% |
 
 The 3-billion-parameter model paraphrases unfaithfully: it adds details that weren't asked, and turns
 off-topic questions ("banana bread recipe") into insurance questions. Exact checks (delay versus plan,
 policy IDs, flights, currency) never use the model in any mode.
 
-To experiment (for example with a larger model on a laptop with 16 GB of memory):
+The 7B model matched but did not beat the rules, and is 50–100 times slower. To experiment anyway (`TRIPSHIELD_AI_CHOICE=prefer` switches the strategy):
 
 ```bash
 ollama pull qwen2.5:7b

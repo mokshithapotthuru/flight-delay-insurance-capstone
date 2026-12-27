@@ -23,6 +23,10 @@ MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
 # ideally with a larger model:  TRIPSHIELD_LLM=on  OLLAMA_MODEL=qwen2.5:7b
 ENABLED = os.getenv("TRIPSHIELD_LLM", "off").lower() in ("on", "1", "true", "yes", "auto")
 
+# How to choose between the answer to the original and to the rewritten question:
+# "cautious" = rewrite only if clearly more confident; "prefer" = rewrite unless original is clearly better.
+PREFER_REWRITE = os.getenv("TRIPSHIELD_AI_CHOICE", "cautious").lower() == "prefer"
+
 _status = {"checked": 0.0, "ok": False}
 
 TYPES = ["policy", "delay_check", "plans", "coverage_overview", "exclusions_overview", "out_of_scope", "smalltalk"]

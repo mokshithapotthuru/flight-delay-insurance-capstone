@@ -171,7 +171,8 @@ class TripShield:
                 rw = self.matcher.correct(rw)
                 alt = self._understand(rw)
                 # prefer the rewrite (policy wording) unless the original answer is clearly more confident
-                if not alt["declined"] and self._confidence(alt) > self._confidence(res) + 0.1:
+                margin = -0.15 if local_llm.PREFER_REWRITE else 0.1
+                if not alt["declined"] and self._confidence(alt) > self._confidence(res) + margin:
                     alt["rewritten_as"] = rw
                     res = alt
             if res["declined"] and res["intent"] == "policy_qa":
