@@ -30,7 +30,7 @@ def info():
     return {"mode": BOT.mode, "examples": EXAMPLES, "plans": plans, "sections": len(BOT.chunks),
             "today": date.today().strftime("%d %B %Y").lstrip("0"), "rate_note": BOT.data.rate_note(),
             "live_rates": BOT.data.live_source is not None,
-            "live_flights": bool(config.AVIATIONSTACK_API_KEY)}
+            "live_flights": bool(config.AVIATIONSTACK_API_KEY), "ai": BOT.mode.startswith("Local AI")}
 
 
 class Handler(BaseHTTPRequestHandler):

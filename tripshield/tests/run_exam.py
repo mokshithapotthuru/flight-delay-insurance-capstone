@@ -19,6 +19,8 @@ from pathlib import Path
 ROOT = Path(sys.argv[sys.argv.index("--root") + 1]) if "--root" in sys.argv else Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 os.environ.setdefault("TRIPSHIELD_LIVE_RATES", "0")
+if "--no-ai" in sys.argv:
+    os.environ["TRIPSHIELD_LLM"] = "off"      # grade the rule-based mode even when Ollama is running
 from tripshield import TripShield  # noqa: E402
 
 # sections that give the same answer to the customer (the exam writer flagged these as ambiguous)
@@ -99,7 +101,8 @@ def main():
     print(f"\n{'kind':<20}{'right kind':>12}{'fully right':>13}")
     for k, v in sorted(by_kind.items(), key=lambda kv: -kv[1]["total"]):
         print(f"{k:<20}{v['route']:>6}/{v['total']:<5}{v['pass']:>7}/{v['total']}")
-    print(f"\nRight kind of answer: {routed}/{total} ({routed / total:.0%})   "
+    print(f"\nMode: {bot.mode}")
+    print(f"Right kind of answer: {routed}/{total} ({routed / total:.0%})   "
           f"Fully right (kind + key facts): {passed}/{total} ({passed / total:.0%})")
 
 

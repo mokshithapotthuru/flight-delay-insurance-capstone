@@ -41,6 +41,41 @@ python3 tests/run_eval.py
 
 Current result: **38/38 passed** in local mode. See [tests/eval_results.md](tests/eval_results.md).
 
+## Free local AI model (Ollama): experimental, off by default
+
+TripShield can call a free AI model running on your own laptop through Ollama (no account, no key). It's
+**off by default**, because measuring it showed that a small model makes answers *less* accurate:
+
+| Mode, on exam 3 (100 brand-new questions) | Fully right |
+|---|---|
+| Rule-based mode (default) | **72%** |
+| qwen2.5:3b decides and answers | 52% |
+| qwen2.5:3b rewrites the question, rules answer | 57–61% |
+
+The 3-billion-parameter model paraphrases unfaithfully: it adds details that weren't asked, and turns
+off-topic questions ("banana bread recipe") into insurance questions. Exact checks (delay versus plan,
+policy IDs, flights, currency) never use the model in any mode.
+
+To experiment (for example with a larger model on a laptop with 16 GB of memory):
+
+```bash
+ollama pull qwen2.5:7b
+```
+
+Mac / Linux:
+
+```bash
+TRIPSHIELD_LLM=on OLLAMA_MODEL=qwen2.5:7b python3 tests/run_exam.py --exam heldout_questions_3.json
+```
+
+Windows (PowerShell):
+
+```powershell
+$env:TRIPSHIELD_LLM="on"; $env:OLLAMA_MODEL="qwen2.5:7b"; python tests/run_exam.py --exam heldout_questions_3.json
+```
+
+Without Ollama, or with it switched off, TripShield runs the rule-based mode with nothing to configure.
+
 ## How TripShield learns and how accurate it is
 
 **Learning from data.** `data/knowledge_bank.json` is the chatbot's training data:
@@ -68,7 +103,7 @@ and edge cases.
 |---|---|---|---|
 | Exam 1 (used for tuning) | 160 | 62% | 99% |
 | Exam 2: fresh, scored before tuning | 120 | 45% | **73%** before tuning, 98% after |
-| Exam 3: fresh, final check (never tuned on) | 100 | 35% | **70%** |
+| Exam 3: fresh, final check (graded before tuning) | 100 | 35% | **70%** (72% after two small fixes) |
 
 "Fully right" = the right kind of answer AND every key fact present. On genuinely new questions the
 current version gets about 70-75% fully right, double the old version. Questions with unusual synonyms

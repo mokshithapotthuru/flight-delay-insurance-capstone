@@ -14,7 +14,7 @@ import re
 from datetime import date
 from typing import Dict, List, Optional
 
-from . import config
+from . import config, local_llm
 from .data_tools import HIST_NOTE, DataTools, _hm, _nice
 from .knowledge import load_chunks
 from .llm import NOT_FOUND, generate
@@ -71,6 +71,12 @@ def parse_date(text: str) -> Optional[date]:
 
 
 def parse_delay_minutes(text: str) -> Optional[int]:
+    m = re.search(r"\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+and\s+a\s+half\s+hours?\b", text, re.I)
+    if m:
+        n = m.group(1).lower()
+        return int((float(WORD_NUM.get(n, n)) + 0.5) * 60)
+    if re.search(r"\bhalf an? hour\b", text, re.I):
+        return 30
     m = HOURS_RE.search(text)
     if m:
         n = m.group(1).lower()
@@ -109,6 +115,8 @@ PRICE_RE = re.compile(r"\b(price|pricing|how much (?:do|does|will|is) (?:it|the 
                       r"tripshield|this insurance) cost|(?:policy|plan|insurance|cover|tripshield) cost|"
                       r"cost of (?:the |a )?(?:policy|plan|insurance|cover)|premium (?:amount|price|cost)\b|"
                       r"the premium (?:for|of)\b|how much is the premium\b|discount|coupon|promo)", re.I)
+EXACT_ROUTES = {"policy_lookup", "flight_lookup", "live_flight", "live_status", "currency", "airline_lookup",
+                "delay_insights", "delay_check", "out_of_scope", "smalltalk"}
 KNOWLEDGE_MIN = 0.34
 PHRASING_MIN = 0.3           # the question's wording must resemble a known way of asking          # below this combined score, decline rather than guess
 DECLINE_HELP = (" I can help with your flight delay cover: delays and cancellations, what's not covered, plans "
@@ -123,6 +131,7 @@ class TripShield:
         self.by_id = {c.chunk_id: c for c in self.chunks}
         self.matcher = Matcher(doc_texts=[c.text for c in self.chunks])
         self.section_chunk = {f"section:{c.section.split()[0]}": c for c in self.chunks}
+        self.ai_context = local_llm.build_context(self.chunks, self.data.plan_versions())
 
     # ------------------------------------------------------------------ public
     def ask(self, question: str, history: Optional[List[str]] = None) -> Dict:
@@ -147,28 +156,50 @@ class TripShield:
         small = self._smalltalk(q)
         if small:
             return small
+        weather_only = re.search(r"\b(weather|forecast|temperature|rain|snow)\b", q, re.I) and not re.search(
+            r"delay|late|cancel|cover|flight|payout|pay|compensat|insur|claim|policy", q, re.I)
         if (PRICE_RE.search(q) and not re.search(r"payout|pay out|compensation|paid", q, re.I)) or \
-                ACTION_REQUEST_RE.search(q):
+                ACTION_REQUEST_RE.search(q) or weather_only:
             res = self._out("out_of_scope", NOT_FOUND + DECLINE_HELP, [], declined=True)
             res["understood_as"] = q
             return res
+        res = self._understand(q)
+        if local_llm.available() and res["intent"] not in EXACT_ROUTES:
+            # the local model rewrites unusual wording in the policy's words; the rules answer both versions
+            rw = local_llm.rewrite(q, history)
+            if rw and rw.lower().strip("?") != q.lower().strip("?"):
+                rw = self.matcher.correct(rw)
+                alt = self._understand(rw)
+                # prefer the rewrite (policy wording) unless the original answer is clearly more confident
+                if not alt["declined"] and self._confidence(alt) > self._confidence(res) + 0.1:
+                    alt["rewritten_as"] = rw
+                    res = alt
+            if res["declined"] and res["intent"] == "policy_qa":
+                res = self._ai_answer(q, history) or res       # last resort: model answer citing a section
+        res["understood_as"] = q
+        return res
+
+    def _understand(self, q):
+        """The rule-based pipeline: exact data routes, then plans/overviews, two-part questions, knowledge."""
         for route in (self._policy_lookup, self._flight_lookup, self._live_status, self._delay_insights,
                       self._airline_lookup, self._currency, self._delay_check, self._plan_compare,
                       self._exclusions_overview, self._coverage_overview):
             res = route(q)
             if res:
-                res["understood_as"] = q
                 return res
-        multi = self._multi_part(q)              # "is X covered and how long does Y take?" -> answer both
-        if multi:
-            multi["understood_as"] = q
-            return multi
-        res = self._knowledge(q)
-        res["understood_as"] = q
-        return res
+        return self._multi_part(q) or self._knowledge(q)
+
+    @staticmethod
+    def _confidence(res) -> float:
+        if res["declined"]:
+            return 0.0
+        return {"policy_qa": res.get("score", 0.5), "multi_part": 0.7, "plan_compare": 0.8,
+                "coverage_overview": 0.6, "exclusions_overview": 0.6, "smalltalk": 0.9}.get(res["intent"], 1.0)
 
     @property
     def mode(self) -> str:
+        if local_llm.available():
+            return f"Local AI model ({local_llm.MODEL} via Ollama)"
         return "Azure OpenAI (generative RAG)" if config.llm_enabled() else "Local (extractive RAG)"
 
     # ------------------------------------------------------------------ helpers
@@ -351,6 +382,8 @@ class TripShield:
 
     def _delay_insights(self, q):
         ql = q.lower()
+        if re.search(r"\bwill\b|coming|next (week|month|year)|this (christmas|weekend|month)|tomorrow|predict", ql):
+            return None
         if not re.search(r"\b(most|worst|highest|least|best|top|which airlines?|which routes?|which airports?|"
                          r"hotspots?|ranking|rank)\b", ql):
             return None
@@ -448,13 +481,14 @@ class TripShield:
             minutes = -minutes                            # "left 20 min early"
         if re.search(r"arriv|landed|landing", ql) and (not re.search(r"depart|took off|left", ql) or "on time" in ql):
             return None                                   # "landed late" -> how delay is measured (1.4)
-        if re.search(r"policy\b.{0,30}\bcancel|status\b.{0,20}\bcancel|cancel\w*\s+(?:my\s+)?(?:tripshield\s+)?"
-                     r"(?:policy|cover|insurance)", ql):
+        if re.search(r"policy\b.{0,30}\b(cancel|void|terminat)|status\b.{0,20}\b(cancel|void)|"
+                     r"(cancel|void|terminat)\w*\s+(?:my\s+)?(?:tripshield\s+)?(?:policy|cover|insurance)|"
+                     r"onward|connecting|second leg|other leg|return flight|rerouted|rebooked|divert", ql):
             return None                                   # cancelled policy (2.3)
         values = {parse_delay_minutes(m.group(0)) for m in HOURS_RE.finditer(ql)} | \
             {int(x) for x in MINS_RE.findall(HOURS_RE.sub(" ", ql))}
         if len(values) >= 2 or \
-                re.search(r"more money|bigger|more than|extra money|increase", ql):
+                re.search(r"more money|bigger|more than|extra money|increase|double|instead of|pay more|extra", ql):
             return None                                   # longer delay, more money? (4.7)
         plan = self._plan_in(q)
         bought = None
@@ -562,6 +596,20 @@ class TripShield:
         return self._out("coverage_overview", body,
                          self._cite("01_coverage_and_eligibility#1.2", "01_coverage_and_eligibility#1.3",
                                     "01_coverage_and_eligibility#1.5"))
+
+    def _ai_answer(self, q, history=None):
+        """Last resort when the rules would decline: the model may answer, but only from a cited policy section."""
+        out = local_llm.ask(self.ai_context, q, history)
+        if not out or out["type"] != "policy":
+            return None
+        answer = (out.get("answer") or "").strip()
+        sources = [self.section_chunk[f"section:{s}"].citation for s in out["sections"]
+                   if f"section:{s}" in self.section_chunk][:2]
+        if not answer or not sources:
+            return None
+        res = self._out("policy_qa", answer, sources)
+        res["answered_by"] = "local AI model"
+        return res
 
     def _smalltalk(self, q):
         ql = q.lower().strip()

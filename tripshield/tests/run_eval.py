@@ -11,6 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # Tests use the stored rate table so expected rupee amounts never change with the live rate.
 os.environ.setdefault("TRIPSHIELD_LIVE_RATES", "0")
+# These 38 tests check the rule-based mode's exact routes and wording; the AI mode is graded by run_exam.py.
+os.environ.setdefault("TRIPSHIELD_LLM", "off")
 sys.path.insert(0, str(ROOT))
 from tripshield import TripShield  # noqa: E402
 

@@ -297,7 +297,7 @@ fetch('/api/info').then(r => r.json()).then(j => {
     d.append(box); topics.append(d);
   });
   document.getElementById('kb').textContent = `Policy library: 4 documents · ${j.sections} sections`;
-  document.getElementById('today').textContent = `Today, ${j.today} · ${j.live_rates ? 'live exchange rates' : 'stored exchange rates'}${j.live_flights ? ' · live flight status' : ''}`;
+  document.getElementById('today').textContent = `Today, ${j.today} · ${j.ai ? 'AI model on · ' : ''}${j.live_rates ? 'live exchange rates' : 'stored exchange rates'}${j.live_flights ? ' · live flight status' : ''}`;
   const note = el('div', 'rate-note', j.live_rates ? j.rate_note.replace('Rupee amounts use', '₹ at') : 'Rupee amounts use stored rates');
   plans.append(note);
 });
