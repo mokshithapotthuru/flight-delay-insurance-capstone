@@ -2,306 +2,1218 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TripShield Help Centre</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TripShield</title>
+<meta name="description" content="TripShield flight delay cover: assistant, delay checker, plans, policy results, flight insights and live currency.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #f4f1ea;          /* warm paper */
-    --surface: #ffffff;
-    --surface-2: #faf8f3;
-    --ink: #14202e;         /* deep navy ink */
-    --ink-2: #44505e;
-    --muted: #7a838d;
-    --line: #e4ded2;
-    --navy: #0f2a44;
-    --navy-2: #173a5c;
-    --brass: #b08a4a;       /* accent */
-    --brass-soft: #f3ead9;
-    --ok: #2f6b4f;  --ok-soft: #e6f0ea;
-    --no: #8a4b2a;  --no-soft: #f6ebe3;
-    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-    --sans: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
-    --radius: 14px;
-    --shadow: 0 1px 2px rgba(20,32,46,.05), 0 8px 24px -12px rgba(20,32,46,.12);
+/* ============================================================ tokens */
+:root {
+  --bg: #f4f1ea; --surface: #ffffff; --surface-2: #faf8f3; --surface-3: #f1ece1;
+  --ink: #0f1a27; --ink-2: #445063; --muted: #8590a0; --line: #e5dfd2; --line-2: #d9d1c1;
+  --navy: #0c1a29; --navy-2: #13263b; --navy-ink: #e9eef4; --navy-muted: #8fa1b5;
+  --accent: #b5863a; --accent-ink: #ffffff; --accent-soft: #f3e8d2; --accent-line: #e2c99a;
+  --good: #2c7a57; --good-bg: #e1f0e8; --bad: #b0472f; --bad-bg: #f8e4dd; --warn: #9a6d0b; --warn-bg: #f7ecd2;
+  --chart: #36689e; --chart-soft: #d9e5f2;
+  --shadow-1: 0 1px 2px rgba(15,26,39,.05), 0 2px 8px -2px rgba(15,26,39,.06);
+  --shadow-2: 0 1px 2px rgba(15,26,39,.06), 0 18px 40px -18px rgba(15,26,39,.22);
+  --r: 14px; --r-lg: 20px;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ease: cubic-bezier(.2,.8,.2,1);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0a1119; --surface: #101a26; --surface-2: #142030; --surface-3: #18263a;
+  --ink: #e8edf3; --ink-2: #b2bdcb; --muted: #7d8a9a; --line: #213045; --line-2: #2b3d55;
+  --navy: #070d14; --navy-2: #0e1825; --navy-ink: #e9eef4; --navy-muted: #7f92a8;
+  --accent: #d8ac60; --accent-ink: #1a1307; --accent-soft: #2b2416; --accent-line: #5a4825;
+  --good: #5cc196; --good-bg: #12291f; --bad: #e98a71; --bad-bg: #2e1914; --warn: #e2b75a; --warn-bg: #2b2210;
+  --chart: #77a8dc; --chart-soft: #1a2c42;
+  --shadow-1: 0 1px 2px rgba(0,0,0,.3); --shadow-2: 0 18px 40px -18px rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1119; --surface: #101a26; --surface-2: #142030; --surface-3: #18263a;
+    --ink: #e8edf3; --ink-2: #b2bdcb; --muted: #7d8a9a; --line: #213045; --line-2: #2b3d55;
+    --navy: #070d14; --navy-2: #0e1825; --navy-ink: #e9eef4; --navy-muted: #7f92a8;
+    --accent: #d8ac60; --accent-ink: #1a1307; --accent-soft: #2b2416; --accent-line: #5a4825;
+    --good: #5cc196; --good-bg: #12291f; --bad: #e98a71; --bad-bg: #2e1914; --warn: #e2b75a; --warn-bg: #2b2210;
+    --chart: #77a8dc; --chart-soft: #1a2c42;
+    --shadow-1: 0 1px 2px rgba(0,0,0,.3); --shadow-2: 0 18px 40px -18px rgba(0,0,0,.6);
+    color-scheme: dark;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg:#0d141c; --surface:#131c26; --surface-2:#18222e; --ink:#e9edf1; --ink-2:#b7c0ca; --muted:#8994a0;
-      --line:#243140; --navy:#0a1622; --navy-2:#13263a; --brass:#cfa868; --brass-soft:#2a2418;
-      --ok:#7cc4a0; --ok-soft:#13261d; --no:#e0a37f; --no-soft:#2b1c14;
-      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg:#0d141c; --surface:#131c26; --surface-2:#18222e; --ink:#e9edf1; --ink-2:#b7c0ca; --muted:#8994a0;
-    --line:#243140; --navy:#0a1622; --navy-2:#13263a; --brass:#cfa868; --brass-soft:#2a2418;
-    --ok:#7cc4a0; --ok-soft:#13261d; --no:#e0a37f; --no-soft:#2b1c14;
-  }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
-  button { font: inherit; color: inherit; }
+}
 
-  /* ---------- top bar ---------- */
-  .topbar { background: var(--navy); color: #f4f1ea; }
-  .topbar-inner { max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 14px; }
-  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
-  .brand svg { width: 30px; height: 30px; flex: none; }
-  .brand b { font: 600 20px/1 var(--serif); letter-spacing: .2px; }
-  .brand small { display: block; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #c9b48d; margin-top: 3px; }
-  .topbar nav { margin-left: auto; display: flex; gap: 6px; align-items: center; }
-  .topbar nav a, .topbar nav button { color: #d9dee4; text-decoration: none; font-size: 13.5px; padding: 7px 12px; border-radius: 8px; background: none; border: 0; cursor: pointer; }
-  .topbar nav a:hover, .topbar nav button:hover { background: rgba(255,255,255,.07); color: #fff; }
-  .topbar nav .pill { border: 1px solid rgba(201,180,141,.5); color: #ecdcbc; }
+/* ============================================================ base */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14.5px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow: hidden; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+svg.i { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+h1, h2, h3 { margin: 0; }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
 
-  /* ---------- layout ---------- */
-  .shell { max-width: 1240px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 24px; height: calc(100vh - 60px); }
-  .rail { overflow: auto; padding-right: 4px; }
-  .rail h3 { font: 600 11.5px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 4px 2px 12px; }
+/* ============================================================ app shell */
+.app { display: grid; grid-template-columns: 248px minmax(0, 1fr); height: 100vh; transition: grid-template-columns .35s var(--ease); }
+.app.collapsed { grid-template-columns: 76px minmax(0, 1fr); }
+.rail { background: var(--navy); color: var(--navy-ink); display: flex; flex-direction: column; padding: 18px 14px; gap: 6px; position: relative; overflow: hidden; }
+.rail::after { content: ""; position: absolute; inset: auto -60px -80px auto; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(216,172,96,.18), transparent 70%); pointer-events: none; }
+.brand { display: flex; align-items: center; gap: 11px; padding: 4px 8px 18px; text-decoration: none; color: inherit; }
+.brand-mark { width: 34px; height: 34px; flex: none; }
+.brand b { font: 600 19px/1 var(--serif); display: block; }
+.brand small { display: block; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #c9b48d; margin-top: 4px; }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; color: var(--navy-muted); text-decoration: none; font-weight: 500; position: relative; transition: background .2s, color .2s; white-space: nowrap; }
+.nav a:hover { background: rgba(255,255,255,.05); color: var(--navy-ink); }
+.nav a.on { background: rgba(255,255,255,.08); color: #fff; }
+.nav a.on::before { content: ""; position: absolute; left: -14px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); }
+.nav a .kbd { margin-left: auto; font-size: 11px; color: var(--navy-muted); opacity: .6; }
+.rail-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+.status-card { border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 12px; font-size: 12px; color: var(--navy-muted); background: rgba(255,255,255,.02); }
+.status-card b { color: var(--navy-ink); font-weight: 600; display: flex; align-items: center; gap: 7px; font-size: 12.5px; }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: #3fbf86; box-shadow: 0 0 0 0 rgba(63,191,134,.6); animation: pulse 2s infinite; display: inline-block; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(63,191,134,0); } 100% { box-shadow: 0 0 0 0 rgba(63,191,134,0); } }
+.collapse-btn { background: none; border: 1px solid rgba(255,255,255,.1); color: var(--navy-muted); border-radius: 10px; padding: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.collapse-btn:hover { color: #fff; }
+.app.collapsed .nav a span, .app.collapsed .brand span, .app.collapsed .status-card, .app.collapsed .collapse-btn span { display: none; }
+.app.collapsed .nav a { justify-content: center; }
+.app.collapsed .collapse-btn svg { transform: rotate(180deg); }
 
-  .plans { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px; margin-bottom: 22px; box-shadow: var(--shadow); }
-  .plan { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 12px; border-radius: 10px; }
-  .plan + .plan { border-top: 1px dashed var(--line); border-radius: 0; }
-  .plan .n { font: 600 15px/1.3 var(--serif); }
-  .plan .p { font-weight: 600; color: var(--navy-2); text-align: right; }
-  :root[data-theme="dark"] .plan .p { color: var(--brass); }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .plan .p { color: var(--brass); } }
-  .rate-note { font-size: 11px; color: var(--muted); padding: 8px 12px 4px; border-top: 1px solid var(--line); }
-  .plan .inr { grid-column: 2; grid-row: 2; text-align: right; font-size: 12.5px; color: var(--muted); }
-  .plan .t { grid-row: 2; grid-column: 1; font-size: 12.5px; color: var(--muted); }
-  .plan .per { grid-column: 1 / -1; font-size: 11.5px; color: var(--brass); letter-spacing: .01em; }
+.main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.topbar { display: flex; align-items: center; gap: 14px; padding: 16px 28px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(8px); position: relative; z-index: 5; }
+.crumb { display: flex; flex-direction: column; }
+.crumb small { font-size: 11.5px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.crumb h1 { font: 600 21px/1.2 var(--serif); }
+.top-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.chip-status { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); padding: 6px 11px; border-radius: 999px; }
+.search-btn { display: flex; align-items: center; gap: 10px; min-width: 240px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 11px; color: var(--muted); transition: border-color .2s, box-shadow .2s; }
+.search-btn:hover { border-color: var(--accent-line); box-shadow: var(--shadow-1); }
+kbd { margin-left: auto; font: 500 11px var(--sans); border: 1px solid var(--line); border-bottom-width: 2px; padding: 1px 6px; border-radius: 6px; color: var(--ink-2); background: var(--surface-2); }
+.icon-btn { width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; color: var(--ink-2); transition: transform .2s var(--ease), border-color .2s; }
+.icon-btn:hover { border-color: var(--accent-line); color: var(--ink); transform: translateY(-1px); }
+.icon-btn.on { border-color: var(--accent); color: var(--accent); }
+.view { flex: 1; overflow: auto; position: relative; }
+.screen { display: none; padding: 28px; max-width: 1320px; margin: 0 auto; }
+.screen.on { display: block; animation: screenIn .45s var(--ease); }
+@keyframes screenIn { from { opacity: 0; transform: translateY(10px); } }
+.stagger > * { animation: fadeUp .55s var(--ease) both; }
+.stagger > *:nth-child(2) { animation-delay: .05s } .stagger > *:nth-child(3) { animation-delay: .1s }
+.stagger > *:nth-child(4) { animation-delay: .15s } .stagger > *:nth-child(5) { animation-delay: .2s }
+.stagger > *:nth-child(6) { animation-delay: .25s } .stagger > *:nth-child(n+7) { animation-delay: .3s }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } }
 
-  details.topic { border-bottom: 1px solid var(--line); }
-  details.topic summary { list-style: none; cursor: pointer; padding: 11px 2px; display: flex; justify-content: space-between; align-items: center; font-weight: 500; font-size: 14px; }
-  details.topic summary::-webkit-details-marker { display: none; }
-  details.topic summary::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); transition: transform .2s; margin-right: 4px; }
-  details.topic[open] summary::after { transform: rotate(-135deg); }
-  details.topic .q { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 7px 10px 7px 12px; margin: 0 0 2px; border-left: 2px solid var(--line); color: var(--ink-2); font-size: 13.5px; line-height: 1.45; cursor: pointer; }
-  details.topic .q:hover { border-left-color: var(--brass); color: var(--ink); background: var(--surface-2); }
-  details.topic div { padding-bottom: 10px; }
+/* ============================================================ shared components */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-1); }
+.card-pad { padding: 22px; }
+.card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.card-head h3 { font: 600 16px/1.3 var(--serif); }
+.card-head .sub { font-size: 12.5px; color: var(--muted); }
+.card-head .right { margin-left: auto; }
+.eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid transparent; border-radius: 11px; padding: 10px 16px; font-weight: 600; font-size: 14px; transition: transform .2s var(--ease), box-shadow .2s, background .2s, border-color .2s; text-decoration: none; }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--navy); color: #fff; }
+:root[data-theme="dark"] .btn-primary { background: var(--accent); color: var(--accent-ink); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-primary { background: var(--accent); color: var(--accent-ink); } }
+.btn-primary:hover { box-shadow: 0 10px 24px -12px rgba(12,26,41,.6); transform: translateY(-1px); }
+.btn-ghost { background: var(--surface); border-color: var(--line); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--accent-line); transform: translateY(-1px); }
+.btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 9px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--surface-3); color: var(--ink-2); }
+.pill.good { background: var(--good-bg); color: var(--good); } .pill.bad { background: var(--bad-bg); color: var(--bad); }
+.pill.accent { background: var(--accent-soft); color: var(--accent); }
+.seg { display: inline-flex; padding: 4px; background: var(--surface-3); border-radius: 12px; gap: 3px; position: relative; }
+.seg button { border: 0; background: none; padding: 7px 14px; border-radius: 9px; font-weight: 600; font-size: 13px; color: var(--ink-2); position: relative; z-index: 1; transition: color .25s; }
+.seg button.on { color: var(--ink); }
+.seg .thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: 0; border-radius: 9px; background: var(--surface); box-shadow: var(--shadow-1); transition: left .3s var(--ease), width .3s var(--ease); }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.input { width: 100%; background: var(--surface-2); border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; outline: none; transition: border-color .2s, box-shadow .2s, background .2s; }
+.input:focus { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; font-weight: 500; }
+.switch input { appearance: none; width: 40px; height: 23px; border-radius: 999px; background: var(--line-2); position: relative; transition: background .25s; cursor: pointer; margin: 0; flex: none; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 17px; height: 17px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .3s var(--ease); }
+.switch input:checked { background: var(--accent); } .switch input:checked::after { transform: translateX(17px); }
+.skeleton { background: linear-gradient(90deg, var(--surface-3), var(--surface-2), var(--surface-3)); background-size: 200% 100%; animation: shimmer 1.2s infinite; border-radius: 10px; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.empty { text-align: center; color: var(--muted); padding: 34px 10px; }
+.empty svg { width: 120px; height: 90px; margin-bottom: 8px; }
+.grid { display: grid; gap: 18px; }
+.ref { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; transition: border-color .2s, transform .2s var(--ease); }
+button.ref:hover { border-color: var(--accent); transform: translateY(-1px); color: var(--ink); }
+.ref b { color: var(--accent); font-weight: 700; }
 
-  /* ---------- conversation ---------- */
-  .desk { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-  .desk-head { padding: 16px 24px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; }
-  .agent { width: 36px; height: 36px; border-radius: 50%; background: var(--brass-soft); display: grid; place-items: center; flex: none; }
-  .agent svg { width: 18px; height: 18px; }
-  .desk-head .who b { display: block; font-weight: 600; font-size: 14.5px; }
-  .desk-head .who span { font-size: 12.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
-  .desk-head .who span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3e9a6c; }
-  .desk-head .reset { margin-left: auto; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 13px; color: var(--ink-2); cursor: pointer; }
-  .desk-head .reset:hover { border-color: var(--brass); color: var(--ink); }
+/* ============================================================ home */
+.hero { position: relative; overflow: hidden; border-radius: 26px; background: var(--navy); color: #fff; padding: 46px 46px 40px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; min-height: 340px; }
+.hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(1200px 400px at 85% 10%, rgba(216,172,96,.22), transparent 60%), radial-gradient(800px 300px at 0% 100%, rgba(80,140,210,.18), transparent 60%); }
+.hero > * { position: relative; }
+.hero .eyebrow { color: #e2c38a; }
+.hero h2 { font: 600 42px/1.08 var(--serif); margin: 12px 0 14px; letter-spacing: -.02em; }
+.hero h2 em { font-style: normal; background: linear-gradient(90deg, #f3d9a6, #d8ac60); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { color: #b9c6d6; max-width: 480px; font-size: 15.5px; margin: 0 0 24px; }
+.hero .btn-primary { background: var(--accent); color: #1a1307; }
+.hero .btn-ghost { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); color: #fff; }
+.hero-art { width: 100%; height: 100%; min-height: 260px; }
+.plane-move { offset-path: path("M 30 230 C 130 60, 300 40, 420 120"); offset-rotate: auto; animation: fly 7s var(--ease) infinite; }
+@keyframes fly { 0% { offset-distance: 0%; opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+.dash-path { stroke-dasharray: 6 8; animation: dash 1.6s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -28; } }
+.float { animation: float 5s ease-in-out infinite; } @keyframes float { 50% { transform: translateY(-8px); } }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
+.kpi { padding: 18px 20px; }
+.kpi .label { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.kpi .value { font: 600 30px/1.1 var(--serif); margin-top: 8px; }
+.kpi .foot { font-size: 12px; color: var(--ink-2); margin-top: 4px; }
+.kpi .ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.action { padding: 20px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 8px; transition: transform .25s var(--ease), box-shadow .25s, border-color .25s; position: relative; overflow: hidden; }
+.action:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); border-color: var(--accent-line); }
+.action .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-3); color: var(--ink); transition: background .25s, color .25s; }
+.action:hover .ico { background: var(--accent); color: var(--accent-ink); }
+.action h3 { font: 600 16px/1.3 var(--serif); }
+.action p { margin: 0; color: var(--ink-2); font-size: 13.5px; }
+.action .go { position: absolute; right: 18px; top: 20px; color: var(--muted); transition: transform .25s var(--ease), color .25s; }
+.action:hover .go { transform: translateX(4px); color: var(--accent); }
+.try-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.try { border: 1px dashed var(--line-2); background: transparent; border-radius: 999px; padding: 7px 13px; font-size: 13px; color: var(--ink-2); transition: all .2s; }
+.try:hover { border-style: solid; border-color: var(--accent); color: var(--ink); background: var(--surface); }
 
-  #log { flex: 1; overflow: auto; padding: 28px 28px 12px; scroll-behavior: smooth; }
-  .welcome { max-width: 640px; margin: 8px auto 28px; text-align: center; }
-  .welcome h1 { font: 600 30px/1.2 var(--serif); margin: 0 0 8px; letter-spacing: -.2px; }
-  .welcome p { color: var(--ink-2); margin: 0 auto 22px; max-width: 520px; }
-  .starters { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; text-align: left; }
-  .starter { text-align: left; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; cursor: pointer; transition: border-color .15s, transform .15s; }
-  .starter:hover { border-color: var(--brass); transform: translateY(-1px); }
-  .starter b { display: block; font-weight: 600; font-size: 14px; margin-bottom: 2px; }
-  .starter span { font-size: 13px; color: var(--muted); }
+/* ============================================================ assistant */
+.chat-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; height: calc(100vh - 140px); }
+.chat { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.chat-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.avatar { width: 38px; height: 38px; border-radius: 12px; background: var(--navy); display: grid; place-items: center; flex: none; }
+.chat-head b { display: block; font-weight: 600; }
+.chat-head small { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+.log { flex: 1; overflow: auto; padding: 22px 24px 10px; }
+.msg { display: flex; gap: 12px; margin-bottom: 18px; animation: fadeUp .4s var(--ease); }
+.msg.me { justify-content: flex-end; }
+.bubble-me { background: var(--navy); color: #fff; padding: 10px 15px; border-radius: 16px 16px 4px 16px; max-width: 72%; white-space: pre-wrap; box-shadow: var(--shadow-1); }
+:root[data-theme="dark"] .bubble-me { background: var(--accent); color: var(--accent-ink); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bubble-me { background: var(--accent); color: var(--accent-ink); } }
+.ans { max-width: 82%; min-width: 0; }
+.ans .meta { font-size: 11.5px; color: var(--muted); margin: 2px 0 6px; }
+.ans-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px 16px 16px 16px; padding: 14px 18px; }
+.ans-card.soft { background: var(--accent-soft); border-color: transparent; }
+.ans-card p { margin: 0 0 8px; } .ans-card p:last-child { margin-bottom: 0; }
+.ans-card p.note { font-size: 12.5px; color: var(--muted); }
+.ans-card ul { list-style: none; padding: 0; margin: 6px 0 10px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.ans-card li { padding: 9px 12px; display: flex; gap: 10px; align-items: baseline; font-size: 13.5px; }
+.ans-card li + li { border-top: 1px solid var(--line); }
+.ans-card li .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--muted); transform: translateY(-1px); }
+.ans-card li.yes .dot { background: var(--good); } .ans-card li.no .dot { background: var(--bad); }
+.verdict { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+.verdict.yes { background: var(--good-bg); color: var(--good); } .verdict.no { background: var(--bad-bg); color: var(--bad); }
+.refs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.ans-tools { display: flex; gap: 4px; margin-top: 6px; opacity: 0; transition: opacity .2s; }
+.msg:hover .ans-tools, .ans-tools:focus-within { opacity: 1; }
+.tool { border: 0; background: none; color: var(--muted); padding: 5px 7px; border-radius: 8px; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+.tool:hover { background: var(--surface-3); color: var(--ink); } .tool.on { color: var(--accent); }
+.followups { display: flex; flex-wrap: wrap; gap: 6px; }
+.typing { display: inline-flex; gap: 5px; padding: 14px 18px; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: blink 1.2s infinite; }
+.typing i:nth-child(2) { animation-delay: .2s } .typing i:nth-child(3) { animation-delay: .4s }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.composer { border-top: 1px solid var(--line); padding: 14px 18px 16px; background: var(--surface); }
+.composer .box { display: flex; align-items: flex-end; gap: 8px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; padding: 8px 8px 8px 14px; transition: border-color .2s, box-shadow .2s; }
+.composer .box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent); }
+.composer textarea { flex: 1; border: 0; outline: 0; background: transparent; resize: none; max-height: 140px; padding: 7px 0; line-height: 1.5; }
+.send { width: 40px; height: 40px; border-radius: 12px; border: 0; background: var(--navy); color: #fff; display: grid; place-items: center; transition: transform .2s var(--ease), opacity .2s; flex: none; }
+:root[data-theme="dark"] .send { background: var(--accent); color: var(--accent-ink); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .send { background: var(--accent); color: var(--accent-ink); } }
+.send:hover { transform: scale(1.05); } .send:disabled { opacity: .45; transform: none; }
+.mic { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; color: var(--ink-2); flex: none; }
+.mic.live { background: var(--bad); color: #fff; border-color: var(--bad); animation: micPulse 1.2s infinite; }
+@keyframes micPulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--bad) 25%, transparent); } }
+.composer .hint { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 8px; gap: 10px; flex-wrap: wrap; }
+.side { display: flex; flex-direction: column; gap: 16px; overflow: auto; }
+.side .card { padding: 16px; }
+.mini-plan { display: flex; align-items: center; gap: 10px; padding: 9px 0; }
+.mini-plan + .mini-plan { border-top: 1px dashed var(--line); }
+.mini-plan .b { font: 600 14px var(--serif); } .mini-plan .t { font-size: 12px; color: var(--muted); }
+.mini-plan .v { margin-left: auto; text-align: right; font-weight: 600; } .mini-plan .v small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; }
+.used { display: flex; flex-direction: column; gap: 6px; }
+.used button { text-align: left; border: 1px solid var(--line); background: var(--surface-2); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; color: var(--ink-2); transition: border-color .2s; }
+.used button:hover { border-color: var(--accent); color: var(--ink); }
+.welcome { text-align: center; max-width: 600px; margin: 18px auto 26px; }
+.welcome h2 { font: 600 28px/1.2 var(--serif); margin: 12px 0 8px; }
+.welcome p { color: var(--ink-2); margin: 0 auto 20px; }
+.starters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; text-align: left; }
+.starter { border: 1px solid var(--line); background: var(--surface-2); border-radius: 14px; padding: 13px 15px; transition: transform .2s var(--ease), border-color .2s, box-shadow .2s; text-align: left; }
+.starter:hover { transform: translateY(-2px); border-color: var(--accent-line); box-shadow: var(--shadow-1); }
+.starter b { display: block; font-size: 13.5px; } .starter span { font-size: 12.5px; color: var(--muted); }
 
-  .row { display: flex; margin: 0 0 18px; }
-  .row.me { justify-content: flex-end; }
-  .bubble-me { background: var(--navy); color: #f4f1ea; padding: 10px 16px; border-radius: 16px 16px 4px 16px; max-width: 72%; white-space: pre-wrap; }
-  .reply { max-width: 82%; }
-  .reply .by { font-size: 12px; color: var(--muted); margin: 0 0 6px 2px; letter-spacing: .02em; }
-  .card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px 16px 16px 16px; padding: 14px 18px; }
-  .card p { margin: 0 0 8px; }
-  .card p:last-child { margin-bottom: 0; }
-  .card p.note { font-size: 13px; color: var(--muted); }
-  .card ul { list-style: none; padding: 0; margin: 4px 0 10px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
-  .card li { padding: 9px 12px; font-size: 14px; display: flex; gap: 10px; align-items: baseline; }
-  .card li + li { border-top: 1px solid var(--line); }
-  .card li .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--muted); transform: translateY(-1px); }
-  .card li.yes .dot { background: var(--ok); }
-  .card li.no .dot { background: var(--no); }
-  .verdict { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
-  .verdict.yes { background: var(--ok-soft); color: var(--ok); }
-  .verdict.no { background: var(--no-soft); color: var(--no); }
-  .card.soft { background: var(--brass-soft); border-color: transparent; }
-  .refs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .ref { font-size: 12px; color: var(--ink-2); border: 1px solid var(--line); background: var(--surface); padding: 3px 9px; border-radius: 999px; }
-  .ref::before { content: "§ "; color: var(--brass); font-weight: 600; }
+/* ============================================================ checker */
+.check-wrap { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 20px; align-items: start; }
+.form-stack { display: flex; flex-direction: column; gap: 18px; }
+.range { width: 100%; appearance: none; -webkit-appearance: none; height: 6px; border-radius: 999px; background: linear-gradient(to right, var(--accent) var(--p, 30%), var(--line-2) var(--p, 30%)); outline: none; margin: 10px 0 4px; }
+.range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); box-shadow: var(--shadow-1); cursor: grab; transition: transform .15s; }
+.range::-webkit-slider-thumb:active { transform: scale(1.15); cursor: grabbing; }
+.range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); cursor: grab; }
+.range:disabled { opacity: .4; }
+.ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+.hm { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.presets button { border: 1px solid var(--line); background: var(--surface-2); border-radius: 999px; padding: 5px 11px; font-size: 12.5px; color: var(--ink-2); transition: all .2s; }
+.presets button:hover, .presets button.on { border-color: var(--accent); color: var(--ink); background: var(--accent-soft); }
+.result { padding: 26px; position: relative; overflow: hidden; }
+.result::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .5s; pointer-events: none; }
+.result.good::before { opacity: 1; background: radial-gradient(600px 200px at 50% 0%, color-mix(in srgb, var(--good) 12%, transparent), transparent 70%); }
+.result.bad::before { opacity: 1; background: radial-gradient(600px 200px at 50% 0%, color-mix(in srgb, var(--bad) 10%, transparent), transparent 70%); }
+.result > * { position: relative; }
+.gauge { display: block; margin: 0 auto; width: 100%; max-width: 440px; }
+.gauge .needle { transition: transform .8s var(--ease); transform-origin: 220px 210px; transform-box: view-box; }
+.gauge .arc-fill { transition: stroke-dashoffset .8s var(--ease), stroke .4s; }
+.verdict-big { text-align: center; margin-top: -6px; }
+.verdict-big .v { display: inline-flex; align-items: center; gap: 10px; font: 600 28px/1.2 var(--serif); }
+.verdict-big .v .badge { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; animation: pop .5s var(--ease); }
+@keyframes pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } }
+.verdict-big .why { color: var(--ink-2); margin-top: 6px; }
+.money { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 22px 0 18px; }
+.money div { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.money small { color: var(--muted); font-size: 12px; } .money b { display: block; font: 600 22px/1.25 var(--serif); }
+.steps { display: flex; flex-direction: column; gap: 8px; }
+.step { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); animation: fadeUp .45s var(--ease) both; }
+.step .s-ico { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.step.ok .s-ico { background: var(--good-bg); color: var(--good); } .step.no .s-ico { background: var(--bad-bg); color: var(--bad); }
+.step b { font-weight: 600; font-size: 13.5px; } .step span:last-child { margin-left: auto; font-size: 12.5px; color: var(--muted); text-align: right; }
 
-  .typing { display: inline-flex; gap: 4px; padding: 14px 18px; }
-  .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: blink 1.2s infinite; }
-  .typing i:nth-child(2) { animation-delay: .2s; } .typing i:nth-child(3) { animation-delay: .4s; }
-  @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+/* ============================================================ plans */
+.plan-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; perspective: 1200px; }
+.plan-card { padding: 26px; position: relative; overflow: hidden; transition: transform .2s ease-out, box-shadow .3s; }
+.plan-card:hover { box-shadow: var(--shadow-2); }
+.plan-card .glare { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(400px 200px at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.35), transparent 60%); opacity: 0; transition: opacity .3s; mix-blend-mode: soft-light; }
+.plan-card:hover .glare { opacity: 1; }
+.plan-card.featured { border-color: var(--accent-line); background: linear-gradient(180deg, var(--accent-soft), var(--surface) 55%); }
+.plan-card .tag { position: absolute; right: 18px; top: 18px; }
+.plan-card h3 { font: 600 22px/1.2 var(--serif); }
+.plan-card .price { font: 600 44px/1 var(--serif); margin: 16px 0 4px; letter-spacing: -.02em; }
+.plan-card .price small { font: 500 15px var(--sans); color: var(--muted); }
+.plan-card .conv { color: var(--ink-2); font-size: 13px; }
+.plan-card ul { list-style: none; padding: 0; margin: 18px 0 20px; display: flex; flex-direction: column; gap: 9px; }
+.plan-card li { display: flex; gap: 9px; align-items: flex-start; font-size: 13.5px; color: var(--ink-2); }
+.plan-card li svg { color: var(--good); margin-top: 2px; }
+.thr-bar { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; margin-top: 6px; }
+.thr-bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent); width: 0; transition: width 1s var(--ease); }
+.timeline { padding: 24px; }
+.tl-track { position: relative; height: 92px; margin: 18px 11px 6px; }
+.tl-seg { position: absolute; top: 34px; height: 30px; border-radius: 9px; display: flex; align-items: center; padding: 0 12px; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; }
+.tl-seg.v1 { background: var(--surface-3); color: var(--ink-2); }
+.tl-seg.v2 { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-line); }
+.tl-marker { position: absolute; top: 20px; width: 2px; height: 58px; margin-left: -1px; background: var(--ink); transition: left .2s var(--ease); }
+.tl-marker::before { content: ""; position: absolute; top: -6px; left: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 15%, transparent); }
+.tl-change { position: absolute; top: 0; bottom: 4px; border-left: 2px dashed var(--accent); }
+.tl-change span { position: absolute; top: -4px; left: 6px; font-size: 11.5px; color: var(--accent); font-weight: 600; white-space: nowrap; }
+@media (max-width: 560px) { .tl-change span { left: auto; right: 6px; } }
+.tl-labels { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); padding: 0 2px; }
+.tl-out { margin-top: 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.t th { text-align: left; font-weight: 600; font-size: 12px; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; position: sticky; top: 0; background: var(--surface); }
+table.t td { padding: 11px 12px; border-bottom: 1px solid var(--line); }
+table.t tbody tr { transition: background .15s; }
+table.t tbody tr:hover { background: var(--surface-2); }
+table.t tbody tr.click { cursor: pointer; }
 
-  .composer { border-top: 1px solid var(--line); padding: 14px 20px 16px; background: var(--surface); }
-  .composer form { display: flex; gap: 10px; align-items: center; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 6px 6px 6px 16px; transition: border-color .15s; }
-  .composer form:focus-within { border-color: var(--brass); }
-  .composer input { flex: 1; border: 0; outline: 0; background: transparent; font: inherit; color: var(--ink); padding: 8px 0; min-width: 0; }
-  .composer button { background: var(--navy); color: #fff; border: 0; border-radius: 10px; width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer; flex: none; }
-  .composer button:disabled { opacity: .5; cursor: default; }
-  .composer button svg { width: 18px; height: 18px; }
-  .hint { font-size: 12px; color: var(--muted); margin: 8px 4px 0; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+/* ============================================================ policy */
+.lookup { display: flex; gap: 10px; align-items: center; }
+.lookup .input { font-size: 16px; padding: 12px 14px; letter-spacing: .04em; }
+.journey { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 26px 0 8px; }
+.jstep { text-align: center; position: relative; padding: 0 6px; opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s var(--ease); }
+.jstep.in { opacity: 1; transform: none; }
+.jstep .node { width: 46px; height: 46px; border-radius: 50%; margin: 0 auto 10px; display: grid; place-items: center; background: var(--surface-3); color: var(--ink-2); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line); position: relative; z-index: 1; }
+.jstep.ok .node { background: var(--good-bg); color: var(--good); box-shadow: 0 0 0 1px var(--good); }
+.jstep.no .node { background: var(--bad-bg); color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+.jstep.na .node { opacity: .55; }
+.jstep::before { content: ""; position: absolute; top: 23px; left: -50%; width: 100%; height: 2px; background: var(--line); z-index: 0; }
+.jstep:first-child::before { display: none; }
+.jstep.ok::before { background: var(--good); } .jstep.no::before { background: var(--bad); }
+.jstep b { display: block; font-size: 12.5px; } .jstep small { display: block; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.pol-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pol-head h3 { font: 600 24px/1.2 var(--serif); }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.facts div { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; }
+.facts small { color: var(--muted); font-size: 11.5px; display: block; } .facts b { font-weight: 600; }
 
-  @media (min-width: 901px) { body { overflow: hidden; } .shell { height: calc(100vh - 58px); } }
+/* ============================================================ flights & charts */
+.bars { display: flex; flex-direction: column; gap: 6px; }
+.bar-row { display: grid; grid-template-columns: 190px minmax(0, 1fr) 56px; align-items: center; gap: 12px; padding: 4px 6px; border-radius: 8px; }
+.bar-row:hover { background: var(--surface-2); }
+.bar-row .lbl { font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-row .track { height: 18px; display: flex; align-items: center; }
+.bar-row .fill { height: 14px; border-radius: 0 4px 4px 0; background: var(--chart); width: 0; transition: width .9s var(--ease); }
+.bar-row:hover .fill { filter: brightness(1.12); }
+.bar-row .val { font-size: 13px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.axis-x { display: grid; grid-template-columns: 190px minmax(0, 1fr) 56px; gap: 12px; padding: 0 6px; font-size: 11px; color: var(--muted); }
+.axis-x .ticks { position: relative; height: 14px; display: block; }
+.axis-x .ticks span { position: absolute; transform: translateX(-50%); }
+.tip { position: fixed; z-index: 60; pointer-events: none; background: var(--navy); color: #fff; font-size: 12.5px; padding: 9px 11px; border-radius: 10px; box-shadow: var(--shadow-2); opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; max-width: 280px; }
+.tip.on { opacity: 1; transform: none; }
+.tip b { display: block; margin-bottom: 2px; }
+.delay-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.delay-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.d-ok { background: var(--good-bg); color: var(--good); } .d-mid { background: var(--warn-bg); color: var(--warn); }
+.d-long { background: var(--bad-bg); color: var(--bad); } .d-cx { background: var(--surface-3); color: var(--ink); }
+.toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.toolbar .grow { flex: 1; min-width: 200px; }
 
-  /* ---------- small screens ---------- */
-  .rail-toggle { display: none; }
-  @media (max-width: 900px) {
-    .shell { grid-template-columns: 1fr; padding: 12px 16px; height: auto; min-height: calc(100vh - 60px); }
-    .rail { display: none; }
-    .rail.open { display: block; }
-    .rail-toggle { display: inline-block; }
-    .desk { height: calc(100vh - 100px); }
-    .starters { grid-template-columns: 1fr; }
-    .reply, .bubble-me { max-width: 92%; }
-    #log { padding: 20px 16px 8px; }
-    .topbar nav a { display: none; }
-  }
+/* ============================================================ currency */
+.fx { display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); gap: 12px; align-items: center; }
+.fx .side-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; padding: 14px; min-width: 0; }
+.fx select { background: transparent; border: 0; font-weight: 700; font-size: 15px; outline: none; }
+.fx .amount { width: 100%; border: 0; background: transparent; outline: none; font: 600 28px/1.25 var(--serif); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.swap { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; transition: transform .45s var(--ease), border-color .2s; }
+.swap:hover { border-color: var(--accent); }
+.swap.spin { transform: rotate(180deg); }
+.line-chart { width: 100%; height: auto; display: block; }
+.line-chart .ln { fill: none; stroke: var(--chart); stroke-width: 2; stroke-linejoin: round; }
+.line-chart .area { fill: var(--chart); opacity: .1; }
+.line-chart .grid line { stroke: var(--line); }
+.line-chart text { fill: var(--muted); font-size: 11px; font-family: var(--sans); }
+.line-chart .cross { stroke: var(--ink-2); stroke-dasharray: 3 3; opacity: 0; }
+.line-chart .dotm { fill: var(--chart); stroke: var(--surface); stroke-width: 2; opacity: 0; }
+.line-chart.hover .cross, .line-chart.hover .dotm { opacity: 1; }
+
+/* ============================================================ library */
+.lib { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 20px; height: calc(100vh - 140px); }
+.lib-list { overflow: auto; padding: 14px; }
+.lib-group { margin-bottom: 14px; }
+.lib-group h4 { margin: 8px 6px; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.lib-item { display: block; width: 100%; text-align: left; border: 0; background: none; border-radius: 10px; padding: 8px 10px; font-size: 13.5px; color: var(--ink-2); transition: background .15s; }
+.lib-item:hover { background: var(--surface-2); color: var(--ink); }
+.lib-item.on { background: var(--accent-soft); color: var(--ink); }
+.lib-item b { color: var(--accent); font-weight: 700; margin-right: 6px; }
+.lib-read { overflow: auto; padding: 32px 38px; }
+.lib-read h2 { font: 600 28px/1.2 var(--serif); margin: 6px 0 16px; }
+.lib-read .body p { font-size: 15.5px; line-height: 1.75; color: var(--ink-2); margin: 0 0 14px; max-width: 70ch; }
+mark { background: color-mix(in srgb, var(--accent) 30%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+
+/* ============================================================ overlays */
+.scrim { position: fixed; inset: 0; background: rgba(8,14,22,.45); backdrop-filter: blur(3px); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.scrim.on { opacity: 1; pointer-events: auto; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(480px, 100vw); background: var(--surface); z-index: 50; box-shadow: var(--shadow-2); transform: translateX(105%); transition: transform .4s var(--ease); display: flex; flex-direction: column; }
+.drawer.on { transform: none; }
+.drawer header { display: flex; align-items: center; gap: 10px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.drawer header h3 { font: 600 18px/1.3 var(--serif); }
+.drawer .body { padding: 22px; overflow: auto; flex: 1; }
+.drawer .body p { color: var(--ink-2); line-height: 1.75; }
+.palette { position: fixed; top: 14vh; left: 50%; width: min(620px, calc(100vw - 32px)); transform: translate(-50%, -10px) scale(.98); opacity: 0; pointer-events: none; z-index: 55; transition: all .22s var(--ease); overflow: hidden; }
+.palette.on { opacity: 1; pointer-events: auto; transform: translate(-50%, 0) scale(1); }
+.palette .pin { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.palette input { flex: 1; border: 0; outline: 0; background: transparent; font-size: 16px; }
+.palette ul { list-style: none; margin: 0; padding: 8px; max-height: 340px; overflow: auto; }
+.palette li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; cursor: pointer; color: var(--ink-2); }
+.palette li.on { background: var(--accent-soft); color: var(--ink); }
+.palette li small { margin-left: auto; color: var(--muted); font-size: 12px; }
+.toasts { position: fixed; bottom: 22px; right: 22px; z-index: 70; display: flex; flex-direction: column; gap: 10px; }
+.toast { background: var(--navy); color: #fff; padding: 11px 15px; border-radius: 12px; box-shadow: var(--shadow-2); font-size: 13.5px; display: flex; align-items: center; gap: 10px; animation: toastIn .35s var(--ease); }
+.toast.out { animation: toastOut .3s var(--ease) forwards; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+@keyframes toastOut { to { opacity: 0; transform: translateY(10px); } }
+.bottom-nav { display: none; }
+
+/* ============================================================ responsive */
+@media (max-width: 1180px) {
+  .chat-wrap { grid-template-columns: 1fr; } .chat-wrap .side { display: none; }
+  .check-wrap { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #rates-grid { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 900px) {
+  body { overflow: auto; }
+  .app, .app.collapsed { grid-template-columns: 1fr; height: auto; min-height: 100vh; }
+  .rail { display: none; }
+  .topbar { padding: 12px 16px; position: sticky; top: 0; }
+  .search-btn { min-width: 0; } .search-btn span, .search-btn kbd, .chip-status { display: none; }
+  .view { overflow: visible; padding-bottom: 76px; }
+  .screen { padding: 16px; }
+  .hero { grid-template-columns: 1fr; padding: 28px 22px; } .hero h2 { font-size: 30px; } .hero-art { min-height: 180px; }
+  .actions, .plan-cards { grid-template-columns: 1fr; }
+  .chat-wrap { height: calc(100vh - 150px); }
+  .starters { grid-template-columns: 1fr; }
+  .money { grid-template-columns: 1fr; }
+  .journey { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 18px; }
+  .jstep:nth-child(4)::before { display: none; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bar-row, .axis-x { grid-template-columns: 110px minmax(0, 1fr) 48px; }
+  .lib { grid-template-columns: 1fr; height: auto; } .lib-list { max-height: 260px; }
+  .lib-read { padding: 22px; }
+  .fx { grid-template-columns: 1fr; } .swap { margin: 0 auto; transform: rotate(90deg); } .swap.spin { transform: rotate(270deg); }
+  .bottom-nav { display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: var(--surface); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); justify-content: space-around; }
+  .bottom-nav a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; color: var(--muted); text-decoration: none; padding: 4px 6px; border-radius: 10px; }
+  .bottom-nav a.on { color: var(--accent); }
+  .toasts { left: 16px; right: 16px; bottom: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="/">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 4.5 6.8v8.1c0 7.1 4.8 12.6 11.5 14.6 6.7-2 11.5-7.5 11.5-14.6V6.8L16 2.5Z" fill="#c9b48d"/><path d="M16 5.6 7.4 8.9v6c0 5.6 3.6 10 8.6 11.7V5.6Z" fill="#0f2a44" opacity=".22"/><path d="m9.5 16.8 9.8-5.3 2.9.4-3.8 3.5 3.3 3.9-1.3.6-3.6-2.6-3.4 1.8-.3 2-1 .5-.6-2.6-2-2.2Z" fill="#0f2a44"/></svg>
-      <span><b>TripShield</b><small>Flight Delay Cover</small></span>
-    </a>
-    <nav>
-      <button class="rail-toggle" id="railToggle" type="button">Topics</button>
-      <a href="#" data-ask="Compare the Basic, Standard and Premium plans.">Plans</a>
-      <a href="#" data-ask="How soon will I receive the money after a qualifying delay?">Payouts</a>
-      <a href="#" class="pill" data-fill="What's the payout status of policy POL">Check my policy</a>
-    </nav>
-  </div>
-</header>
+<!-- ============================================================ icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="m12 16 4-5"/><circle cx="12" cy="16" r="1.4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="9" cy="9" r="6"/><path d="M15.5 9.3A6 6 0 1 1 9.3 15.5"/><path d="M9 6.5v5M7 8.5h3.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 10v10H4V10zM7 10l4-7a2 2 0 0 1 3 1.7V9h5a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 20H7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M17 14V4h3v10zM17 14l-4 7a2 2 0 0 1-3-1.7V15H5a2 2 0 0 1-2-2.3l1.3-7A2 2 0 0 1 6.3 4H17"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 4.5 5.6v5.6c0 4.7 3.2 8.4 7.5 9.9 4.3-1.5 7.5-5.2 7.5-9.9V5.6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11A8 8 0 0 0 5.6 6.4L4 8M4 4v4h4M4 13a8 8 0 0 0 14.4 4.6L20 16M20 20v-4h-4"/></symbol>
+</svg>
 
-<div class="shell">
-  <aside class="rail" id="rail">
-    <h3>Our plans today</h3>
-    <div class="plans" id="plans"></div>
-    <h3>Common questions</h3>
-    <div id="topics"></div>
+<div class="app" id="app">
+  <!-- ============================================================ rail -->
+  <aside class="rail" aria-label="Main">
+    <a class="brand" href="#/home" aria-label="TripShield home">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f3d9a6"/><stop offset="1" stop-color="#c8963f"/></linearGradient></defs><path d="M17 2.5 4.5 7.3v8.6c0 7.6 5.2 13.4 12.5 15.6 7.3-2.2 12.5-8 12.5-15.6V7.3Z" fill="url(#bg1)"/><path d="m11 17.5 4 4 8-8" fill="none" stroke="#0c1a29" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><b>TripShield</b><small>Flight delay cover</small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#/home" data-s="home"><svg class="i"><use href="#i-home"/></svg><span>Overview</span><span class="kbd">1</span></a>
+      <a href="#/assistant" data-s="assistant"><svg class="i"><use href="#i-chat"/></svg><span>Assistant</span><span class="kbd">2</span></a>
+      <a href="#/check" data-s="check"><svg class="i"><use href="#i-gauge"/></svg><span>Delay checker</span><span class="kbd">3</span></a>
+      <a href="#/plans" data-s="plans"><svg class="i"><use href="#i-layers"/></svg><span>Plans</span><span class="kbd">4</span></a>
+      <a href="#/policy" data-s="policy"><svg class="i"><use href="#i-file"/></svg><span>My policy</span><span class="kbd">5</span></a>
+      <a href="#/flights" data-s="flights"><svg class="i"><use href="#i-plane"/></svg><span>Flights &amp; insights</span><span class="kbd">6</span></a>
+      <a href="#/rates" data-s="rates"><svg class="i"><use href="#i-coins"/></svg><span>Currency</span><span class="kbd">7</span></a>
+      <a href="#/library" data-s="library"><svg class="i"><use href="#i-book"/></svg><span>Policy library</span><span class="kbd">8</span></a>
+    </nav>
+    <div class="rail-foot">
+      <div class="status-card"><b><i class="pulse"></i><span id="sc-mode">Online</span></b><div id="sc-rate" style="margin-top:6px">Loading rates…</div></div>
+      <button class="collapse-btn" id="collapse" aria-label="Collapse sidebar"><svg class="i"><use href="#i-chev"/></svg><span>Collapse</span></button>
+    </div>
   </aside>
 
-  <section class="desk" aria-label="Conversation">
-    <div class="desk-head">
-      <div class="agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.5 5.6v5.6c0 4.7 3.2 8.4 7.5 9.9 4.3-1.5 7.5-5.2 7.5-9.9V5.6L12 2.8Z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg></div>
-      <div class="who"><b>TripShield Policy Desk</b><span id="today">Answers from your policy wording</span></div>
-      <button class="reset" id="reset" type="button">New conversation</button>
-    </div>
+  <!-- ============================================================ main -->
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb"><small id="crumb-sub">TripShield</small><h1 id="crumb-title">Overview</h1></div>
+      <div class="top-actions">
+        <span class="chip-status" id="today-chip"><svg class="i" style="width:15px;height:15px"><use href="#i-cal"/></svg><span>Today</span></span>
+        <button class="search-btn" id="open-palette" aria-label="Open command palette"><svg class="i"><use href="#i-search"/></svg><span>Search or ask…</span><kbd>Ctrl K</kbd></button>
+        <button class="icon-btn" id="theme" aria-label="Toggle dark mode"><svg class="i"><use href="#i-moon"/></svg></button>
+      </div>
+    </header>
 
-    <div id="log" aria-live="polite"></div>
+    <main class="view" id="view">
+      <!-- ================================================== HOME -->
+      <section class="screen" data-screen="home" data-title="Overview" data-sub="Welcome">
+        <div class="hero">
+          <div>
+            <span class="eyebrow">Parametric travel insurance</span>
+            <h2>Flight delay cover,<br><em>explained in seconds.</em></h2>
+            <p>Ask in your own words, check a delay against your plan, follow a payout from purchase to payment, and see every amount in rupees at today's rate.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <a class="btn btn-primary" href="#/assistant"><svg class="i"><use href="#i-chat"/></svg>Ask the assistant</a>
+              <a class="btn btn-ghost" href="#/check"><svg class="i"><use href="#i-gauge"/></svg>Check a delay</a>
+            </div>
+          </div>
+          <svg class="hero-art" viewBox="0 0 460 300" role="img" aria-label="A plane flying along a route protected by a shield">
+            <defs>
+              <linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#6d9ad0" stop-opacity=".15"/><stop offset="1" stop-color="#d8ac60" stop-opacity=".9"/></linearGradient>
+              <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d8ac60" stop-opacity=".45"/><stop offset="1" stop-color="#d8ac60" stop-opacity="0"/></radialGradient>
+            </defs>
+            <g opacity=".2" fill="#c9d6e6"><circle cx="60" cy="60" r="1.6"/><circle cx="90" cy="80" r="1.6"/><circle cx="130" cy="50" r="1.6"/><circle cx="350" cy="40" r="1.6"/><circle cx="400" cy="70" r="1.6"/><circle cx="380" cy="230" r="1.6"/><circle cx="260" cy="260" r="1.6"/><circle cx="170" cy="250" r="1.6"/><circle cx="430" cy="160" r="1.6"/><circle cx="210" cy="30" r="1.6"/></g>
+            <path d="M 30 230 C 130 60, 300 40, 420 120" fill="none" stroke="url(#hg)" stroke-width="2.2" class="dash-path"/>
+            <circle cx="30" cy="230" r="6" fill="#6d9ad0"/><circle cx="30" cy="230" r="12" fill="none" stroke="#6d9ad0" stroke-opacity=".4"/>
+            <circle cx="420" cy="120" r="6" fill="#d8ac60"/><circle cx="420" cy="120" r="12" fill="none" stroke="#d8ac60" stroke-opacity=".5"/>
+            <text x="18" y="262" fill="#9fb3c9" font-size="12" font-family="Inter">DEL</text><text x="408" y="150" fill="#e2c38a" font-size="12" font-family="Inter">BOM</text>
+            <g class="plane-move"><path d="M-12 -2 L6 -2 L14 -10 L18 -10 L12 -2 L20 -2 L24 -6 L26 -6 L24 0 L26 6 L24 6 L20 2 L12 2 L18 10 L14 10 L6 2 L-12 2 Z" fill="#ffffff"/></g>
+            <g class="float" style="transform-box:fill-box"><g transform="translate(300 170)">
+              <circle cx="40" cy="44" r="70" fill="url(#glow)"/>
+              <path d="M40 4 8 16v22c0 19 13 33 32 39 19-6 32-20 32-39V16z" fill="#13263b" stroke="#d8ac60" stroke-width="2"/>
+              <path d="m25 41 10 10 21-21" fill="none" stroke="#d8ac60" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g></g>
+            <g class="float" style="animation-delay:-2s"><g transform="translate(64 96)">
+              <rect width="124" height="50" rx="12" fill="#13263b" stroke="rgba(255,255,255,.12)"/>
+              <text x="14" y="21" fill="#9fb3c9" font-size="10.5" font-family="Inter" letter-spacing=".5">DEPARTURE DELAY</text>
+              <text x="14" y="40" fill="#fff" font-size="16" font-weight="600" font-family="Fraunces, Georgia, serif">3 h 20 min</text>
+            </g></g>
+          </svg>
+        </div>
+        <div class="kpis stagger" id="kpis">
+          <div class="card kpi"><div class="label"><span class="ico"><svg class="i"><use href="#i-layers"/></svg></span>Plans on sale</div><div class="value num" data-count="3">0</div><div class="foot">Basic · Standard · Premium</div></div>
+          <div class="card kpi"><div class="label"><span class="ico"><svg class="i"><use href="#i-book"/></svg></span>Policy sections</div><div class="value num" data-count="29">0</div><div class="foot">Every answer cites one</div></div>
+          <div class="card kpi"><div class="label"><span class="ico"><svg class="i"><use href="#i-coins"/></svg></span>USD → INR</div><div class="value num" id="kpi-rate">—</div><div class="foot" id="kpi-rate-src">loading…</div></div>
+          <div class="card kpi"><div class="label"><span class="ico"><svg class="i"><use href="#i-plane"/></svg></span>Flight records</div><div class="value num" id="kpi-flights">0</div><div class="foot">January 2015, historical</div></div>
+        </div>
+        <div class="actions stagger">
+          <a class="card action" href="#/assistant"><span class="ico"><svg class="i"><use href="#i-chat"/></svg></span><svg class="i go"><use href="#i-arrow"/></svg><h3>Ask the assistant</h3><p>Plain-language answers with the policy section they come from. Understands typos and follow-ups.</p></a>
+          <a class="card action" href="#/check"><span class="ico"><svg class="i"><use href="#i-gauge"/></svg></span><svg class="i go"><use href="#i-arrow"/></svg><h3>Delay checker</h3><p>Slide the delay, pick a plan and purchase date, and see the verdict and payout instantly.</p></a>
+          <a class="card action" href="#/policy"><span class="ico"><svg class="i"><use href="#i-file"/></svg></span><svg class="i go"><use href="#i-arrow"/></svg><h3>Track my policy</h3><p>Follow a policy from purchase, to flight, to verdict and payment, step by step.</p></a>
+          <a class="card action" href="#/plans"><span class="ico"><svg class="i"><use href="#i-layers"/></svg></span><svg class="i go"><use href="#i-arrow"/></svg><h3>Compare plans</h3><p>Limits, payouts in three currencies, and the Standard rule change on a timeline.</p></a>
+          <a class="card action" href="#/flights"><span class="ico"><svg class="i"><use href="#i-bars"/></svg></span><svg class="i go"><use href="#i-arrow"/></svg><h3>Flights &amp; insights</h3><p>Search flights and see which airlines, airports and routes were disrupted most.</p></a>
+          <a class="card action" href="#/rates"><span class="ico"><svg class="i"><use href="#i-coins"/></svg></span><svg class="i go"><use href="#i-arrow"/></svg><h3>Currency</h3><p>Convert payouts between USD, EUR and INR at today's live rate.</p></a>
+        </div>
+        <div class="card card-pad" style="margin-top:20px">
+          <div class="card-head"><h3>Try asking</h3><span class="sub">opens the assistant</span></div>
+          <div class="try-row" id="home-try"></div>
+        </div>
+      </section>
 
-    <div class="composer">
-      <form id="f">
-        <input id="q" placeholder="Ask about your cover, a delay, a flight or your policy number" autocomplete="off" maxlength="1000" aria-label="Your question">
-        <button id="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </form>
-      <div class="hint"><span>Tip: mention your plan, the length of the delay, or your policy number for a precise answer.</span><span id="kb"></span></div>
-    </div>
-  </section>
+      <!-- ================================================== ASSISTANT -->
+      <section class="screen" data-screen="assistant" data-title="Assistant" data-sub="Ask anything about your cover">
+        <div class="chat-wrap">
+          <div class="card chat">
+            <div class="chat-head">
+              <div class="avatar"><svg class="i" style="color:#d8ac60"><use href="#i-shield"/></svg></div>
+              <div><b>TripShield Policy Desk</b><small><i class="pulse"></i><span id="chat-mode">Answers from your policy wording</span></small></div>
+              <button class="btn btn-ghost btn-sm" id="new-chat" style="margin-left:auto"><svg class="i" style="width:15px;height:15px"><use href="#i-refresh"/></svg>New chat</button>
+            </div>
+            <div class="log" id="log" aria-live="polite"></div>
+            <div class="composer">
+              <div class="followups" id="chips" style="margin:0 0 10px"></div>
+              <form class="box" id="ask-form">
+                <textarea id="q" rows="1" placeholder="Ask about your cover, a delay, a flight or your policy number…" aria-label="Your question" maxlength="1000"></textarea>
+                <button type="button" class="mic" id="mic" aria-label="Speak your question" hidden><svg class="i"><use href="#i-mic"/></svg></button>
+                <button class="send" id="send" aria-label="Send"><svg class="i"><use href="#i-send"/></svg></button>
+              </form>
+              <div class="hint"><span>Enter to send · Shift+Enter for a new line · mention your plan, delay or policy ID for a precise answer</span><span id="lib-count"></span></div>
+            </div>
+          </div>
+          <aside class="side">
+            <div class="card"><div class="card-head" style="margin-bottom:6px"><h3>Plans today</h3></div><div id="side-plans"></div><div class="muted" style="font-size:11.5px;margin-top:8px" id="side-rate"></div></div>
+            <div class="card"><div class="card-head" style="margin-bottom:8px"><h3>Sources in this chat</h3></div><div class="used" id="side-used"></div></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================================================== CHECKER -->
+      <section class="screen" data-screen="check" data-title="Delay checker" data-sub="Exact rules, instant verdict">
+        <div class="check-wrap">
+          <div class="card card-pad form-stack">
+            <div class="field"><label>Your plan</label>
+              <div class="seg" id="ck-plan" role="radiogroup" aria-label="Plan"><span class="thumb"></span>
+                <button type="button" data-v="basic" role="radio">Basic</button><button type="button" data-v="standard" role="radio">Standard</button><button type="button" data-v="premium" role="radio">Premium</button>
+              </div>
+            </div>
+            <label class="switch"><input type="checkbox" id="ck-cancel">The flight was cancelled</label>
+            <div class="field" id="ck-delay-field"><label for="ck-range">Departure delay · <span id="ck-delay-txt" class="num">2 h 0 min</span></label>
+              <input type="range" class="range" id="ck-range" min="0" max="480" step="5" value="120" aria-label="Departure delay in minutes">
+              <div class="ticks"><span>0</span><span>2 h</span><span>4 h</span><span>6 h</span><span>8 h</span></div>
+              <div class="hm" style="margin-top:10px"><input class="input num" id="ck-h" type="number" min="0" max="24" value="2" aria-label="Hours"><input class="input num" id="ck-m" type="number" min="0" max="59" value="0" aria-label="Minutes"></div>
+              <div class="presets" style="margin-top:10px"><button type="button" data-m="90">1 h 30</button><button type="button" data-m="150">2 h 30</button><button type="button" data-m="180">3 h</button><button type="button" data-m="200">3 h 20</button><button type="button" data-m="300">5 h</button></div>
+            </div>
+            <div class="hm"><div class="field"><label for="ck-buy">Bought on</label><input class="input" type="date" id="ck-buy" min="2014-12-01" max="2015-02-28"></div><div class="field"><label for="ck-fly">Flight date</label><input class="input" type="date" id="ck-fly" min="2014-12-01" max="2015-02-28"></div></div>
+            <div class="presets" id="ck-date-presets"><button type="button" data-b="2015-01-05" data-f="2015-01-20">Bought 5 Jan, before the rule change</button><button type="button" data-b="2015-01-12" data-f="2015-01-20">Bought 12 Jan, after it</button><button type="button" data-b="" data-f="">No dates</button></div>
+            <div class="field"><label for="ck-status">Policy status</label><select class="input" id="ck-status"><option value="ACTIVE">Active</option><option value="CANCELLED">Cancelled by customer</option></select></div>
+          </div>
+          <div class="card result" id="ck-result">
+            <svg class="gauge" viewBox="0 0 440 250" role="img" aria-label="Delay gauge">
+              <path d="M 40 210 A 180 180 0 0 1 400 210" fill="none" stroke="var(--surface-3)" stroke-width="22" stroke-linecap="round"/>
+              <path id="g-fill" class="arc-fill" d="M 40 210 A 180 180 0 0 1 400 210" fill="none" stroke="var(--accent)" stroke-width="22" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+              <g id="g-thr"><line x1="0" y1="0" x2="0" y2="0" stroke="var(--ink)" stroke-width="3"/><text font-size="12" font-weight="600" fill="var(--ink)" font-family="Inter" text-anchor="middle"></text></g>
+              <g fill="var(--muted)" font-size="11" font-family="Inter" text-anchor="middle"><text x="40" y="240">0</text><text x="400" y="240">8 h+</text></g>
+              <g class="needle" id="g-needle"><line x1="220" y1="210" x2="220" y2="62" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="220" cy="210" r="10" fill="var(--ink)"/><circle cx="220" cy="210" r="4" fill="var(--surface)"/></g>
+            </svg>
+            <div class="verdict-big" id="ck-verdict"></div>
+            <div class="money" id="ck-money"></div>
+            <div class="steps" id="ck-steps"></div>
+            <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" id="ck-explain"><svg class="i" style="width:15px;height:15px"><use href="#i-chat"/></svg>Explain this in the assistant</button><span class="muted" style="font-size:12px;align-self:center" id="ck-note"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================== PLANS -->
+      <section class="screen" data-screen="plans" data-title="Plans" data-sub="Limits, payouts and history">
+        <div class="plan-cards stagger" id="plan-cards"></div>
+        <div class="card timeline" style="margin-top:20px">
+          <div class="card-head"><h3>Which Standard rule applies to me?</h3><span class="sub">Drag the slider to your purchase date</span></div>
+          <div class="tl-track" id="tl-track">
+            <div class="tl-seg v1" id="tl-v1">Standard v1 · 3-hour limit</div>
+            <div class="tl-seg v2" id="tl-v2">Standard v2 · 2-hour limit</div>
+            <div class="tl-change" id="tl-change"><span>Rule change · 10 Jan 2015</span></div>
+            <div class="tl-marker" id="tl-marker"></div>
+          </div>
+          <input type="range" class="range" id="tl-range" min="0" max="61" value="35" aria-label="Purchase date">
+          <div class="tl-labels"><span>1 Dec 2014</span><span>1 Jan 2015</span><span>31 Jan 2015</span></div>
+          <div class="tl-out" id="tl-out"></div>
+        </div>
+        <div class="card card-pad" style="margin-top:20px">
+          <div class="card-head"><h3>Every plan version</h3><span class="sub">The history the payout platform keeps (SCD Type 2)</span></div>
+          <div style="overflow:auto"><table class="t" id="plan-table"><thead><tr><th>Plan</th><th>Limit</th><th>Payout</th><th>In INR today</th><th>Valid for policies bought</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- ================================================== POLICY -->
+      <section class="screen" data-screen="policy" data-title="My policy" data-sub="From purchase to payment">
+        <div class="card card-pad">
+          <form class="lookup" id="pol-form"><input class="input num" id="pol-id" placeholder="Policy ID, e.g. POL00048" aria-label="Policy ID" autocomplete="off"><button class="btn btn-primary">Track</button></form>
+          <div class="presets" style="margin-top:12px" id="pol-samples"></div>
+        </div>
+        <div id="pol-out" style="margin-top:20px"></div>
+      </section>
+
+      <!-- ================================================== FLIGHTS -->
+      <section class="screen" data-screen="flights" data-title="Flights & insights" data-sub="Historical records, January 2015">
+        <div class="toolbar"><div class="seg" id="fl-tab"><span class="thumb"></span><button type="button" data-v="insights">Insights</button><button type="button" data-v="search">Search flights</button></div></div>
+        <div id="fl-insights">
+          <div class="card card-pad">
+            <div class="card-head"><div><h3 id="ins-title">Airlines with the most disruption</h3><div class="sub">Share of flights delayed 2 hours or more, or cancelled</div></div>
+              <div class="right" style="display:flex;gap:8px;align-items:center"><div class="seg" id="ins-by"><span class="thumb"></span><button type="button" data-v="airline">Airline</button><button type="button" data-v="airport">Airport</button><button type="button" data-v="route">Route</button></div><button class="icon-btn" id="ins-table" aria-label="Show as table" title="Show as table"><svg class="i"><use href="#i-table"/></svg></button></div></div>
+            <div id="ins-chart"></div>
+            <p class="muted" style="font-size:12px;margin:12px 0 0" id="ins-note"></p>
+          </div>
+        </div>
+        <div id="fl-search" hidden>
+          <div class="card card-pad">
+            <div class="toolbar"><div class="grow"><input class="input" id="fl-q" placeholder="Airline, flight (UA 1962), route (BOS-JFK), airport or day (Jan 3)" aria-label="Search flights"></div><span class="pill" id="fl-count">—</span></div>
+            <p class="muted" style="font-size:12.5px;margin:-6px 0 10px">Click a flight to check its delay against your plan.</p>
+            <div style="overflow:auto;max-height:calc(100vh - 330px)"><table class="t"><thead><tr><th>Flight</th><th>Airline</th><th>Date</th><th>Route</th><th>Scheduled</th><th>Departure</th></tr></thead><tbody id="fl-rows"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================== RATES -->
+      <section class="screen" data-screen="rates" data-title="Currency" data-sub="USD · EUR · INR">
+        <div class="grid" style="grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)" id="rates-grid">
+          <div class="card card-pad">
+            <div class="card-head"><h3>Converter</h3><span class="pill good" id="fx-src">live</span></div>
+            <div class="fx">
+              <div class="side-box"><select id="fx-from" aria-label="From currency"><option>USD</option><option>EUR</option><option>INR</option></select><input class="amount num" id="fx-amt" type="number" value="100" min="0" step="any" aria-label="Amount"></div>
+              <button class="swap" id="fx-swap" aria-label="Swap currencies"><svg class="i"><use href="#i-swap"/></svg></button>
+              <div class="side-box"><select id="fx-to" aria-label="To currency"><option>INR</option><option>USD</option><option>EUR</option></select><div class="amount num" id="fx-out">—</div></div>
+            </div>
+            <div class="presets" style="margin-top:14px" id="fx-presets"><button type="button" data-a="40" data-c="USD">Basic payout · 40 USD</button><button type="button" data-a="60" data-c="USD">Standard · 60 USD</button><button type="button" data-a="100" data-c="USD">Premium · 100 USD</button></div>
+            <p class="muted" style="font-size:12.5px;margin:14px 0 0" id="fx-note"></p>
+          </div>
+          <div class="card card-pad">
+            <div class="card-head"><div><h3 id="fx-hist-title">USD to INR, Dec 2014 – Jan 2015</h3><div class="sub">Stored daily rates used for past flight dates</div></div><div class="right seg" id="fx-ser"><span class="thumb"></span><button type="button" data-v="usd">USD</button><button type="button" data-v="eur">EUR</button></div></div>
+            <svg class="line-chart" id="fx-chart" viewBox="0 0 520 240" role="img" aria-label="Exchange rate history"></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================== LIBRARY -->
+      <section class="screen" data-screen="library" data-title="Policy library" data-sub="4 documents · 29 sections">
+        <div class="lib">
+          <div class="card lib-list"><input class="input" id="lib-q" placeholder="Search the policy…" aria-label="Search the policy" style="margin-bottom:10px"><div id="lib-items"></div></div>
+          <div class="card lib-read" id="lib-read"></div>
+        </div>
+      </section>
+    </main>
+  </div>
 </div>
 
+<nav class="bottom-nav" id="bnav" aria-label="Main">
+  <a href="#/home" data-s="home"><svg class="i"><use href="#i-home"/></svg>Home</a>
+  <a href="#/assistant" data-s="assistant"><svg class="i"><use href="#i-chat"/></svg>Ask</a>
+  <a href="#/check" data-s="check"><svg class="i"><use href="#i-gauge"/></svg>Check</a>
+  <a href="#/policy" data-s="policy"><svg class="i"><use href="#i-file"/></svg>Policy</a>
+  <a href="#/flights" data-s="flights"><svg class="i"><use href="#i-plane"/></svg>Flights</a>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Policy section" aria-hidden="true">
+  <header><svg class="i" style="color:var(--accent)"><use href="#i-book"/></svg><div><div class="eyebrow" id="dr-doc"></div><h3 id="dr-title"></h3></div><button class="icon-btn" id="dr-close" style="margin-left:auto" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></header>
+  <div class="body"><div id="dr-text"></div><div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" id="dr-ask"><svg class="i" style="width:15px;height:15px"><use href="#i-chat"/></svg>Ask about this</button><button class="btn btn-ghost btn-sm" id="dr-open"><svg class="i" style="width:15px;height:15px"><use href="#i-book"/></svg>Open in library</button></div></div>
+</aside>
+<div class="card palette" id="palette" role="dialog" aria-label="Command palette">
+  <div class="pin"><svg class="i"><use href="#i-search"/></svg><input id="pal-q" placeholder="Go to a screen, or type a question and press Enter" aria-label="Command"><kbd>Esc</kbd></div>
+  <ul id="pal-list" role="listbox"></ul>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
 <script>
-const log = document.getElementById('log'), q = document.getElementById('q'), send = document.getElementById('send');
-let history = [];   // this chat's earlier questions, for follow-ups like "will I get it?"
-const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const time = () => new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
-
-const STARTERS = [
-  ['Check a delay', 'Does a 3-hour delay qualify on my plan?', "My flight left 3 hours late and I'm on the Standard plan. Will I get a payout?"],
-  ['Look up a flight', 'See the recorded delay for a January 2015 flight', 'Was flight UA 1962 on 3 January late enough for a Premium payout?'],
-  ['Explain my payout', 'Status, reason and amount in rupees', "Why didn't my policy POL00002 pay out? The flight was almost 3 hours late."],
-  ["What's not covered", 'Hotels, baggage, late purchases and more', 'Will you reimburse my hotel and meals while I wait for a delayed flight?'],
-];
-
-function welcome() {
-  log.innerHTML = ''; history = [];
-  const w = el('div', 'welcome');
-  w.append(el('h1', null, 'How can we help with your trip?'),
-           el('p', null, 'Ask about your flight delay cover in your own words. Every answer comes from our policy wording, with the section it is based on.'));
-  const grid = el('div', 'starters');
-  STARTERS.forEach(([t, s, ask]) => { const b = el('button', 'starter'); b.type = 'button'; b.append(el('b', null, t), el('span', null, s)); b.onclick = () => go(ask); grid.append(b); });
-  w.append(grid); log.append(w);
+"use strict";
+/* ============================================================ helpers */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const ico = (id, st = "") => `<svg class="i" style="${st}"><use href="#i-${id}"/></svg>`;
+const fmt = (n, d = 0) => Number(n).toLocaleString("en-IN", {minimumFractionDigits: d, maximumFractionDigits: d});
+const hm = m => m < 0 ? `${-m} min early` : `${Math.floor(m / 60)} h ${m % 60} min`;
+const nice = iso => { if (!iso) return "—"; const d = new Date(iso + "T00:00:00"); return d.toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"}); };
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const api = {
+  async get(p) { const r = await fetch(p); return r.json(); },
+  async post(p, b) { const r = await fetch(p, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(b)}); return r.json(); }
+};
+function toast(msg, icon = "check") {
+  const t = document.createElement("div"); t.className = "toast";
+  t.innerHTML = ico(icon, "width:16px;height:16px;color:#d8ac60") + `<span>${esc(msg)}</span>`;
+  $("#toasts").append(t); setTimeout(() => { t.classList.add("out"); setTimeout(() => t.remove(), 320); }, 2400);
 }
-
-function renderAnswer(card, text, intent) {
-  text = text.replace(/\n*\s*Source:[^\n]*$/s, '').trim();
-  const first = intent === 'delay_check' ? text.match(/^(Yes|No)\.\s*/) : null;
-  if (first) { card.append(el('span', 'verdict ' + (first[1] === 'Yes' ? 'yes' : 'no'), first[1] === 'Yes' ? 'Qualifies' : 'Does not qualify')); text = text.slice(first[0].length); }
-  let list = null;
-  text.split('\n').forEach(line => {
-    line = line.trim();
-    if (!line) { list = null; return; }
-    if (line.startsWith('- ')) {
-      if (!list) { list = el('ul'); card.append(list); }
-      const body = line.slice(2), li = el('li', /does not qualify/.test(body) ? 'no' : /qualifies|pays/.test(body) ? 'yes' : '');
-      li.append(el('span', 'dot'), el('span', null, body)); list.append(li); return;
-    }
-    list = null;
-    card.append(el('p', /^Note:|^This applies|^This comes|^Rupee amounts|^Your actual payout|^We use the rate/.test(line) ? 'note' : null, line));
-  });
+function countUp(el, to, d = 0, prefix = "") {
+  if (el._raf) cancelAnimationFrame(el._raf);
+  const from = el._val || 0, t0 = performance.now(), dur = reduced ? 0 : 800;
+  const step = t => { const k = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3), v = from + (to - from) * e;
+    el.textContent = prefix + fmt(v, d); el._val = v; if (k < 1) el._raf = requestAnimationFrame(step); };
+  el._raf = requestAnimationFrame(step);
 }
-
-function addMe(text) { const r = el('div', 'row me'); r.append(el('div', 'bubble-me', text)); log.append(r); log.scrollTop = log.scrollHeight; }
-function addReply(res) {
-  const r = el('div', 'row'), wrap = el('div', 'reply'), card = el('div', 'card' + (res.declined ? ' soft' : ''));
-  wrap.append(el('div', 'by', 'TripShield · ' + time()));
-  renderAnswer(card, res.answer, res.intent);
-  if (res.sources && res.sources.length) {
-    const refs = el('div', 'refs');
-    res.sources.forEach(s => refs.append(el('span', 'ref', s.replace(', section ', ' ').replace(/^(\w+ ?\w*) Process and Currency/, '$1 & Currency'))));
-    card.append(refs);
-  }
-  card.dataset.route = res.intent;
-  wrap.append(card); r.append(wrap); log.append(r); log.scrollTop = log.scrollHeight;
+function seg(root, onChange) {          // animated segmented control
+  const thumb = $(".thumb", root), btns = $$("button", root);
+  const place = () => { const b = btns.find(x => x.classList.contains("on")); if (b && b.offsetWidth) { thumb.style.left = b.offsetLeft + "px"; thumb.style.width = b.offsetWidth + "px"; } };
+  const set = (v, silent) => { btns.forEach(b => { const on = b.dataset.v === v; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); });
+    root.dataset.value = v; place(); if (!silent) onChange?.(v); };
+  btns.forEach(b => b.addEventListener("click", () => set(b.dataset.v)));
+  root.set = set; root.place = place; return root;
 }
+const placeSegs = () => $$(".seg").forEach(s => s.place?.());
+addEventListener("resize", placeSegs);
+function tip(e, html) { const t = $("#tip"); if (!html) { t.classList.remove("on"); return; }
+  t.innerHTML = html; t.classList.add("on");
+  t.style.left = Math.min(e.clientX + 14, innerWidth - t.offsetWidth - 10) + "px"; t.style.top = Math.min(e.clientY + 14, innerHeight - t.offsetHeight - 10) + "px"; }
 
-async function go(text) {
-  text = (text || '').trim();
-  if (!text || send.disabled) return;
-  if (log.querySelector('.welcome')) log.innerHTML = '';
-  addMe(text); q.value = ''; send.disabled = true;
-  const t = el('div', 'row'); const ty = el('div', 'card typing'); ty.append(el('i'), el('i'), el('i')); t.append(ty); log.append(t); log.scrollTop = log.scrollHeight;
-  try {
-    const [r] = await Promise.all([fetch('/api/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: text, history: history.slice(-5)})}), new Promise(ok => setTimeout(ok, 450))]);
-    const j = await r.json(); t.remove();
-    history.push(text);
-    addReply(j.error ? {answer: 'Sorry, something went wrong on our side. Please try again.', declined: true} : j);
-  } catch (e) { t.remove(); addReply({answer: 'We could not reach the policy desk. Please check your connection and try again.', declined: true}); }
-  send.disabled = false; q.focus();
+/* ============================================================ state */
+const S = { info: null, docs: [], docMap: {}, history: [], used: new Map(), inited: {}, plans: null, rates: null };
+const INIT = {}, ENTER = {};
+
+/* ============================================================ theme & shell */
+const themeBtn = $("#theme");
+const isDark = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+function applyTheme(t) {
+  if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  themeBtn.innerHTML = ico(isDark() ? "sun" : "moon"); themeBtn.setAttribute("aria-label", isDark() ? "Switch to light mode" : "Switch to dark mode");
 }
+applyTheme(store.get("ts-theme", null));
+themeBtn.addEventListener("click", () => { const t = isDark() ? "light" : "dark"; store.set("ts-theme", t); applyTheme(t); toast(t === "dark" ? "Dark mode on" : "Light mode on", t === "dark" ? "moon" : "sun"); });
+$("#collapse").addEventListener("click", () => { $("#app").classList.toggle("collapsed"); store.set("ts-collapsed", $("#app").classList.contains("collapsed")); setTimeout(() => { placeSegs(); S.placeTimeline?.(); }, 380); });
+if (store.get("ts-collapsed", false)) $("#app").classList.add("collapsed");
 
-document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); go(q.value); });
-document.getElementById('reset').onclick = welcome;
-document.getElementById('railToggle').onclick = () => document.getElementById('rail').classList.toggle('open');
-document.querySelectorAll('[data-ask]').forEach(a => a.onclick = e => { e.preventDefault(); go(a.dataset.ask); });
-document.querySelectorAll('[data-fill]').forEach(a => a.onclick = e => { e.preventDefault(); q.value = a.dataset.fill; q.focus(); });
+/* ============================================================ router */
+const SCREENS = ["home", "assistant", "check", "plans", "policy", "flights", "rates", "library"];
+function route() {
+  const [name, ...rest] = (location.hash.replace(/^#\/?/, "") || "home").split("/");
+  const s = SCREENS.includes(name) ? name : "home", arg = rest.length ? decodeURIComponent(rest.join("/")) : null;
+  $$(".screen").forEach(x => x.classList.toggle("on", x.dataset.screen === s));
+  $$("#nav a, #bnav a").forEach(a => a.classList.toggle("on", a.dataset.s === s));
+  const sc = $(`.screen[data-screen="${s}"]`); $("#crumb-title").textContent = sc.dataset.title; $("#crumb-sub").textContent = sc.dataset.sub;
+  document.title = `${sc.dataset.title} · TripShield`; $("#view").scrollTop = 0;
+  if (!S.inited[s]) { S.inited[s] = true; INIT[s]?.(); }
+  requestAnimationFrame(() => { placeSegs(); ENTER[s]?.(arg); });
+}
+addEventListener("hashchange", route);
+const go = (s, arg) => { const h = `#/${s}${arg ? "/" + encodeURIComponent(arg) : ""}`; if (location.hash === h) route(); else location.hash = h; };
 
-fetch('/api/info').then(r => r.json()).then(j => {
-  const plans = document.getElementById('plans');
-  j.plans.forEach(p => {
-    const d = el('div', 'plan');
-    d.append(el('span', 'n', p.name), el('span', 'p', p.payout + ' USD'),
-             el('span', 'inr', '≈ ₹' + p.inr.toLocaleString('en-IN')),
-             el('span', 't', `Pays when ${p.threshold / 60}+ hours late`));
-    plans.append(d);
-  });
-  const groups = {};
-  j.examples.forEach(x => (groups[x.group === 'Outside our policy' ? 'Other questions' : x.group] ||= []).push(x.question));
-  const topics = document.getElementById('topics');
-  Object.entries(groups).forEach(([g, qs], i) => {
-    const d = el('details', 'topic'); if (i === 0) d.open = true;
-    d.append(el('summary', null, g));
-    const box = el('div');
-    qs.forEach(t => { const b = el('button', 'q', t); b.type = 'button'; b.onclick = () => go(t); box.append(b); });
-    d.append(box); topics.append(d);
-  });
-  document.getElementById('kb').textContent = `Policy library: 4 documents · ${j.sections} sections`;
-  document.getElementById('today').textContent = `Today, ${j.today} · ${j.ai ? 'AI model on · ' : ''}${j.live_rates ? 'live exchange rates' : 'stored exchange rates'}${j.live_flights ? ' · live flight status' : ''}`;
-  const note = el('div', 'rate-note', j.live_rates ? j.rate_note.replace('Rupee amounts use', '₹ at') : 'Rupee amounts use stored rates');
-  plans.append(note);
+/* ============================================================ drawer (policy sections) */
+function openSection(id) {
+  const d = S.docMap[id]; if (!d) return;
+  $("#dr-doc").textContent = `${d.doc} · §${d.id}`; $("#dr-title").textContent = d.title;
+  $("#dr-text").innerHTML = d.text.split(/\n+/).map(p => `<p>${esc(p)}</p>`).join("");
+  $("#dr-ask").onclick = () => { closeDrawer(); askFromAnywhere(`Explain section ${d.id}: ${d.title}`); };
+  $("#dr-open").onclick = () => { closeDrawer(); go("library", d.id); };
+  $("#drawer").classList.add("on"); $("#drawer").setAttribute("aria-hidden", "false"); $("#scrim").classList.add("on"); $("#dr-close").focus();
+}
+function closeDrawer() { $("#drawer").classList.remove("on"); $("#drawer").setAttribute("aria-hidden", "true"); if (!$("#palette").classList.contains("on")) $("#scrim").classList.remove("on"); }
+$("#dr-close").addEventListener("click", closeDrawer);
+$("#scrim").addEventListener("click", () => { closeDrawer(); closePalette(); });
+const secOf = s => (String(s).match(/section (\d\.\d)/) || [])[1];
+
+/* ============================================================ command palette */
+const CMDS = [["home", "Overview", "home"], ["assistant", "Ask the assistant", "chat"], ["check", "Delay checker", "gauge"], ["plans", "Compare plans", "layers"],
+  ["policy", "Track my policy", "file"], ["flights", "Flights & insights", "plane"], ["rates", "Currency converter", "coins"], ["library", "Policy library", "book"],
+  ["theme", "Toggle dark mode", "moon"]];
+let palSel = 0;
+function renderPalette() {
+  const raw = $("#pal-q").value.trim(), q = raw.toLowerCase();
+  const items = CMDS.filter(c => !q || c[1].toLowerCase().includes(q)).map(c => ({k: c[0], label: c[1], icon: c[2], hint: c[0] === "theme" ? "Action" : "Go to"}));
+  const sections = q.length > 2 ? S.docs.filter(d => (d.title + " " + d.text).toLowerCase().includes(q)).slice(0, 4).map(d => ({k: "sec:" + d.id, label: `§${d.id} ${d.title}`, icon: "book", hint: "Policy"})) : [];
+  items.push(...sections);
+  if (raw) items.push({k: "ask", label: `Ask: “${raw}”`, icon: "send", hint: "Assistant"});
+  S.palItems = items; palSel = Math.max(0, Math.min(palSel, items.length - 1));
+  $("#pal-list").innerHTML = items.map((it, i) => `<li role="option" class="${i === palSel ? "on" : ""}" data-i="${i}">${ico(it.icon)}<span>${esc(it.label)}</span><small>${it.hint}</small></li>`).join("");
+  $$("#pal-list li").forEach(li => { li.onclick = () => runPal(+li.dataset.i); li.onmousemove = () => { if (palSel !== +li.dataset.i) { palSel = +li.dataset.i; $$("#pal-list li").forEach((x, j) => x.classList.toggle("on", j === palSel)); } }; });
+}
+function runPal(i) { const it = S.palItems[i]; if (!it) return; const raw = $("#pal-q").value.trim(); closePalette();
+  if (it.k === "ask") askFromAnywhere(raw); else if (it.k === "theme") themeBtn.click(); else if (it.k.startsWith("sec:")) openSection(it.k.slice(4)); else go(it.k); }
+function openPalette() { $("#palette").classList.add("on"); $("#scrim").classList.add("on"); $("#pal-q").value = ""; palSel = 0; renderPalette(); setTimeout(() => $("#pal-q").focus(), 30); }
+function closePalette() { $("#palette").classList.remove("on"); if (!$("#drawer").classList.contains("on")) $("#scrim").classList.remove("on"); }
+$("#open-palette").addEventListener("click", openPalette);
+$("#pal-q").addEventListener("input", () => { palSel = 0; renderPalette(); });
+$("#pal-q").addEventListener("keydown", e => {
+  if (e.key === "ArrowDown") { palSel = Math.min(palSel + 1, S.palItems.length - 1); renderPalette(); e.preventDefault(); }
+  if (e.key === "ArrowUp") { palSel = Math.max(palSel - 1, 0); renderPalette(); e.preventDefault(); }
+  if (e.key === "Enter") { runPal(palSel); e.preventDefault(); } });
+addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#palette").classList.contains("on") ? closePalette() : openPalette(); return; }
+  if (e.key === "Escape") { closePalette(); closeDrawer(); return; }
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || $("#palette").classList.contains("on");
+  if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && /^[1-8]$/.test(e.key)) go(SCREENS[+e.key - 1]);
 });
-welcome();
+
+/* ============================================================ HOME */
+INIT.home = () => { $$("#kpis [data-count]").forEach(el => countUp(el, +el.dataset.count)); };
+
+/* ============================================================ ASSISTANT */
+const STARTERS = [
+  ["Check a delay", "Does 3 h 20 min qualify on Basic?", "My flight left 3 hours and 20 minutes late and I'm on the Basic plan. Will I get a payout?"],
+  ["Cancelled flight", "What do I get if it's cancelled?", "my flight got cancelled what do i get"],
+  ["Explain my payout", "Why wasn't POL00002 paid?", "Why didn't my policy POL00002 pay out?"],
+  ["What's not covered", "Hotels, baggage, late purchase…", "what is not covered"]];
+const FOLLOW = {
+  delay_check: ["What about Premium?", "What if I bought it before 10 January?", "How soon is it paid?"],
+  policy_qa: ["What is not covered?", "How long does payment take?", "Compare the plans"],
+  multi_part: ["What is not covered?", "Compare the plans"],
+  plan_compare: ["My flight was 2.5 hours late on Standard", "Is a cancelled flight covered?"],
+  policy_lookup: ["When will it be paid?", "Which currency will I be paid in?"],
+  flight_lookup: ["Which airlines had the most delays?", "Is a cancelled flight covered?"],
+  coverage_overview: ["What is not covered?", "My flight was 3 hours late on Basic"],
+  exclusions_overview: ["Is a cancelled flight covered?", "Compare the plans"],
+  currency: ["Which currency will I be paid in?", "How much is the Premium payout in rupees?"],
+  delay_insights: ["Which routes had the most delays?", "Was flight DL 2948 on 1 January cancelled?"],
+  out_of_scope: ["What can you do?", "What is not covered?"], smalltalk: ["What can you do?", "Is a cancelled flight covered?"]};
+function chatWelcome() {
+  $("#log").innerHTML = `<div class="welcome stagger"><svg viewBox="0 0 120 90" width="120" height="90" aria-hidden="true"><circle cx="60" cy="45" r="40" fill="var(--accent-soft)"/><path d="M60 18 38 26v15c0 13 9 23 22 27 13-4 22-14 22-27V26z" fill="#13263b"/><path d="m49 44 7 7 15-15" fill="none" stroke="#d8ac60" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2>How can we help with your trip?</h2><p>Ask in your own words, typos welcome. Every answer shows the policy section it comes from, and I'll tell you when something isn't covered by our documents.</p>
+    <div class="starters">${STARTERS.map(s => `<button class="starter" data-q="${esc(s[2])}"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></button>`).join("")}</div></div>`;
+  $$(".starter", $("#log")).forEach(b => b.onclick = () => ask(b.dataset.q));
+  S.history = []; S.used.clear(); renderUsed(); setChips(["Is a cancelled flight covered?", "Compare the plans", "What is not covered?", "Convert 100 USD to INR"]);
+}
+function setChips(list) { $("#chips").innerHTML = list.map(t => `<button class="try" type="button">${esc(t)}</button>`).join("");
+  $$("#chips .try").forEach(b => b.onclick = () => ask(b.textContent)); }
+function renderUsed() {
+  const box = $("#side-used");
+  if (!S.used.size) { box.innerHTML = `<span class="muted" style="font-size:12.5px">Policy sections cited in answers appear here. Click one to read it.</span>`; return; }
+  box.innerHTML = [...S.used.values()].map(d => `<button data-id="${d.id}"><b style="color:var(--accent)">§${d.id}</b> ${esc(d.title)}</button>`).join("");
+  $$("button", box).forEach(b => b.onclick = () => openSection(b.dataset.id));
+}
+function renderAnswer(text, intent) {           // -> list of DOM blocks
+  text = String(text || "").replace(/\n*\s*Source:[^\n]*$/s, "").trim();
+  const blocks = [], first = intent === "delay_check" ? text.match(/^(Yes|No)\.\s*/) : null;
+  if (first) { const y = first[1] === "Yes", v = document.createElement("span"); v.className = `verdict ${y ? "yes" : "no"}`;
+    v.innerHTML = ico(y ? "check" : "x", "width:13px;height:13px") + (y ? "Qualifies" : "Does not qualify"); blocks.push(v); text = text.slice(first[0].length); }
+  let list = null;
+  text.split("\n").forEach(line => { line = line.trim(); if (!line) { list = null; return; }
+    if (line.startsWith("- ")) { if (!list) { list = document.createElement("ul"); blocks.push(list); }
+      const body = line.slice(2), li = document.createElement("li"); li.className = /does not qualify|minutes short/.test(body) ? "no" : /qualifies|pays/.test(body) ? "yes" : "";
+      li.innerHTML = `<span class="dot"></span><span>${esc(body)}</span>`; list.append(li); return; }
+    list = null; const p = document.createElement("p");
+    if (/^Note:|^This applies|^Rupee amounts|^Your actual payout|^We use the rate|^Recorded status/.test(line)) p.className = "note";
+    p.textContent = line; blocks.push(p); });
+  return blocks;
+}
+async function reveal(card, blocks) {          // progressive reveal: paragraphs type in, lists fade in
+  for (const b of blocks) { card.append(b); if (reduced) continue;
+    if (b.tagName === "P") { const full = b.textContent, n = full.length, k = Math.max(2, Math.ceil(n / 40)); b.textContent = "";
+      for (let i = 0; i < n; i += k) { b.textContent = full.slice(0, i + k); scrollLog(); await new Promise(r => setTimeout(r, 12)); } }
+    else { b.style.animation = "fadeUp .35s var(--ease) both"; await new Promise(r => setTimeout(r, 90)); } }
+}
+const scrollLog = () => { const l = $("#log"); l.scrollTop = l.scrollHeight; };
+const avatar = () => `<div class="avatar" style="width:32px;height:32px;border-radius:10px">${ico("shield", "color:#d8ac60;width:16px;height:16px")}</div>`;
+function addMe(text) { const m = document.createElement("div"); m.className = "msg me"; m.innerHTML = `<div class="bubble-me">${esc(text)}</div>`; $("#log").append(m); scrollLog(); }
+async function addReply(res) {
+  const m = document.createElement("div"); m.className = "msg";
+  const time = new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+  const via = res.rewritten_as ? " · understood with the AI model" : res.answered_by ? " · answered by the AI model" : "";
+  m.innerHTML = `${avatar()}<div class="ans"><div class="meta">TripShield · ${time}${via}</div><div class="ans-card ${res.declined ? "soft" : ""}"></div>
+    <div class="ans-tools"><button class="tool" data-a="copy">${ico("copy", "width:14px;height:14px")}Copy</button><button class="tool" data-a="up" aria-label="Helpful">${ico("up", "width:14px;height:14px")}</button><button class="tool" data-a="down" aria-label="Not helpful">${ico("down", "width:14px;height:14px")}</button></div></div>`;
+  $("#log").append(m); const card = $(".ans-card", m);
+  await reveal(card, renderAnswer(res.answer, res.intent));
+  const refs = (res.sources || []).map(s => { const id = secOf(s); if (id && S.docMap[id]) S.used.set(id, S.docMap[id]);
+    return id && S.docMap[id] ? `<button class="ref" data-id="${id}"><b>§${id}</b>${esc(S.docMap[id].title)}</button>` : `<span class="ref">${esc(s)}</span>`; });
+  if (refs.length) { card.insertAdjacentHTML("beforeend", `<div class="refs">${refs.join("")}</div>`); $$(".ref[data-id]", card).forEach(b => b.onclick = () => openSection(b.dataset.id)); }
+  renderUsed();
+  $$(".tool", m).forEach(t => t.onclick = async () => {
+    if (t.dataset.a === "copy") { try { await navigator.clipboard.writeText(card.innerText); toast("Answer copied", "copy"); } catch { toast("Couldn't copy here", "x"); } return; }
+    $$(".tool[data-a=up], .tool[data-a=down]", m).forEach(x => x.classList.remove("on")); t.classList.add("on");
+    toast(t.dataset.a === "up" ? "Thanks, glad it helped" : "Thanks. Try adding your plan, delay or policy ID.", t.dataset.a); });
+  setChips(FOLLOW[res.intent] || FOLLOW.policy_qa); scrollLog();
+}
+let busy = false;
+async function ask(text) {
+  text = (text || "").trim(); if (!text || busy) return;
+  if (!location.hash.startsWith("#/assistant")) go("assistant");
+  busy = true; $("#send").disabled = true;
+  if ($(".welcome", $("#log"))) $("#log").innerHTML = "";
+  addMe(text); $("#q").value = ""; autosize();
+  const t = document.createElement("div"); t.className = "msg"; t.innerHTML = `${avatar()}<div class="ans-card typing"><i></i><i></i><i></i></div>`;
+  $("#log").append(t); scrollLog();
+  try { const [res] = await Promise.all([api.post("/api/ask", {question: text, history: S.history.slice(-5)}), new Promise(r => setTimeout(r, reduced ? 0 : 380))]);
+    t.remove(); S.history.push(text); await addReply(res.error ? {answer: "Sorry, something went wrong on our side. Please try again.", declined: true} : res);
+  } catch { t.remove(); await addReply({answer: "We couldn't reach TripShield. Is the app still running?", declined: true}); }
+  busy = false; $("#send").disabled = false; $("#q").focus();
+}
+function askFromAnywhere(text) { if (!S.inited.assistant) { S.inited.assistant = true; INIT.assistant(); } go("assistant"); setTimeout(() => ask(text), 80); }
+const autosize = () => { const q = $("#q"); q.style.height = "auto"; q.style.height = Math.min(q.scrollHeight, 140) + "px"; };
+INIT.assistant = () => {
+  chatWelcome();
+  $("#ask-form").addEventListener("submit", e => { e.preventDefault(); ask($("#q").value); });
+  $("#q").addEventListener("input", autosize);
+  $("#q").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask($("#q").value); } });
+  $("#new-chat").addEventListener("click", () => { chatWelcome(); toast("New conversation", "refresh"); });
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR) { const mic = $("#mic"); mic.hidden = false; let rec = null;
+    mic.onclick = () => { if (rec) { rec.stop(); return; } rec = new SR(); rec.lang = "en-IN"; rec.interimResults = true;
+      rec.onresult = e => { $("#q").value = [...e.results].map(r => r[0].transcript).join(""); autosize(); if (e.results[e.results.length - 1].isFinal) ask($("#q").value); };
+      rec.onend = () => { rec = null; mic.classList.remove("live"); }; rec.onerror = () => toast("Microphone not available", "x");
+      mic.classList.add("live"); try { rec.start(); } catch { mic.classList.remove("live"); rec = null; } }; }
+};
+ENTER.assistant = () => setTimeout(() => $("#q").focus(), 50);
+
+/* ============================================================ CHECKER */
+const CK = { plan: "standard", delay: 120, cancelled: false, buy: "", fly: "", status: "ACTIVE", t: null };
+const GA = { cx: 220, cy: 210, r: 180, max: 480 };
+const angle = m => Math.PI * (1 - Math.min(Math.max(m, 0), GA.max) / GA.max);
+INIT.check = () => {
+  seg($("#ck-plan"), v => { CK.plan = v; runCheck(); }).set(CK.plan, true);
+  const range = $("#ck-range"), h = $("#ck-h"), mm = $("#ck-m");
+  const setDelay = (m, from) => { CK.delay = Math.max(0, Math.min(1440, Math.round(m))); if (from !== "range") range.value = Math.min(CK.delay, 480);
+    range.style.setProperty("--p", (Math.min(CK.delay, 480) / 480 * 100) + "%");
+    if (from !== "hm") { h.value = Math.floor(CK.delay / 60); mm.value = CK.delay % 60; }
+    $("#ck-delay-txt").textContent = hm(CK.delay); $$("#ck-delay-field .presets button").forEach(b => b.classList.toggle("on", +b.dataset.m === CK.delay)); runCheck(); };
+  CK.setDelay = setDelay;
+  range.addEventListener("input", () => setDelay(+range.value, "range"));
+  [h, mm].forEach(x => x.addEventListener("input", () => setDelay((+h.value || 0) * 60 + Math.min(59, +mm.value || 0), "hm")));
+  $$("#ck-delay-field .presets button").forEach(b => b.onclick = () => setDelay(+b.dataset.m));
+  $("#ck-cancel").addEventListener("change", e => { CK.cancelled = e.target.checked; [range, h, mm].forEach(x => x.disabled = CK.cancelled); runCheck(); });
+  $("#ck-buy").addEventListener("change", e => { CK.buy = e.target.value; $$("#ck-date-presets button").forEach(x => x.classList.remove("on")); runCheck(); });
+  $("#ck-fly").addEventListener("change", e => { CK.fly = e.target.value; $$("#ck-date-presets button").forEach(x => x.classList.remove("on")); runCheck(); });
+  $("#ck-status").addEventListener("change", e => { CK.status = e.target.value; runCheck(); });
+  $$("#ck-date-presets button").forEach(b => b.onclick = () => { CK.buy = b.dataset.b; CK.fly = b.dataset.f; $("#ck-buy").value = CK.buy; $("#ck-fly").value = CK.fly;
+    $$("#ck-date-presets button").forEach(x => x.classList.toggle("on", x === b)); runCheck(); });
+  $("#ck-explain").onclick = () => askFromAnywhere(CK.cancelled ? `My flight was cancelled and I have the ${CK.plan} plan. What do I get?`
+    : `I'm on the ${CK.plan} plan${CK.buy ? ` bought on ${nice(CK.buy)}` : ""} and my flight was ${hm(CK.delay).replace(" 0 min", "")} late. Do I qualify?`);
+  setDelay(CK.delay);
+};
+ENTER.check = arg => { if (!arg) return; const [p, m, b] = arg.split(":");
+  if (p) $("#ck-plan").set(p); if (b) { CK.buy = b; CK.fly = "2015-01-31"; $("#ck-buy").value = CK.buy; $("#ck-fly").value = CK.fly; }
+  if (m !== undefined && m !== "") CK.setDelay(+m); else runCheck(); };
+function runCheck() { clearTimeout(CK.t); CK.t = setTimeout(async () => {
+  try { const r = await api.post("/api/check", {plan: CK.plan, delay_minutes: CK.delay, purchase_date: CK.buy || null, flight_date: CK.fly || null, cancelled: CK.cancelled, status: CK.status});
+    if (r.error) { toast(r.error, "x"); return; } drawCheck(r); } catch { toast("Couldn't reach TripShield", "x"); } }, 110); }
+function drawCheck(r) {
+  const good = r.eligible, box = $("#ck-result");
+  box.classList.toggle("good", good); box.classList.toggle("bad", !good);
+  const pct = r.cancelled ? 100 : Math.min(r.delay_minutes, GA.max) / GA.max * 100;
+  const fill = $("#g-fill"); fill.style.strokeDashoffset = 100 - pct; fill.style.stroke = good ? "var(--good)" : "var(--bad)";
+  const a = r.cancelled ? 0 : angle(r.delay_minutes); $("#g-needle").style.transform = `rotate(${90 - a * 180 / Math.PI}deg)`;
+  const ta = angle(r.threshold), P = (rad) => [GA.cx + rad * Math.cos(ta), GA.cy - rad * Math.sin(ta)];
+  const [x1, y1] = P(GA.r - 18), [x2, y2] = P(GA.r + 18), [tx, ty] = P(GA.r + 34), ln = $("#g-thr line"), tt = $("#g-thr text");
+  ln.setAttribute("x1", x1); ln.setAttribute("y1", y1); ln.setAttribute("x2", x2); ln.setAttribute("y2", y2);
+  tt.setAttribute("x", tx); tt.setAttribute("y", ty + 4); tt.textContent = `limit ${r.threshold / 60} h`;
+  const why = r.cancelled && good ? "Cancelled flights are covered under every plan." : good ? `${hm(r.delay_minutes)} meets the ${r.threshold}-minute limit.`
+    : !r.steps[0].ok ? "The policy isn't active." : !r.steps[1].ok ? "Cover was bought on or after the flight date." : `${r.short_by} minutes short of the ${r.threshold}-minute limit.`;
+  $("#ck-verdict").innerHTML = `<div class="v"><span class="badge" style="background:var(--${good ? "good" : "bad"}-bg);color:var(--${good ? "good" : "bad"})">${ico(good ? "check" : "x")}</span>${good ? "Qualifies" : "Does not qualify"}</div>
+    <div class="why">${esc(why)} <span class="pill accent" style="margin-left:6px">${esc(r.plan)} · version from ${nice(r.version_from)}</span></div>`;
+  const pay = good ? r.payout : r.full_payout;
+  if (!$("#ck-money b")) $("#ck-money").innerHTML = ["USD", "EUR", "INR"].map(c => `<div><small></small><b class="num">0</b></div>`).join("");
+  $$("#ck-money div").forEach((dv, i) => { $("small", dv).textContent = (i === 0 ? (good ? "Payout" : "Plan payout, not due") + " · " : "") + ["USD", "EUR", "INR"][i];
+    const b = $("b", dv); countUp(b, [pay.usd, pay.eur, pay.inr][i], i === 2 ? 0 : 2, ["$", "€", "₹"][i]); b.style.opacity = good ? 1 : .45; });
+  $("#ck-steps").innerHTML = r.steps.map((s, i) => `<div class="step ${s.ok ? "ok" : "no"}" style="animation-delay:${i * 70}ms"><span class="s-ico">${ico(s.ok ? "check" : "x", "width:14px;height:14px")}</span><b>${esc(s.label)}</b><span>${esc(s.detail)}</span></div>`).join("");
+  $("#ck-note").textContent = r.rate_note;
+}
+
+/* ============================================================ PLANS */
+INIT.plans = async () => {
+  $("#plan-cards").innerHTML = [1, 2, 3].map(() => `<div class="card skeleton" style="height:360px"></div>`).join("");
+  const d = S.plans || (S.plans = await api.get("/api/plans"));
+  const cur = d.versions.filter(v => v.current);
+  const perks = { Basic: ["Pays from a 3-hour departure delay", "Full payout if the flight is cancelled", "Automatic, no claim form"],
+    Standard: ["Pays from a 2-hour delay (bought from 10 Jan 2015)", "Full payout if the flight is cancelled", "Automatic, no claim form"],
+    Premium: ["Pays from a 2-hour departure delay", "Highest fixed payout", "Full payout if the flight is cancelled"] };
+  $("#plan-cards").innerHTML = cur.map(p => `<div class="card plan-card ${p.name === "Premium" ? "featured" : ""}"><span class="glare"></span>
+      ${p.name === "Premium" ? `<span class="pill accent tag">${ico("spark", "width:13px;height:13px")}Highest payout</span>` : ""}
+      <span class="eyebrow">${p.plan_id}</span><h3>${p.name}</h3>
+      <div class="price num"><span data-v="${p.payout.usd}">0</span> <small>USD fixed</small></div>
+      <div class="conv num">≈ ₹${fmt(p.payout.inr)} · €${fmt(p.payout.eur, 2)} at today's rate</div>
+      <div style="margin-top:16px;font-size:12.5px;color:var(--muted)">Delay limit · ${p.threshold} minutes</div><div class="thr-bar"><i data-w="${p.threshold / 240 * 100}"></i></div>
+      <ul>${perks[p.name].map(x => `<li>${ico("check", "width:15px;height:15px")}<span>${x}</span></li>`).join("")}</ul>
+      <a class="btn ${p.name === "Premium" ? "btn-primary" : "btn-ghost"}" href="#/check/${p.name.toLowerCase()}:${p.threshold}" style="width:100%;justify-content:center">Check a delay on ${p.name}</a></div>`).join("");
+  $$(".plan-card .price span").forEach(s => countUp(s, +s.dataset.v));
+  setTimeout(() => $$(".thr-bar i").forEach(i => i.style.width = i.dataset.w + "%"), 80);
+  if (!reduced && matchMedia("(hover: hover)").matches) $$(".plan-card").forEach(c => {
+    c.addEventListener("mousemove", e => { const b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+      c.style.transform = `rotateY(${(x - .5) * 7}deg) rotateX(${(.5 - y) * 7}deg) translateY(-4px)`; c.style.setProperty("--gx", x * 100 + "%"); c.style.setProperty("--gy", y * 100 + "%"); });
+    c.addEventListener("mouseleave", () => c.style.transform = ""); });
+  $("#plan-table tbody").innerHTML = d.versions.map(v => `<tr><td><b>${v.name}</b> <span class="muted">${v.plan_id}</span></td><td class="num">${v.threshold} min (${v.threshold / 60} h)</td><td class="num">${v.payout.usd} USD</td><td class="num">₹${fmt(v.payout.inr)}</td>
+    <td>${nice(v.valid_from)} → ${v.valid_to.startsWith("9999") ? "today" : nice(v.valid_to)}</td><td>${v.current ? '<span class="pill good">Current</span>' : '<span class="pill">Closed</span>'}</td></tr>`).join("");
+  // timeline: day 0 = 1 Dec 2014, day 40 = 10 Jan 2015 (rule change), day 61 = 31 Jan 2015
+  const days = 61, change = 40, track = $("#tl-track"), range = $("#tl-range");
+  const upd = () => { const n = +range.value, d8 = new Date(2014, 11, 1 + n), w = track.clientWidth;
+    $("#tl-marker").style.left = (n / days * w) + "px"; range.style.setProperty("--p", (n / days * 100) + "%");
+    const v2 = n >= change, iso = `${d8.getFullYear()}-${String(d8.getMonth() + 1).padStart(2, "0")}-${String(d8.getDate()).padStart(2, "0")}`;
+    $("#tl-out").innerHTML = `<span class="pill ${v2 ? "accent" : ""}">${ico("cal", "width:13px;height:13px")}Bought ${nice(iso)}</span>
+      <span>A Standard policy bought on this date needs a departure delay of <b>${v2 ? "120 minutes (2 h)" : "180 minutes (3 h)"}</b> or more.</span>
+      <a class="btn btn-ghost btn-sm" href="#/check/standard:150:${iso}">Try a 2 h 30 delay with this date</a>`; };
+  const place = () => { const w = track.clientWidth, cx = change / days * w;
+    Object.assign($("#tl-v1").style, {left: "0px", width: (cx - 4) + "px"}); Object.assign($("#tl-v2").style, {left: cx + "px", width: (w - cx) + "px"});
+    $("#tl-change").style.left = cx + "px"; upd(); };
+  S.placeTimeline = place; range.addEventListener("input", upd); addEventListener("resize", place); place();
+};
+ENTER.plans = () => S.placeTimeline?.();
+
+/* ============================================================ POLICY */
+const SAMPLES = [["POL00048", "Eligible, not yet paid"], ["POL00004", "Cancelled flight, paid"], ["POL00002", "Below the limit"], ["POL00006", "Bought after flight"], ["POL00028", "Policy cancelled"]];
+INIT.policy = () => {
+  $("#pol-samples").innerHTML = `<span class="muted" style="font-size:12.5px;align-self:center">Try:</span>` + SAMPLES.map(s => `<button type="button" data-id="${s[0]}"><b>${s[0]}</b> · ${s[1]}</button>`).join("");
+  $$("#pol-samples button").forEach(b => b.onclick = () => { $("#pol-id").value = b.dataset.id; trackPolicy(b.dataset.id); });
+  $("#pol-form").addEventListener("submit", e => { e.preventDefault(); trackPolicy($("#pol-id").value); });
+  $("#pol-out").innerHTML = `<div class="card empty"><svg viewBox="0 0 120 90"><rect x="22" y="14" width="76" height="62" rx="10" fill="var(--surface-3)"/><rect x="34" y="28" width="40" height="6" rx="3" fill="var(--line-2)"/><rect x="34" y="42" width="52" height="6" rx="3" fill="var(--line-2)"/><rect x="34" y="56" width="30" height="6" rx="3" fill="var(--accent)"/></svg><div>Enter a policy ID, or pick one above, to follow it from purchase to payment.</div></div>`;
+};
+ENTER.policy = arg => { if (arg) { $("#pol-id").value = arg; trackPolicy(arg); } };
+async function trackPolicy(id) {
+  id = (id || "").trim(); if (!id) { toast("Enter a policy ID", "x"); return; }
+  $("#pol-out").innerHTML = `<div class="card card-pad"><div class="skeleton" style="height:28px;width:40%"></div><div class="skeleton" style="height:90px;margin-top:20px"></div></div>`;
+  let r; try { r = await api.get("/api/policy?id=" + encodeURIComponent(id)); } catch { r = {error: "Couldn't reach TripShield."}; }
+  if (r.error) { $("#pol-out").innerHTML = `<div class="card empty">${ico("x", "width:28px;height:28px;color:var(--bad)")}<div style="margin-top:8px">${esc(r.error)}</div></div>`; return; }
+  const p = r.policy, el = r.eligible, rec = p.recon_status;
+  const delayTxt = r.cancelled ? "Flight cancelled" : r.departure_delay == null ? "No record" : r.departure_delay <= 0 ? "On time" : `${hm(r.departure_delay)} late`;
+  const before = p.purchase_date < p.travel_date, active = p.status === "ACTIVE";
+  const meets = r.cancelled || (r.departure_delay ?? -1) >= +p.threshold_applied, paid = rec === "PAID";
+  const steps = [
+    {i: "card", t: "Purchased", s: nice(p.purchase_date) + (before ? "" : " · after flight"), st: before ? "ok" : "no"},
+    {i: "flag", t: "Policy status", s: p.status, st: active ? "ok" : "no"},
+    {i: "plane", t: r.flight_code, s: `${r.origin} → ${r.destination || "?"} · ${nice(p.travel_date)}`, st: "ok"},
+    {i: "clock", t: "Departure", s: delayTxt, st: meets ? "ok" : "no"},
+    {i: "shield", t: el ? "Eligible" : "Not eligible", s: `limit ${p.threshold_applied} min`, st: el ? "ok" : "no"},
+    {i: "coins", t: paid ? "Paid" : el ? "Not paid yet" : "No payout", s: paid ? nice(p.paid_date) : el ? "flagged for payment" : "—", st: paid ? "ok" : el ? "no" : "na"}];
+  $("#pol-out").innerHTML = `<div class="card card-pad">
+    <div class="pol-head"><h3 class="num">${esc(p.policy_id)}</h3><span class="pill ${el ? "good" : "bad"}">${el ? "Eligible" : "Not eligible"}</span><span class="pill">${esc(rec)}</span><span class="muted" style="margin-left:auto">${esc(r.airline)}</span></div>
+    <div class="journey" id="journey">${steps.map(s => `<div class="jstep ${s.st}"><div class="node">${ico(s.i)}</div><b>${esc(s.t)}</b><small>${esc(s.s)}</small></div>`).join("")}</div>
+    <div class="facts"><div><small>Plan</small><b>${{PL01: "Basic", PL02: "Standard", PL03: "Premium"}[p.plan_id]} · ${p.plan_id}</b></div><div><small>Currency</small><b>${esc(p.currency || "USD")}</b></div>
+      <div><small>Payout due</small><b class="num">${r.payout.usd} USD · ₹${fmt(r.payout.inr)}</b></div><div><small>Customer</small><b class="num">${esc(p.customer_id)}</b></div></div>
+    <div class="ans-card" style="margin-top:18px;border-radius:14px" id="pol-exp"></div>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" id="pol-ask">${ico("chat", "width:15px;height:15px")}Ask about this policy</button><button class="btn btn-ghost btn-sm" id="pol-copy">${ico("copy", "width:15px;height:15px")}Copy ID</button></div></div>`;
+  $$("#journey .jstep").forEach((j, i) => setTimeout(() => j.classList.add("in"), reduced ? 0 : 120 + i * 160));
+  renderAnswer(r.explanation, "policy_lookup").forEach(b => $("#pol-exp").append(b));
+  $("#pol-ask").onclick = () => askFromAnywhere(`Why was policy ${p.policy_id} ${el ? "eligible" : "not paid"}?`);
+  $("#pol-copy").onclick = async () => { try { await navigator.clipboard.writeText(p.policy_id); toast("Policy ID copied", "copy"); } catch { toast("Couldn't copy here", "x"); } };
+}
+
+/* ============================================================ FLIGHTS */
+INIT.flights = () => {
+  seg($("#fl-tab"), v => { $("#fl-insights").hidden = v !== "insights"; $("#fl-search").hidden = v !== "search"; if (v === "search") { searchFlights(); setTimeout(() => $("#fl-q").focus(), 50); } else drawInsights(); }).set("insights", true);
+  seg($("#ins-by"), v => loadInsights(v)).set("airline", true);
+  $("#ins-table").onclick = () => { S.insTable = !S.insTable; $("#ins-table").classList.toggle("on", S.insTable); drawInsights(); };
+  let t; $("#fl-q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(searchFlights, 160); });
+  loadInsights("airline");
+};
+async function loadInsights(by) {
+  $("#ins-chart").innerHTML = `<div class="skeleton" style="height:300px"></div>`;
+  S.ins = await api.get("/api/insights?by=" + by);
+  $("#ins-title").textContent = {airline: "Airlines", airport: "Departure airports", route: "Routes (3 or more flights)"}[by] + " with the most disruption";
+  $("#ins-note").textContent = S.ins.note + " Hover a bar for details; the table button shows the numbers."; drawInsights();
+}
+function drawInsights() {
+  const rows = S.ins?.rows || [], box = $("#ins-chart"); if (!rows.length) { box.innerHTML = `<div class="empty">No data</div>`; return; }
+  if (S.insTable) { box.innerHTML = `<div style="overflow:auto"><table class="t"><thead><tr><th>${esc(S.ins.by)}</th><th>Flights</th><th>Delayed 2h+</th><th>Cancelled</th><th>Avg delay</th><th>Disrupted</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.label)}</td><td class="num">${r.flights}</td><td class="num">${r.delayed_2h}</td><td class="num">${r.cancelled}</td><td class="num">${r.avg_delay ?? "—"} min</td><td class="num"><b>${Math.round(r.disruption * 100)}%</b></td></tr>`).join("")}</tbody></table></div>`; return; }
+  const max = Math.max(.1, Math.ceil(Math.max(...rows.map(r => r.disruption)) * 10) / 10), ticks = [0, max / 2, max];
+  box.innerHTML = `<div class="bars">${rows.map(r => `<div class="bar-row"><span class="lbl" title="${esc(r.label)}">${esc(r.label)}</span><span class="track"><span class="fill" data-w="${r.disruption / max * 100}"></span></span><span class="val">${Math.round(r.disruption * 100)}%</span></div>`).join("")}</div>
+    <div class="axis-x" style="margin-top:6px"><span></span><span class="ticks">${ticks.map(t => `<span style="left:${t / max * 100}%">${Math.round(t * 100)}%</span>`).join("")}</span><span></span></div>`;
+  requestAnimationFrame(() => $$(".fill", box).forEach((f, i) => setTimeout(() => f.style.width = f.dataset.w + "%", reduced ? 0 : i * 40)));
+  $$(".bar-row", box).forEach((row, i) => { const r = rows[i];
+    row.addEventListener("mousemove", e => tip(e, `<b>${esc(r.label)}</b>${r.flights} flights · ${r.delayed_2h} delayed 2h+ · ${r.cancelled} cancelled<br>Average delay ${r.avg_delay ?? "—"} min · ${Math.round(r.disruption * 100)}% disrupted`));
+    row.addEventListener("mouseleave", e => tip(e, null)); });
+}
+async function searchFlights() {
+  const q = $("#fl-q").value; let r; try { r = await api.get(`/api/flights?q=${encodeURIComponent(q)}&limit=120`); } catch { return; }
+  $("#fl-count").textContent = `${r.total} flight${r.total === 1 ? "" : "s"}`;
+  const pill = f => f.cancelled ? `<span class="delay-pill d-cx">Cancelled${f.reason ? " · " + ({A: "airline", B: "weather", C: "air system"}[f.reason] || f.reason) : ""}</span>`
+    : f.delay <= 15 ? `<span class="delay-pill d-ok">${f.delay <= 0 ? "On time" : f.delay + " min"}</span>` : f.delay < 120 ? `<span class="delay-pill d-mid">${f.delay} min</span>` : `<span class="delay-pill d-long">${hm(f.delay)}</span>`;
+  $("#fl-rows").innerHTML = r.flights.map(f => `<tr class="click" tabindex="0" data-code="${esc(f.code)}" data-delay="${f.delay ?? 0}" data-cx="${f.cancelled}"><td><b class="num">${esc(f.code)}</b></td><td>${esc(f.airline || "")}</td><td class="num">${f.day} Jan 2015</td><td>${esc(f.origin)} → ${esc(f.destination)}</td><td class="num">${f.scheduled.slice(0, 2)}:${f.scheduled.slice(2)}</td><td>${pill(f)}</td></tr>`).join("")
+    || `<tr><td colspan="6"><div class="empty">No flights match “${esc(q)}”.</div></td></tr>`;
+  $$("#fl-rows tr.click").forEach(tr => { const open = () => { if (tr.dataset.cx === "true") { askFromAnywhere(`Was flight ${tr.dataset.code} cancelled?`); return; }
+      go("check", `premium:${Math.max(0, +tr.dataset.delay)}`); toast(`Checking ${tr.dataset.code}'s delay against a plan`, "gauge"); };
+    tr.onclick = open; tr.onkeydown = e => { if (e.key === "Enter") open(); }; });
+}
+
+/* ============================================================ RATES */
+INIT.rates = async () => {
+  S.rates = S.rates || await api.get("/api/rates");
+  const t = S.rates.today, live = t.source !== "stored table";
+  $("#fx-src").textContent = live ? `live · ${t.source}` : "stored rates"; $("#fx-src").className = "pill " + (live ? "good" : "");
+  $("#fx-note").textContent = `${live ? "Today's live rate" : "Latest stored rate"} (${nice(t.date)}): 1 USD = ₹${t.usd.toFixed(2)}, 1 EUR = ₹${t.eur.toFixed(2)}. Your actual payout uses the rate for your flight date.`;
+  const conv = () => { const a = +$("#fx-amt").value || 0, f = $("#fx-from").value, to = $("#fx-to").value, rr = {USD: t.usd, EUR: t.eur, INR: 1};
+    countUp($("#fx-out"), a * rr[f] / rr[to], 2, {INR: "₹", USD: "$", EUR: "€"}[to]); };
+  ["#fx-amt", "#fx-from", "#fx-to"].forEach(s => $(s).addEventListener("input", conv));
+  $("#fx-swap").onclick = () => { const f = $("#fx-from").value; $("#fx-from").value = $("#fx-to").value; $("#fx-to").value = f; $("#fx-swap").classList.toggle("spin"); conv(); };
+  $$("#fx-presets button").forEach(b => b.onclick = () => { $("#fx-amt").value = b.dataset.a; $("#fx-from").value = b.dataset.c; $("#fx-to").value = "INR"; $$("#fx-presets button").forEach(x => x.classList.toggle("on", x === b)); conv(); });
+  seg($("#fx-ser"), v => drawRateChart(v)).set("usd", true); drawRateChart("usd"); conv();
+};
+function drawRateChart(cur) {
+  const h = S.rates.history, svg = $("#fx-chart"), W = 520, H = 240, L = 48, R = 14, T = 14, B = 28;
+  $("#fx-hist-title").textContent = `${cur.toUpperCase()} to INR, Dec 2014 – Jan 2015`;
+  const vals = h.map(d => d[cur]), lo = Math.floor(Math.min(...vals) * 2) / 2, hi = Math.ceil(Math.max(...vals) * 2) / 2;
+  const X = i => L + i / (h.length - 1) * (W - L - R), Y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const pts = h.map((d, i) => `${X(i).toFixed(1)},${Y(d[cur]).toFixed(1)}`).join(" "), jan1 = h.findIndex(d => d.date === "2015-01-01");
+  svg.innerHTML = `<g class="grid">${[lo, (lo + hi) / 2, hi].map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">₹${v.toFixed(1)}</text>`).join("")}</g>
+    <text x="${L}" y="${H - 8}">1 Dec</text><text x="${X(jan1)}" y="${H - 8}" text-anchor="middle">1 Jan</text><text x="${W - R}" y="${H - 8}" text-anchor="end">31 Jan</text>
+    <polygon class="area" points="${L},${H - B} ${pts} ${W - R},${H - B}"/><polyline class="ln" points="${pts}" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--ease)"/>
+    <line class="cross" y1="${T}" y2="${H - B}"/><circle class="dotm" r="5"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => $(".ln", svg).style.strokeDashoffset = 0));
+  const rect = $("rect", svg);
+  rect.addEventListener("mousemove", e => { const b = svg.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * W, i = Math.max(0, Math.min(h.length - 1, Math.round((x - L) / (W - L - R) * (h.length - 1))));
+    svg.classList.add("hover"); $(".cross", svg).setAttribute("x1", X(i)); $(".cross", svg).setAttribute("x2", X(i)); $(".dotm", svg).setAttribute("cx", X(i)); $(".dotm", svg).setAttribute("cy", Y(h[i][cur]));
+    tip(e, `<b>${nice(h[i].date)}</b>1 ${cur.toUpperCase()} = ₹${h[i][cur].toFixed(4)}`); });
+  rect.addEventListener("mouseleave", e => { svg.classList.remove("hover"); tip(e, null); });
+}
+
+/* ============================================================ LIBRARY */
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const hlText = (text, q) => { const e = esc(text); if (!q) return e; return e.replace(new RegExp(reEsc(esc(q)), "gi"), m => `<mark>${m}</mark>`); };
+INIT.library = () => {
+  const draw = () => { const q = $("#lib-q").value.trim().toLowerCase(), groups = {};
+    S.docs.forEach(d => { if (q && !(d.title + " " + d.text).toLowerCase().includes(q)) return; (groups[d.doc] ||= []).push(d); });
+    $("#lib-items").innerHTML = Object.entries(groups).map(([g, ds]) => `<div class="lib-group"><h4>${esc(g)}</h4>${ds.map(d => `<button class="lib-item ${S.libSel === d.id ? "on" : ""}" data-id="${d.id}"><b>${d.id}</b>${hlText(d.title, q)}</button>`).join("")}</div>`).join("")
+      || `<div class="empty">Nothing matches “${esc(q)}”.</div>`;
+    $$(".lib-item").forEach(b => b.onclick = () => readSection(b.dataset.id)); };
+  S.libDraw = draw;
+  $("#lib-q").addEventListener("input", () => { draw(); const first = $(".lib-item"); if (first && $("#lib-q").value.trim()) readSection(first.dataset.id, true); });
+  draw(); if (!S.libSel) readSection("1.1");
+};
+ENTER.library = arg => { if (arg && S.docMap[arg]) readSection(arg); };
+function readSection(id, keepScroll) {
+  const d = S.docMap[id]; if (!d) return; S.libSel = id; S.libDraw?.();
+  const q = $("#lib-q").value.trim();
+  $("#lib-read").innerHTML = `<span class="eyebrow">${esc(d.doc)} · section ${d.id}</span><h2>${hlText(d.title, q)}</h2><div class="body">${d.text.split(/\n+/).map(p => `<p>${hlText(p, q)}</p>`).join("")}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-primary btn-sm" id="lib-ask">${ico("chat", "width:15px;height:15px")}Ask about this section</button><button class="btn btn-ghost btn-sm" id="lib-copy">${ico("copy", "width:15px;height:15px")}Copy text</button></div>`;
+  $("#lib-ask").onclick = () => askFromAnywhere(`Explain section ${d.id}: ${d.title}`);
+  $("#lib-copy").onclick = async () => { try { await navigator.clipboard.writeText(d.text); toast("Section copied", "copy"); } catch { toast("Couldn't copy here", "x"); } };
+  if (!keepScroll) $("#lib-read").scrollTop = 0;
+}
+
+/* ============================================================ boot */
+(async () => {
+  try {
+    const [info, docs] = await Promise.all([api.get("/api/info"), api.get("/api/docs")]);
+    S.info = info; S.docs = docs.sections; S.docs.forEach(d => S.docMap[d.id] = d);
+    $("#today-chip span").textContent = `Today, ${info.today}`;
+    $("#sc-mode").textContent = info.ai ? "AI model on" : "Online";
+    $("#sc-rate").textContent = info.live_rates ? "Live exchange rates" : "Stored exchange rates";
+    $("#chat-mode").textContent = `${info.ai ? "AI model on · " : ""}${info.live_rates ? "live exchange rates" : "stored exchange rates"} · ${info.sections} policy sections`;
+    $("#lib-count").textContent = `Policy library: 4 documents · ${info.sections} sections`;
+    $("#side-plans").innerHTML = info.plans.map(p => `<div class="mini-plan"><div><div class="b">${p.name}</div><div class="t">${p.threshold / 60}+ hours late</div></div><div class="v num">${p.payout} USD<small>≈ ₹${fmt(p.inr)}</small></div></div>`).join("");
+    $("#side-rate").textContent = info.rate_note;
+    const tries = ["will i get if my flight is delayed by 120 mintues", "Is a cancelled flight covered?", "Compare the plans", "What is not covered?", "Was flight UA 1962 on 3 January late enough for a Premium payout?", "How much is the Premium payout in rupees?"];
+    $("#home-try").innerHTML = tries.map(t => `<button class="try">${esc(t)}</button>`).join(""); $$("#home-try .try").forEach(b => b.onclick = () => askFromAnywhere(b.textContent));
+  } catch (e) { toast("Couldn't reach the TripShield server", "x"); }
+  route();
+  try { const [rt, fl] = await Promise.all([api.get("/api/rates"), api.get("/api/flights?limit=1")]); S.rates = S.rates || rt;
+    countUp($("#kpi-rate"), rt.today.usd, 2, "₹"); $("#kpi-rate-src").textContent = rt.today.source === "stored table" ? "stored rate" : `live · ${rt.today.source}`;
+    countUp($("#kpi-flights"), fl.total); } catch {}
+})();
 </script>
 </body>
 </html>

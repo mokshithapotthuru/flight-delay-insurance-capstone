@@ -31,7 +31,24 @@ question ──► router ──┬─► policy ID?      → Gold payout table 
 python3 app.py
 ```
 
-Then open http://localhost:8000. Click any example question on the left.
+Then open http://localhost:8000.
+
+### The screens
+
+| Screen | What you can do |
+|---|---|
+| Overview | Animated summary, live INR rate, shortcuts to every screen |
+| Assistant | Ask in your own words; answers cite the policy section (click it to read it), follow-up suggestions, voice input |
+| Delay checker | Pick a plan, drag the delay slider, set dates: a gauge shows the verdict and the payout in USD, EUR and INR |
+| Plans | Plan cards, and a slider that shows which Standard rule applies to your purchase date (SCD Type 2 history) |
+| My policy | Enter a policy ID (e.g. POL00048) to follow it from purchase to payout, step by step |
+| Flights & insights | Most-disrupted airlines, airports and routes; search any flight and check its delay |
+| Currency | USD/EUR to INR converter at today's rate, and the stored rate history chart |
+| Policy library | Search and read all 29 policy sections |
+
+Shortcuts: Ctrl/Cmd+K opens the command palette, keys 1-8 switch screens, the moon button switches dark mode.
+The page talks to these endpoints in `app.py`: `/api/ask`, `/api/check`, `/api/policy`, `/api/flights`,
+`/api/insights`, `/api/plans`, `/api/rates`, `/api/docs`, `/api/info`.
 
 Run the test questions:
 
