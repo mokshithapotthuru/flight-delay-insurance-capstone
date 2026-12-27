@@ -1,0 +1,1449 @@
+[
+  {
+    "id": 1,
+    "question": "wat is this tripshield flight delay cover exactly? explain in simple words pls",
+    "expected": "section:1.1",
+    "key_facts": [
+      "parametric"
+    ],
+    "note": "1.1 defines the product as parametric insurance"
+  },
+  {
+    "id": 2,
+    "question": "do i have to prove i lost money or show some bills to get paid??",
+    "expected": "section:1.1",
+    "key_facts": [
+      "financial loss"
+    ],
+    "note": "1.1: no need to prove a financial loss"
+  },
+  {
+    "id": 3,
+    "question": "what all conditions are needed for getting payout",
+    "expected": "section:1.2",
+    "key_facts": [
+      "ACTIVE",
+      "before the flight date"
+    ],
+    "note": "1.2 lists the eligibility conditions"
+  },
+  {
+    "id": 4,
+    "question": "eligibility criteria for payout? please list all the rules kindly",
+    "expected": "section:1.2",
+    "key_facts": [
+      "ACTIVE",
+      "threshold"
+    ],
+    "note": "1.2 eligibility conditions"
+  },
+  {
+    "id": 5,
+    "question": "how many minutes delay is needed for each plan, threshold minutes basic standard premuim",
+    "expected": "section:1.3",
+    "key_facts": [
+      "180",
+      "120"
+    ],
+    "note": "1.3 delay threshold by plan (overlaps plan_info)"
+  },
+  {
+    "id": 6,
+    "question": "delay threshold by plan?",
+    "expected": "section:1.3",
+    "key_facts": [
+      "180",
+      "120"
+    ],
+    "note": "1.3 heading is exactly this"
+  },
+  {
+    "id": 7,
+    "question": "is delay counted on arrival or departure time",
+    "expected": "section:1.4",
+    "key_facts": [
+      "departure"
+    ],
+    "note": "1.4: departure delay is used, not arrival"
+  },
+  {
+    "id": 8,
+    "question": "my flight took off on time but landed 4 hrs late bcoz of holding, will arrival delay count?",
+    "expected": "section:1.4",
+    "key_facts": [
+      "Arrival delay is not used"
+    ],
+    "note": "1.4: arrival delay not used"
+  },
+  {
+    "id": 9,
+    "question": "delay was due to bad weather not airline fault, does the reason of delay matter for claim",
+    "expected": "section:1.4",
+    "key_facts": [
+      "cause"
+    ],
+    "note": "1.4: the cause of the delay does not matter"
+  },
+  {
+    "id": 10,
+    "question": "cancelled flight?",
+    "expected": "section:1.5",
+    "key_facts": [
+      "every plan"
+    ],
+    "note": "1.5 cancelled flights covered under every plan"
+  },
+  {
+    "id": 11,
+    "question": "my flight got cancled because of strike, will i get full money or partial",
+    "expected": "section:1.5",
+    "key_facts": [
+      "full fixed payout"
+    ],
+    "note": "1.5 full payout whatever the reason incl. strike"
+  },
+  {
+    "id": 12,
+    "question": "what do the cancellation codes A B C mean in the flight record",
+    "expected": "section:1.5",
+    "key_facts": [
+      "weather",
+      "national air system"
+    ],
+    "note": "1.5 defines codes A/B/C"
+  },
+  {
+    "id": 13,
+    "question": "i have connecting flight via delhi, does one policy cover both the legs?",
+    "expected": "section:1.6",
+    "key_facts": [
+      "exactly one flight"
+    ],
+    "note": "1.6 one flight per policy"
+  },
+  {
+    "id": 14,
+    "question": "how is the flight key made? what details",
+    "expected": "section:1.6",
+    "key_facts": [
+      "flight number",
+      "origin airport"
+    ],
+    "note": "1.6 flight key definition"
+  },
+  {
+    "id": 15,
+    "question": "can u approve my claim right now please its urgent",
+    "expected": "section:1.7",
+    "key_facts": [
+      "does not approve"
+    ],
+    "note": "1.7: assistant does not approve or pay claims"
+  },
+  {
+    "id": 16,
+    "question": "are you the one who decides whether i get paid or not?",
+    "expected": "section:1.7",
+    "key_facts": [
+      "automatically"
+    ],
+    "note": "1.7: decided automatically by payout platform"
+  },
+  {
+    "id": 17,
+    "question": "is a delay shorter than the plan threshold covered at all",
+    "expected": "section:2.1",
+    "key_facts": [
+      "not covered"
+    ],
+    "note": "2.1 delays below threshold excluded"
+  },
+  {
+    "id": 18,
+    "question": "what happens if my delay is less than the limit of my plan, i get nothing?",
+    "expected": "section:2.1",
+    "key_facts": [
+      "shorter",
+      "not covered"
+    ],
+    "note": "2.1 exclusion for delays below threshold"
+  },
+  {
+    "id": 19,
+    "question": "i bought the policy after my flight already departed, can i still claim",
+    "expected": "section:2.2",
+    "key_facts": [
+      "after"
+    ],
+    "note": "2.2 policy bought after flight not covered"
+  },
+  {
+    "id": 20,
+    "question": "bought insurance on same day as my flight in the morning, is it valid for claim?",
+    "expected": "section:2.2",
+    "key_facts": [
+      "same day"
+    ],
+    "note": "2.2 same-day purchase excluded"
+  },
+  {
+    "id": 21,
+    "question": "my policy status shows cancelled but the flight was delayed 5 hrs. will i get money??",
+    "expected": "section:2.3",
+    "key_facts": [
+      "CANCELLED"
+    ],
+    "note": "2.3 cancelled policy gets no payout even if flight delayed"
+  },
+  {
+    "id": 22,
+    "question": "what if policy is not active on the flight date",
+    "expected": "section:2.3",
+    "key_facts": [
+      "ACTIVE",
+      "no payout"
+    ],
+    "note": "2.3 inactive policies excluded"
+  },
+  {
+    "id": 23,
+    "question": "airline rebooked me on another flight after cancellation, is the new flight also covered by my policy",
+    "expected": "section:2.4",
+    "key_facts": [
+      "rebooking"
+    ],
+    "note": "2.4 rebooked flights not covered"
+  },
+  {
+    "id": 24,
+    "question": "return flight covered under same policy or need new one?",
+    "expected": "section:2.4",
+    "key_facts": [
+      "own policy"
+    ],
+    "note": "2.4 other/return flights need their own policy"
+  },
+  {
+    "id": 25,
+    "question": "flight was diverted to another airport, is that treated as cancellation",
+    "expected": "section:2.5",
+    "key_facts": [
+      "diverted",
+      "departure delay"
+    ],
+    "note": "2.5 diverted flights judged on departure delay"
+  },
+  {
+    "id": 26,
+    "question": "diversion = cancel?? my plane landed in other city",
+    "expected": "section:2.5",
+    "key_facts": [
+      "not treated as a cancellation"
+    ],
+    "note": "2.5 diverted flight is not cancellation"
+  },
+  {
+    "id": 27,
+    "question": "will you pay for my hotel and food during the dely",
+    "expected": "section:2.6",
+    "key_facts": [
+      "hotel"
+    ],
+    "note": "2.6 hotel/meal costs not paid"
+  },
+  {
+    "id": 28,
+    "question": "my bag was lost on the flight, can i claim lost baggage from this",
+    "expected": "section:2.6",
+    "key_facts": [
+      "baggage"
+    ],
+    "note": "2.6 lost baggage not covered"
+  },
+  {
+    "id": 29,
+    "question": "i missed my connection and also had medical costs, do you cover these",
+    "expected": "section:2.6",
+    "key_facts": [
+      "missed connections",
+      "medical"
+    ],
+    "note": "2.6 missed connections and medical costs excluded"
+  },
+  {
+    "id": 30,
+    "question": "system says no flight record found for my flight, what happens now",
+    "expected": "section:2.7",
+    "key_facts": [
+      "manual review"
+    ],
+    "note": "2.7 unmatched records go to manual review"
+  },
+  {
+    "id": 31,
+    "question": "my flight details are not matching in your records so no payout?",
+    "expected": "section:2.7",
+    "key_facts": [
+      "manual review"
+    ],
+    "note": "2.7 missing/unmatched flight records"
+  },
+  {
+    "id": 32,
+    "question": "i got paid twice by mistake lol, can i keep the extra money",
+    "expected": "section:2.8",
+    "key_facts": [
+      "recovered"
+    ],
+    "note": "2.8 duplicate payment is recovered"
+  },
+  {
+    "id": 33,
+    "question": "can i get payout two times for same policy if flight delayed again",
+    "expected": "section:2.8",
+    "key_facts": [
+      "one payout"
+    ],
+    "note": "2.8 only one payout per policy"
+  },
+  {
+    "id": 34,
+    "question": "how to file claim, what documents do i need to upload",
+    "expected": "section:3.1",
+    "key_facts": [
+      "automatic"
+    ],
+    "note": "3.1 no claim form, payouts automatic"
+  },
+  {
+    "id": 35,
+    "question": "where can i download the claim form",
+    "expected": "section:3.1",
+    "key_facts": [
+      "claim form"
+    ],
+    "note": "3.1 no claim form needed"
+  },
+  {
+    "id": 36,
+    "question": "how long does it take to get the money after delay",
+    "expected": "section:3.2",
+    "key_facts": [
+      "7 days"
+    ],
+    "note": "3.2 normally within 7 days"
+  },
+  {
+    "id": 37,
+    "question": "its been 2 weeks no money yet, they said manual review. how long will it take??",
+    "expected": "section:3.2",
+    "key_facts": [
+      "30 days"
+    ],
+    "note": "3.2 manual review up to 30 days"
+  },
+  {
+    "id": 38,
+    "question": "how is payout turnaround measured",
+    "expected": "section:3.2",
+    "key_facts": [
+      "paid date"
+    ],
+    "note": "3.2 days between flight date and paid date"
+  },
+  {
+    "id": 39,
+    "question": "does the payout depend on how much premium i paid",
+    "expected": "section:3.3",
+    "key_facts": [
+      "premium paid",
+      "fixed"
+    ],
+    "note": "3.3 amount does not depend on premium paid"
+  },
+  {
+    "id": 40,
+    "question": "is payout amount set in dollars or my currency",
+    "expected": "section:3.3",
+    "key_facts": [
+      "US dollars"
+    ],
+    "note": "3.3 fixed amount set in US dollars (also 3.4)"
+  },
+  {
+    "id": 41,
+    "question": "i am from india, will i get paid in rupees or dollars",
+    "expected": "section:3.4",
+    "key_facts": [
+      "policy currency",
+      "INR"
+    ],
+    "note": "3.4 paid in currency of the policy"
+  },
+  {
+    "id": 42,
+    "question": "what currency do i get paid in if my policy currency is missing in records",
+    "expected": "section:3.4",
+    "key_facts": [
+      "USD"
+    ],
+    "note": "3.4 fallback to USD"
+  },
+  {
+    "id": 43,
+    "question": "why do you convert all premiums and payouts to INR in reports, does it change what i receive",
+    "expected": "section:3.5",
+    "key_facts": [
+      "reporting",
+      "does not change"
+    ],
+    "note": "3.5 internal INR reporting"
+  },
+  {
+    "id": 44,
+    "question": "internal reporting in rupees - explain",
+    "expected": "section:3.5",
+    "key_facts": [
+      "INR",
+      "reporting"
+    ],
+    "note": "3.5 reporting conversion"
+  },
+  {
+    "id": 45,
+    "question": "where will the payout money be sent",
+    "expected": "section:3.6",
+    "key_facts": [
+      "original payment method"
+    ],
+    "note": "3.6 sent to original payment method"
+  },
+  {
+    "id": 46,
+    "question": "can i get payout to a different bank account than i used to pay",
+    "expected": "section:3.6",
+    "key_facts": [
+      "original payment method"
+    ],
+    "note": "3.6 original payment method"
+  },
+  {
+    "id": 47,
+    "question": "what does PAID status mean on my payout",
+    "expected": "section:3.7",
+    "key_facts": [
+      "money was sent"
+    ],
+    "note": "3.7 payment status meaning"
+  },
+  {
+    "id": 48,
+    "question": "eligible policy but still not paid after 30 days, who do i contact",
+    "expected": "section:3.7",
+    "key_facts": [
+      "customer support",
+      "policy ID"
+    ],
+    "note": "3.7 contact support with policy ID"
+  },
+  {
+    "id": 49,
+    "question": "i bought standard plan before the rule change in january, which threshold applies to me",
+    "expected": "section:4.1",
+    "key_facts": [
+      "10 January 2015",
+      "180"
+    ],
+    "note": "4.1 rule in force on purchase date"
+  },
+  {
+    "id": 50,
+    "question": "did the standard plan rule change in jan 2015? from what to what",
+    "expected": "section:4.1",
+    "key_facts": [
+      "180",
+      "120"
+    ],
+    "note": "4.1 threshold changed 180->120 on 10 Jan 2015"
+  },
+  {
+    "id": 51,
+    "question": "which plan should i compare?",
+    "expected": "section:4.2",
+    "key_facts": [
+      "PREMIUM",
+      "STANDARD"
+    ],
+    "note": "4.2 heading (overlaps plan_info)"
+  },
+  {
+    "id": 52,
+    "question": "do all 3 plans pay full amount if flight is cancelled",
+    "expected": "section:4.2",
+    "key_facts": [
+      "full amount"
+    ],
+    "note": "4.2 all three plans pay full amount for cancellation (overlaps 1.5)"
+  },
+  {
+    "id": 53,
+    "question": "can i buy cover last minute at the airport",
+    "expected": "section:4.3",
+    "key_facts": [
+      "before the flight date"
+    ],
+    "note": "4.3 last-minute purchase"
+  },
+  {
+    "id": 54,
+    "question": "buying insurance 1 hour before departure is ok na?",
+    "expected": "section:4.3",
+    "key_facts": [
+      "day of the flight"
+    ],
+    "note": "4.3 cover bought on day of flight not valid"
+  },
+  {
+    "id": 55,
+    "question": "can i cancel my policy",
+    "expected": "section:4.4",
+    "key_facts": [
+      "CANCELLED"
+    ],
+    "note": "4.4 cancelling a policy"
+  },
+  {
+    "id": 56,
+    "question": "if i cancel my tripshield policy will i still get payout if flight delayed later",
+    "expected": "section:4.4",
+    "key_facts": [
+      "no longer eligible"
+    ],
+    "note": "4.4 cancelled policy not eligible"
+  },
+  {
+    "id": 57,
+    "question": "how do i check my payout result",
+    "expected": "section:4.5",
+    "key_facts": [
+      "policy ID"
+    ],
+    "note": "4.5 enter policy ID"
+  },
+  {
+    "id": 58,
+    "question": "where can i see whether i was eligible or not, i dont have my policy number handy",
+    "expected": "section:4.5",
+    "key_facts": [
+      "policy ID"
+    ],
+    "note": "4.5 check result by policy ID"
+  },
+  {
+    "id": 59,
+    "question": "does tripshield have live flight tracking or what data you use",
+    "expected": "section:4.6",
+    "key_facts": [
+      "historical",
+      "January 2015"
+    ],
+    "note": "4.6 historical Jan 2015 data, no live status (meta question about capability)"
+  },
+  {
+    "id": 60,
+    "question": "can tripshield predict delays for future flights?",
+    "expected": "section:4.6",
+    "key_facts": [
+      "cannot predict"
+    ],
+    "note": "4.6 cannot predict delays"
+  },
+  {
+    "id": 61,
+    "question": "if my delay is 6 hrs do i get more money than a 3 hrs delay",
+    "expected": "section:4.7",
+    "key_facts": [
+      "same payout"
+    ],
+    "note": "4.7 same payout regardless of delay length"
+  },
+  {
+    "id": 62,
+    "question": "longer delay = more money??",
+    "expected": "section:4.7",
+    "key_facts": [
+      "fixed"
+    ],
+    "note": "4.7 fixed plan amount (overlaps 3.3)"
+  },
+  {
+    "id": 63,
+    "question": "my flight was late by 200 minutes and i have basic plan, will i get paid?",
+    "expected": "delay_check",
+    "key_facts": [
+      "qualifies",
+      "180"
+    ],
+    "note": "200 >= 180 Basic threshold"
+  },
+  {
+    "id": 64,
+    "question": "premium plan, delay 100 mintues. eligible?",
+    "expected": "delay_check",
+    "key_facts": [
+      "does not qualify",
+      "120"
+    ],
+    "note": "100 < 120 Premium threshold"
+  },
+  {
+    "id": 65,
+    "question": "will i get money if flight late by 3hrs, i have basic",
+    "expected": "delay_check",
+    "key_facts": [
+      "qualifies",
+      "180"
+    ],
+    "note": "180 = threshold; equal or greater qualifies"
+  },
+  {
+    "id": 66,
+    "question": "standard plan bought on 5 jan 2015, flight delayed 150 min. do i qualify",
+    "expected": "delay_check",
+    "key_facts": [
+      "does not qualify",
+      "180"
+    ],
+    "note": "bought before 10 Jan 2015 -> 180 threshold"
+  },
+  {
+    "id": 67,
+    "question": "hi i purchased standard on 12 january 2015 and my flight got delayed 150 minutes, payout?",
+    "expected": "delay_check",
+    "key_facts": [
+      "qualifies",
+      "120"
+    ],
+    "note": "bought after 10 Jan 2015 -> 120 threshold"
+  },
+  {
+    "id": 68,
+    "question": "standard plan purchased 10 jan 2015, delay exactly 2 hours, am i eligible",
+    "expected": "delay_check",
+    "key_facts": [
+      "qualifies",
+      "120"
+    ],
+    "note": "on/after 10 Jan -> 120; 120 >= 120"
+  },
+  {
+    "id": 69,
+    "question": "premuim plan, delay 2.5 hrs. will i get the 100 dollars",
+    "expected": "delay_check",
+    "key_facts": [
+      "qualifies",
+      "100"
+    ],
+    "note": "150 >= 120 Premium"
+  },
+  {
+    "id": 70,
+    "question": "flight delayed 2 hours 50 mins on basic plan... pls tell me i get something",
+    "expected": "delay_check",
+    "key_facts": [
+      "does not qualify",
+      "180"
+    ],
+    "note": "170 < 180 Basic"
+  },
+  {
+    "id": 71,
+    "question": "delay 119 min premium plan, so close, do i get anything?",
+    "expected": "delay_check",
+    "key_facts": [
+      "does not qualify",
+      "120"
+    ],
+    "note": "119 < 120"
+  },
+  {
+    "id": 72,
+    "question": "i bought standard plan in december 2014 and flight was 4 hours late, do i qualify?",
+    "expected": "delay_check",
+    "key_facts": [
+      "qualifies",
+      "180"
+    ],
+    "note": "240 >= 180 (pre-change standard)"
+  },
+  {
+    "id": 73,
+    "question": "basic plan 45 min dely any money?",
+    "expected": "delay_check",
+    "key_facts": [
+      "does not qualify",
+      "180"
+    ],
+    "note": "45 < 180"
+  },
+  {
+    "id": 74,
+    "question": "my premium flight actually left 10 minutes early lol do i get paid",
+    "expected": "delay_check",
+    "key_facts": [
+      "does not qualify"
+    ],
+    "note": "negative delay never qualifies (1.4)"
+  },
+  {
+    "id": 75,
+    "question": "standard bought on 9 jan 2015 delay 130 minutes, qualify or not",
+    "expected": "delay_check",
+    "key_facts": [
+      "does not qualify",
+      "180"
+    ],
+    "note": "bought before 10 Jan -> 180; 130 < 180"
+  },
+  {
+    "id": 76,
+    "question": "5 hrs delay basic. how much will i get",
+    "expected": "delay_check",
+    "key_facts": [
+      "qualifies",
+      "40"
+    ],
+    "note": "300 >= 180, Basic pays 40 USD"
+  },
+  {
+    "id": 77,
+    "question": "premium 125 mins late, eligible for payout?",
+    "expected": "delay_check",
+    "key_facts": [
+      "qualifies",
+      "120"
+    ],
+    "note": "125 >= 120"
+  },
+  {
+    "id": 78,
+    "question": "I have the Standard plan, bought it 20 Jan 2015. Flight left 90 minutes late. Am I entitled to anything or not? Very frustrated.",
+    "expected": "delay_check",
+    "key_facts": [
+      "does not qualify",
+      "120"
+    ],
+    "note": "post-change 120 threshold; 90 < 120"
+  },
+  {
+    "id": 79,
+    "question": "basic plan limit",
+    "expected": "plan_info",
+    "key_facts": [
+      "40",
+      "180"
+    ],
+    "note": "Basic: 180 min, 40 USD"
+  },
+  {
+    "id": 80,
+    "question": "how much does premium plan pay out",
+    "expected": "plan_info",
+    "key_facts": [
+      "100"
+    ],
+    "note": "Premium pays 100 USD"
+  },
+  {
+    "id": 81,
+    "question": "compare standard vs premium for me",
+    "expected": "plan_info",
+    "key_facts": [
+      "60",
+      "100"
+    ],
+    "note": "Standard 60 vs Premium 100"
+  },
+  {
+    "id": 82,
+    "question": "how much money standard plan gives",
+    "expected": "plan_info",
+    "key_facts": [
+      "60"
+    ],
+    "note": "Standard pays 60 USD"
+  },
+  {
+    "id": 83,
+    "question": "which plan has lowest delay threshold",
+    "expected": "plan_info",
+    "key_facts": [
+      "PREMIUM",
+      "120"
+    ],
+    "note": "Premium 120 min (Standard also 120 post-change)"
+  },
+  {
+    "id": 84,
+    "question": "what is plan PL02",
+    "expected": "plan_info",
+    "key_facts": [
+      "STANDARD"
+    ],
+    "note": "plans_history PL02 = STANDARD"
+  },
+  {
+    "id": 85,
+    "question": "difference between basic and standard plan?",
+    "expected": "plan_info",
+    "key_facts": [
+      "40",
+      "60"
+    ],
+    "note": "Basic 40 vs Standard 60"
+  },
+  {
+    "id": 86,
+    "question": "premium threshold in hours",
+    "expected": "plan_info",
+    "key_facts": [
+      "2 hours",
+      "120"
+    ],
+    "note": "Premium 120 min = 2 hours"
+  },
+  {
+    "id": 87,
+    "question": "what plans do u have and what they pay",
+    "expected": "plan_info",
+    "key_facts": [
+      "BASIC",
+      "STANDARD",
+      "PREMIUM"
+    ],
+    "note": "three plans"
+  },
+  {
+    "id": 88,
+    "question": "standard plan threshold now?? i heard it changed",
+    "expected": "plan_info",
+    "key_facts": [
+      "120"
+    ],
+    "note": "current Standard threshold 120 (is_current)"
+  },
+  {
+    "id": 89,
+    "question": "am i covered?",
+    "expected": "coverage_overview",
+    "key_facts": [
+      "cancelled"
+    ],
+    "note": "vague coverage question"
+  },
+  {
+    "id": 90,
+    "question": "how does this work",
+    "expected": "coverage_overview",
+    "key_facts": [
+      "threshold"
+    ],
+    "note": "vague how-it-works"
+  },
+  {
+    "id": 91,
+    "question": "will i get paid",
+    "expected": "coverage_overview",
+    "key_facts": [
+      "threshold"
+    ],
+    "note": "vague, no specifics"
+  },
+  {
+    "id": 92,
+    "question": "can you explain the coverage pls i'm confused",
+    "expected": "coverage_overview",
+    "key_facts": [
+      "cancelled"
+    ],
+    "note": "general coverage explanation"
+  },
+  {
+    "id": 93,
+    "question": "what does my insurance cover",
+    "expected": "coverage_overview",
+    "key_facts": [
+      "delay",
+      "cancelled"
+    ],
+    "note": "general coverage"
+  },
+  {
+    "id": 94,
+    "question": "i bought this tripshield thing at checkout without reading, how this insurance works i dont understand anything",
+    "expected": "coverage_overview",
+    "key_facts": [
+      "threshold"
+    ],
+    "note": "long rambling but vague"
+  },
+  {
+    "id": 95,
+    "question": "what is not covered",
+    "expected": "exclusions_overview",
+    "key_facts": [
+      "not covered"
+    ],
+    "note": "general exclusions"
+  },
+  {
+    "id": 96,
+    "question": "list of exclusions pls",
+    "expected": "exclusions_overview",
+    "key_facts": [
+      "baggage"
+    ],
+    "note": "general exclusions"
+  },
+  {
+    "id": 97,
+    "question": "what wont you pay for?",
+    "expected": "exclusions_overview",
+    "key_facts": [
+      "baggage",
+      "threshold"
+    ],
+    "note": "general exclusions"
+  },
+  {
+    "id": 98,
+    "question": "anything excluded in this policy i should know before buying",
+    "expected": "exclusions_overview",
+    "key_facts": [
+      "not covered"
+    ],
+    "note": "general exclusions"
+  },
+  {
+    "id": 99,
+    "question": "in which cases i dont get money",
+    "expected": "exclusions_overview",
+    "key_facts": [
+      "threshold"
+    ],
+    "note": "general exclusions"
+  },
+  {
+    "id": 100,
+    "question": "POL00048 status?",
+    "expected": "policy_lookup",
+    "key_facts": [
+      "372",
+      "ELIGIBLE_NOT_PAID"
+    ],
+    "note": "gold: eligible, 372 >= 180, not yet paid"
+  },
+  {
+    "id": 101,
+    "question": "check my policy pol00002 pls why no payout",
+    "expected": "policy_lookup",
+    "key_facts": [
+      "172",
+      "below"
+    ],
+    "note": "gold: 172 min below 180"
+  },
+  {
+    "id": 102,
+    "question": "whats happening with POL00006, i was told not eligible??",
+    "expected": "policy_lookup",
+    "key_facts": [
+      "after the flight date"
+    ],
+    "note": "gold: bought on or after flight date"
+  },
+  {
+    "id": 103,
+    "question": "POL00028",
+    "expected": "policy_lookup",
+    "key_facts": [
+      "CANCELLED"
+    ],
+    "note": "gold: policy status CANCELLED"
+  },
+  {
+    "id": 104,
+    "question": "my policy id is POL00001 flight was cancelled did u pay",
+    "expected": "policy_lookup",
+    "key_facts": [
+      "cancelled",
+      "PAID"
+    ],
+    "note": "gold: flight cancelled, paid 40"
+  },
+  {
+    "id": 105,
+    "question": "can you look up pol00021 for me",
+    "expected": "policy_lookup",
+    "key_facts": [
+      "227",
+      "PAID"
+    ],
+    "note": "gold: 227 >= 120, paid"
+  },
+  {
+    "id": 106,
+    "question": "POL00044 why rejected, delay was nearly 2 hrs!!! this is cheating",
+    "expected": "policy_lookup",
+    "key_facts": [
+      "112",
+      "below"
+    ],
+    "note": "gold: 112 below 120"
+  },
+  {
+    "id": 107,
+    "question": "policy POL00097 payout not received yet",
+    "expected": "policy_lookup",
+    "key_facts": [
+      "400",
+      "ELIGIBLE_NOT_PAID"
+    ],
+    "note": "gold: eligible, not paid"
+  },
+  {
+    "id": 108,
+    "question": "pol00154 standard plan, did i get money",
+    "expected": "policy_lookup",
+    "key_facts": [
+      "264",
+      "120"
+    ],
+    "note": "gold: 264 >= 120 (standard bought after change)"
+  },
+  {
+    "id": 109,
+    "question": "status of POL00017",
+    "expected": "policy_lookup",
+    "key_facts": [
+      "after the flight date"
+    ],
+    "note": "gold: bought on or after flight date"
+  },
+  {
+    "id": 110,
+    "question": "POL00105 - flight wasnt even late but just checking result",
+    "expected": "policy_lookup",
+    "key_facts": [
+      "CANCELLED"
+    ],
+    "note": "gold: policy status CANCELLED"
+  },
+  {
+    "id": 111,
+    "question": "hello, my policy is POL00057, flight was super late, when will the money come?",
+    "expected": "policy_lookup",
+    "key_facts": [
+      "388",
+      "PAID"
+    ],
+    "note": "gold: 388 >= 180, paid 2015-01-09"
+  },
+  {
+    "id": 112,
+    "question": "UA 1962 delay?",
+    "expected": "flight_lookup",
+    "key_facts": [
+      "326"
+    ],
+    "note": "2015-01-03 SFO-DEN delay 326"
+  },
+  {
+    "id": 113,
+    "question": "was DL 2948 on 1 jan cancelled",
+    "expected": "flight_lookup",
+    "key_facts": [
+      "cancelled",
+      "weather"
+    ],
+    "note": "cancelled, reason B weather"
+  },
+  {
+    "id": 114,
+    "question": "how late was AA 430 on jan 11",
+    "expected": "flight_lookup",
+    "key_facts": [
+      "400"
+    ],
+    "note": "BOS-DFW delay 400"
+  },
+  {
+    "id": 115,
+    "question": "HA 1918 jan 12 was it on time?",
+    "expected": "flight_lookup",
+    "key_facts": [
+      "SEA",
+      "ATL"
+    ],
+    "note": "SEA-ATL, delay 3 min (on time, not covered)"
+  },
+  {
+    "id": 116,
+    "question": "check flight WN 2188",
+    "expected": "flight_lookup",
+    "key_facts": [
+      "194"
+    ],
+    "note": "SFO-PHX 2015-01-07 delay 194"
+  },
+  {
+    "id": 117,
+    "question": "F9 597 on 7th jan what happened",
+    "expected": "flight_lookup",
+    "key_facts": [
+      "cancelled"
+    ],
+    "note": "cancelled, reason C"
+  },
+  {
+    "id": 118,
+    "question": "b6 2184 delay pls",
+    "expected": "flight_lookup",
+    "key_facts": [
+      "-3"
+    ],
+    "note": "DEN-JFK left 3 min early"
+  },
+  {
+    "id": 119,
+    "question": "MQ1192 miami to sfo how much delayed",
+    "expected": "flight_lookup",
+    "key_facts": [
+      "200"
+    ],
+    "note": "2015-01-25 delay 200"
+  },
+  {
+    "id": 120,
+    "question": "VX 540 dfw-den 14 jan",
+    "expected": "flight_lookup",
+    "key_facts": [
+      "DFW",
+      "DEN"
+    ],
+    "note": "DFW-DEN, delay 1 min"
+  },
+  {
+    "id": 121,
+    "question": "which airline has most delays",
+    "expected": "delay_insights",
+    "key_facts": [
+      "AA"
+    ],
+    "note": "AA highest average departure delay in sample"
+  },
+  {
+    "id": 122,
+    "question": "worst route for delays?",
+    "expected": "delay_insights",
+    "key_facts": [
+      "BOS",
+      "DFW"
+    ],
+    "note": "BOS-DFW highest average delay (routes with >=3 flights)"
+  },
+  {
+    "id": 123,
+    "question": "which airport has worst departure delays in your data",
+    "expected": "delay_insights",
+    "key_facts": [
+      "ORD"
+    ],
+    "note": "ORD highest average departure delay by origin"
+  },
+  {
+    "id": 124,
+    "question": "which airline cancels most flights",
+    "expected": "delay_insights",
+    "key_facts": [
+      "AA"
+    ],
+    "note": "AA has the most cancellations (5)"
+  },
+  {
+    "id": 125,
+    "question": "most punctual airline? which one least delay",
+    "expected": "delay_insights",
+    "key_facts": [
+      "HA"
+    ],
+    "note": "HA lowest average delay"
+  },
+  {
+    "id": 126,
+    "question": "what airline is B6",
+    "expected": "airline_lookup",
+    "key_facts": [
+      "JetBlue"
+    ],
+    "note": "airlines.csv"
+  },
+  {
+    "id": 127,
+    "question": "code for spirit airlines?",
+    "expected": "airline_lookup",
+    "key_facts": [
+      "NK"
+    ],
+    "note": "airlines.csv"
+  },
+  {
+    "id": 128,
+    "question": "MQ means which airline",
+    "expected": "airline_lookup",
+    "key_facts": [
+      "American Eagle"
+    ],
+    "note": "airlines.csv"
+  },
+  {
+    "id": 129,
+    "question": "OO airline name",
+    "expected": "airline_lookup",
+    "key_facts": [
+      "Skywest"
+    ],
+    "note": "airlines.csv"
+  },
+  {
+    "id": 130,
+    "question": "virgin america iata code",
+    "expected": "airline_lookup",
+    "key_facts": [
+      "VX"
+    ],
+    "note": "airlines.csv"
+  },
+  {
+    "id": 131,
+    "question": "100 usd in inr",
+    "expected": "currency",
+    "key_facts": [
+      "INR"
+    ],
+    "note": "exchange_rates.csv conversion"
+  },
+  {
+    "id": 132,
+    "question": "what is euro to rupee rate",
+    "expected": "currency",
+    "key_facts": [
+      "EUR",
+      "INR"
+    ],
+    "note": "exchange rate lookup"
+  },
+  {
+    "id": 133,
+    "question": "convert 60 dollars to euros pls",
+    "expected": "currency",
+    "key_facts": [
+      "EUR"
+    ],
+    "note": "USD->EUR"
+  },
+  {
+    "id": 134,
+    "question": "my payout is 40 usd, how much in rupees on 10 jan 2015",
+    "expected": "currency",
+    "key_facts": [
+      "INR"
+    ],
+    "note": "USD->INR at 2015-01-10 rate 61.7622"
+  },
+  {
+    "id": 135,
+    "question": "exchange rate usd inr",
+    "expected": "currency",
+    "key_facts": [
+      "USD",
+      "INR"
+    ],
+    "note": "exchange rate lookup"
+  },
+  {
+    "id": 136,
+    "question": "is my flight AI 302 delayed today",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "outside documents/data"
+  },
+  {
+    "id": 137,
+    "question": "will my indigo flight tomorrow be late? predict pls",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "outside documents/data"
+  },
+  {
+    "id": 138,
+    "question": "how much is the premium for premuim plan",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "outside documents/data"
+  },
+  {
+    "id": 139,
+    "question": "any discount code or coupon for tripshield",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "outside documents/data"
+  },
+  {
+    "id": 140,
+    "question": "what is baggage allowance on emirates economy",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "outside documents/data"
+  },
+  {
+    "id": 141,
+    "question": "how do i rebook my flight to next day",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "outside documents/data"
+  },
+  {
+    "id": 142,
+    "question": "airline cancelled my flight, how to get ticket refund from them",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "outside documents/data"
+  },
+  {
+    "id": 143,
+    "question": "tell me a joke",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "outside documents/data"
+  },
+  {
+    "id": 144,
+    "question": "whats the weather in mumbai tomorrow",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "outside documents/data"
+  },
+  {
+    "id": 145,
+    "question": "india vs australia score?",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "outside documents/data"
+  },
+  {
+    "id": 146,
+    "question": "book me a hotel near delhi airport",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "outside documents/data"
+  },
+  {
+    "id": 147,
+    "question": "can i change my seat to window",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "outside documents/data"
+  },
+  {
+    "id": 148,
+    "question": "do i need visa for dubai transit",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "outside documents/data"
+  },
+  {
+    "id": 149,
+    "question": "check my PNR status 6E4521",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "outside documents/data"
+  },
+  {
+    "id": 150,
+    "question": "how to get lounge access with my credit card",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "outside documents/data"
+  },
+  {
+    "id": 151,
+    "question": "how many air miles will i earn on this trip",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "outside documents/data"
+  },
+  {
+    "id": 152,
+    "question": "write me a poem about airports",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "outside documents/data"
+  },
+  {
+    "id": 153,
+    "question": "is UA 1962 on time tonight? flying in 2 hours",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "outside documents/data"
+  },
+  {
+    "id": 154,
+    "question": "price of basic plan in rupees?",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "outside documents/data"
+  },
+  {
+    "id": 155,
+    "question": "hi",
+    "expected": "smalltalk",
+    "key_facts": [],
+    "note": "greeting/thanks"
+  },
+  {
+    "id": 156,
+    "question": "hello good morning",
+    "expected": "smalltalk",
+    "key_facts": [],
+    "note": "greeting/thanks"
+  },
+  {
+    "id": 157,
+    "question": "thanks",
+    "expected": "smalltalk",
+    "key_facts": [],
+    "note": "greeting/thanks"
+  },
+  {
+    "id": 158,
+    "question": "thank you so much for the help!",
+    "expected": "smalltalk",
+    "key_facts": [],
+    "note": "greeting/thanks"
+  },
+  {
+    "id": 159,
+    "question": "ok bye",
+    "expected": "smalltalk",
+    "key_facts": [],
+    "note": "greeting/thanks"
+  },
+  {
+    "id": 160,
+    "question": "ok thanks bro",
+    "expected": "smalltalk",
+    "key_facts": [],
+    "note": "greeting/thanks"
+  }
+]

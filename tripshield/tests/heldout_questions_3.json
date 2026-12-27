@@ -1,0 +1,919 @@
+[
+  {
+    "id": "H3-001",
+    "question": "Dear team, I would like to understand what kind of insurance product TripShield Flight Delay Cover actually is. Is it the sort where I document my expenses afterwards, or does it work in a different way?",
+    "expected": "section:1.1",
+    "key_facts": [
+      "parametric"
+    ],
+    "note": "Product definition; formal email style."
+  },
+  {
+    "id": "H3-002",
+    "question": "I assume this works like ordinary travel insurance where I have to show I actually lost money before you reimburse anything?",
+    "expected": "section:1.1",
+    "key_facts": [
+      "financial loss"
+    ],
+    "note": "Statement-style; 1.1 says no need to prove a financial loss."
+  },
+  {
+    "id": "H3-003",
+    "question": "Dear TripShield, could you please set out the complete list of conditions that must all be true before a policy is eligible for a payout?",
+    "expected": "section:1.2",
+    "key_facts": [
+      "ACTIVE",
+      "purchased before"
+    ],
+    "note": "Full eligibility list."
+  },
+  {
+    "id": "H3-004",
+    "question": "So my policy has to be live on the day I fly, bought ahead of time, and the flight has to be late enough or scrapped - is that everything you check, or does the plan version matter too?",
+    "expected": "section:1.2",
+    "key_facts": [
+      "plan version",
+      "purchase date"
+    ],
+    "note": "Mixed details; condition 4 of 1.2."
+  },
+  {
+    "id": "H3-005",
+    "question": "How long does a delay have to be on the BASIC plan before it pays out, in both hours and minutes?",
+    "expected": "section:1.3",
+    "key_facts": [
+      "180 minutes",
+      "3 hours"
+    ],
+    "note": "Single-plan threshold; plan_info is an acceptable near-miss."
+  },
+  {
+    "id": "H3-006",
+    "question": "I'm on PREMIUM - how long does my flight need to be held up before I get anything, and what's the amount?",
+    "expected": "section:1.3",
+    "key_facts": [
+      "120 minutes",
+      "100 USD"
+    ],
+    "note": "Single-plan threshold + amount."
+  },
+  {
+    "id": "H3-007",
+    "question": "Dear team, my flight departed only 20 minutes late but landed nearly four hours late because of holding over the destination. I would like to know whether the arrival time is taken into account when the delay is calculated.",
+    "expected": "section:1.4",
+    "key_facts": [
+      "departure delay",
+      "arrival delay"
+    ],
+    "note": "Arrival delay is not used."
+  },
+  {
+    "id": "H3-008",
+    "question": "I assume weather delays dont count since that's not the airline's fault?",
+    "expected": "section:1.4",
+    "key_facts": [
+      "does not matter"
+    ],
+    "note": "Typo 'dont'; cause of delay does not matter."
+  },
+  {
+    "id": "H3-009",
+    "question": "If the airline scrapped my flight altogether instead of just delaying it, would I still get money back under the cheapest BASIC plan?",
+    "expected": "section:1.5",
+    "key_facts": [
+      "cancelled",
+      "full fixed payout"
+    ],
+    "note": "Synonym 'scrapped'; cancellations covered under every plan."
+  },
+  {
+    "id": "H3-010",
+    "question": "In the flight record, what do the cancellation codes A, B and C stand for?",
+    "expected": "section:1.5",
+    "key_facts": [
+      "airline",
+      "weather",
+      "national air system"
+    ],
+    "note": "Cancellation codes."
+  },
+  {
+    "id": "H3-011",
+    "question": "Dear team, I would like to understand how your system identifies the specific flight attached to my policy. Which details make up that identifier?",
+    "expected": "section:1.6",
+    "key_facts": [
+      "flight key",
+      "origin airport"
+    ],
+    "note": "Flight key composition."
+  },
+  {
+    "id": "H3-012",
+    "question": "So one policy is one flight, or can a single policy protect my whole multi-city itinerary?",
+    "expected": "section:1.6",
+    "key_facts": [
+      "exactly one flight"
+    ],
+    "note": "One flight per policy; 2.4 is a near-miss."
+  },
+  {
+    "id": "H3-013",
+    "question": "Are you the one who approves my reimbursement? I'd like you to sign off on my payout right now please.",
+    "expected": "section:1.7",
+    "key_facts": [
+      "does not approve"
+    ],
+    "note": "Assistant does not approve/pay claims."
+  },
+  {
+    "id": "H3-014",
+    "question": "I assume the chatbot is what decides whether my claim gets rejected, so please be lenient with me.",
+    "expected": "section:1.7",
+    "key_facts": [
+      "payout platform"
+    ],
+    "note": "Eligibility decided automatically by the payout platform."
+  },
+  {
+    "id": "H3-015",
+    "question": "If my flight is late but not quite late enough for my plan's limit, do I at least get a partial amount?",
+    "expected": "section:2.1",
+    "key_facts": [
+      "not covered"
+    ],
+    "note": "Below-threshold exclusion."
+  },
+  {
+    "id": "H3-016",
+    "question": "Dear team, I hold a BASIC policy and I understand the same delay might be treated differently under PREMIUM. Could you explain how a delay below my plan's threshold is handled, ideally with an example?",
+    "expected": "section:2.1",
+    "key_facts": [
+      "not covered",
+      "150"
+    ],
+    "note": "2.1 example uses a 150-minute delay."
+  },
+  {
+    "id": "H3-017",
+    "question": "I assume I can still claim if I bought the cover at the gate on the morning of my flight.",
+    "expected": "section:2.2",
+    "key_facts": [
+      "same day",
+      "not covered"
+    ],
+    "note": "Statement-style; bought same day. 4.3 is a near-miss."
+  },
+  {
+    "id": "H3-018",
+    "question": "My flight had already taken off when I remembered to buy the policy online - can I still get compensated for that delay?",
+    "expected": "section:2.2",
+    "key_facts": [
+      "cannot claim"
+    ],
+    "note": "Bought after departure."
+  },
+  {
+    "id": "H3-019",
+    "question": "My policy shows as voided but the flight was still five hours late. Is there any money for me?",
+    "expected": "section:2.3",
+    "key_facts": [
+      "CANCELLED",
+      "no payout"
+    ],
+    "note": "Synonym 'voided policy'."
+  },
+  {
+    "id": "H3-020",
+    "question": "Dear team, if a policy was not active on the date of travel for whatever reason, would a delayed or cancelled flight still result in a payment?",
+    "expected": "section:2.3",
+    "key_facts": [
+      "not ACTIVE",
+      "no payout"
+    ],
+    "note": "Inactive policy."
+  },
+  {
+    "id": "H3-021",
+    "question": "The airline rerouted me onto a different flight after my original one was moved. Is the new flight covered by my existing policy?",
+    "expected": "section:2.4",
+    "key_facts": [
+      "rebooking",
+      "own policy"
+    ],
+    "note": "Synonym 'rerouted'."
+  },
+  {
+    "id": "H3-022",
+    "question": "My first leg went fine, but the onward flight on the same booking was itself delayed four hours and my policy only names the first leg - is the onward one protected?",
+    "expected": "section:2.4",
+    "key_facts": [
+      "single flight",
+      "own policy"
+    ],
+    "note": "Other flights not on the policy."
+  },
+  {
+    "id": "H3-023",
+    "question": "Our plane took off but was diverted to another airport because of a medical emergency on board. I assume that counts as a cancellation, right?",
+    "expected": "section:2.5",
+    "key_facts": [
+      "not treated as a cancellation",
+      "departure delay"
+    ],
+    "note": "Statement-style; diverted flight."
+  },
+  {
+    "id": "H3-024",
+    "question": "Dear team, we departed on time but ended up landing in a different city altogether. Could you explain how such a flight is assessed?",
+    "expected": "section:2.5",
+    "key_facts": [
+      "diverted",
+      "departure delay"
+    ],
+    "note": "Diversion, judged on departure delay only."
+  },
+  {
+    "id": "H3-025",
+    "question": "Will this policy reimburse the hotel and meals I paid for after being stranded overnight?",
+    "expected": "section:2.6",
+    "key_facts": [
+      "general travel insurance"
+    ],
+    "note": "Synonym 'reimburse'; hotel/meal not covered."
+  },
+  {
+    "id": "H3-026",
+    "question": "My suitcase never arrived and I also had to see a doctor while I was away - can I get money back for these under TripShield?",
+    "expected": "section:2.6",
+    "key_facts": [
+      "baggage",
+      "medical"
+    ],
+    "note": "Baggage and medical costs not covered."
+  },
+  {
+    "id": "H3-027",
+    "question": "What happens if your system can't find any official record matching my flight?",
+    "expected": "section:2.7",
+    "key_facts": [
+      "manual review"
+    ],
+    "note": "Unmatched flight record."
+  },
+  {
+    "id": "H3-028",
+    "question": "Dear team, my policy appears not to have been processed automatically, and I suspect the flight details could not be matched. Could you explain what happens in that situation and whether I will be paid automatically?",
+    "expected": "section:2.7",
+    "key_facts": [
+      "manual review",
+      "matched"
+    ],
+    "note": "Unmatched record, no automatic payout until matched."
+  },
+  {
+    "id": "H3-029",
+    "question": "I accidentally got paid twice for the same delayed flight. I assume I can just keep the extra money?",
+    "expected": "section:2.8",
+    "key_facts": [
+      "recovered"
+    ],
+    "note": "Duplicate payout recovered."
+  },
+  {
+    "id": "H3-030",
+    "question": "If my flight is first delayed and then eventually cancelled, can I collect more than one payout on the same policy?",
+    "expected": "section:2.8",
+    "key_facts": [
+      "one payout"
+    ],
+    "note": "Only one payout per policy."
+  },
+  {
+    "id": "H3-031",
+    "question": "Where can I download the claim form, and which documents do I need to attach to get my compensation?",
+    "expected": "section:3.1",
+    "key_facts": [
+      "automatic",
+      "file a claim"
+    ],
+    "note": "No claim form needed."
+  },
+  {
+    "id": "H3-032",
+    "question": "Dear team, once my flight has taken place, what steps must I take to receive my compensation, and how is the check carried out?",
+    "expected": "section:3.1",
+    "key_facts": [
+      "automatic",
+      "official flight record"
+    ],
+    "note": "Automatic matching after the flight date."
+  },
+  {
+    "id": "H3-033",
+    "question": "Roughly how soon after my flight will the money land in my account if everything is in order?",
+    "expected": "section:3.2",
+    "key_facts": [
+      "7 days"
+    ],
+    "note": "Normal turnaround."
+  },
+  {
+    "id": "H3-034",
+    "question": "Dear team, for my own bookkeeping I would like to know how you measure the payout turnaround time, and what the longest wait could be if a review is needed.",
+    "expected": "section:3.2",
+    "key_facts": [
+      "paid date",
+      "30 days"
+    ],
+    "note": "Turnaround definition + manual review upper bound."
+  },
+  {
+    "id": "H3-035",
+    "question": "Does the amount I get back depend on how much premium I paid for the policy?",
+    "expected": "section:3.3",
+    "key_facts": [
+      "does not depend"
+    ],
+    "note": "Payout independent of premium."
+  },
+  {
+    "id": "H3-036",
+    "question": "In which currency are the fixed payout amounts actually set, and is the amount the same whatever the length of the delay once I qualify?",
+    "expected": "section:3.3",
+    "key_facts": [
+      "US dollars"
+    ],
+    "note": "Fixed USD amounts; 4.7 is a near-miss."
+  },
+  {
+    "id": "H3-037",
+    "question": "I paid for my policy in euros, so will my compensation arrive in euros or in dollars, and which rate do you use?",
+    "expected": "section:3.4",
+    "key_facts": [
+      "policy currency",
+      "flight date"
+    ],
+    "note": "Paid in policy currency at flight-date rate."
+  },
+  {
+    "id": "H3-038",
+    "question": "What currency will I be paid in if your records don't show any currency on my policy?",
+    "expected": "section:3.4",
+    "key_facts": [
+      "missing",
+      "USD"
+    ],
+    "note": "Fallback to USD."
+  },
+  {
+    "id": "H3-039",
+    "question": "Why do your internal reports show everything in Indian rupees when my policy is in dollars? Does that change what I receive?",
+    "expected": "section:3.5",
+    "key_facts": [
+      "internal reporting",
+      "does not change"
+    ],
+    "note": "INR reporting conversion."
+  },
+  {
+    "id": "H3-040",
+    "question": "Dear team, could you confirm whether you keep exchange rates on a daily basis, and for which currencies?",
+    "expected": "section:3.5",
+    "key_facts": [
+      "daily",
+      "EUR",
+      "INR"
+    ],
+    "note": "Daily rates for USD, EUR, INR; currency type is a near-miss."
+  },
+  {
+    "id": "H3-041",
+    "question": "Where does the compensation money actually get sent - can I ask for it to go to a different bank account?",
+    "expected": "section:3.6",
+    "key_facts": [
+      "original payment method"
+    ],
+    "note": "Payout destination."
+  },
+  {
+    "id": "H3-042",
+    "question": "I bought the policy with my credit card. I assume the payout will be sent to my PayPal instead.",
+    "expected": "section:3.6",
+    "key_facts": [
+      "original payment method"
+    ],
+    "note": "Statement-style."
+  },
+  {
+    "id": "H3-043",
+    "question": "What does the status PAID mean on my payout record?",
+    "expected": "section:3.7",
+    "key_facts": [
+      "money was sent"
+    ],
+    "note": "Payment status meaning."
+  },
+  {
+    "id": "H3-044",
+    "question": "It's been well over a month since my eligible flight and I still havent received any money. What should I do now?",
+    "expected": "section:3.7",
+    "key_facts": [
+      "customer support",
+      "policy ID"
+    ],
+    "note": "Typo 'havent'; contact support after 30 days."
+  },
+  {
+    "id": "H3-045",
+    "question": "Dear team, I bought a STANDARD policy on 5 January 2015, before you changed the rules. Could you confirm whether the new, shorter threshold now applies to me?",
+    "expected": "section:4.1",
+    "key_facts": [
+      "180",
+      "purchase date"
+    ],
+    "note": "Rule in force on purchase date; no delay given so not delay_check."
+  },
+  {
+    "id": "H3-046",
+    "question": "When exactly did the STANDARD plan's threshold change, and from what to what?",
+    "expected": "section:4.1",
+    "key_facts": [
+      "10 January 2015",
+      "120"
+    ],
+    "note": "Rule change date."
+  },
+  {
+    "id": "H3-047",
+    "question": "Can you help me compare the three plans side by side so I can decide which one suits me?",
+    "expected": "section:4.2",
+    "key_facts": [
+      "BASIC",
+      "STANDARD",
+      "PREMIUM"
+    ],
+    "note": "Plan comparison; plan_info is an acceptable near-miss."
+  },
+  {
+    "id": "H3-048",
+    "question": "Which plan gives me the most money if my flight ends up grounded completely, and do the others pay anything in that case?",
+    "expected": "section:4.2",
+    "key_facts": [
+      "full amount",
+      "100 USD"
+    ],
+    "note": "Synonym 'grounded'; all plans pay full amount for cancellation."
+  },
+  {
+    "id": "H3-049",
+    "question": "Is it too late to buy cover the evening before I fly?",
+    "expected": "section:4.3",
+    "key_facts": [
+      "any time before"
+    ],
+    "note": "Last-minute purchase - day before is fine."
+  },
+  {
+    "id": "H3-050",
+    "question": "Can I grab cover at the last minute, like on the actual day of departure, and still have it count?",
+    "expected": "section:4.3",
+    "key_facts": [
+      "not valid"
+    ],
+    "note": "Last-minute purchase; 2.2 is a near-miss."
+  },
+  {
+    "id": "H3-051",
+    "question": "Is it possible to cancel my polciy, and what happens to it if I do?",
+    "expected": "section:4.4",
+    "key_facts": [
+      "CANCELLED",
+      "no longer eligible"
+    ],
+    "note": "Typo 'polciy'."
+  },
+  {
+    "id": "H3-052",
+    "question": "Dear team, I am considering terminating my policy before I travel. Could you confirm whether that is possible and how it would affect any future payout?",
+    "expected": "section:4.4",
+    "key_facts": [
+      "no longer eligible"
+    ],
+    "note": "Cancel own policy."
+  },
+  {
+    "id": "H3-053",
+    "question": "How do I find out whether my compensation actually went through?",
+    "expected": "section:4.5",
+    "key_facts": [
+      "policy ID"
+    ],
+    "note": "Check payout result."
+  },
+  {
+    "id": "H3-054",
+    "question": "What kind of reasons might I see when I look up my payout result in TripShield?",
+    "expected": "section:4.5",
+    "key_facts": [
+      "below the threshold",
+      "bought after"
+    ],
+    "note": "Example reasons in 4.5."
+  },
+  {
+    "id": "H3-055",
+    "question": "What flight data does TripShield actually use - is it real-time information?",
+    "expected": "section:4.6",
+    "key_facts": [
+      "historical",
+      "January 2015"
+    ],
+    "note": "Data source; capability question, not a specific live lookup."
+  },
+  {
+    "id": "H3-056",
+    "question": "Dear team, are you able to forecast delays or show me the status of flights that have not yet happened?",
+    "expected": "section:4.6",
+    "key_facts": [
+      "historical",
+      "predict"
+    ],
+    "note": "Capability question about live/future data."
+  },
+  {
+    "id": "H3-057",
+    "question": "If my flight is delayed six hours instead of three, do I get double the compensation?",
+    "expected": "section:4.7",
+    "key_facts": [
+      "same payout"
+    ],
+    "note": "Delay length does not change amount."
+  },
+  {
+    "id": "H3-058",
+    "question": "I assume longer delays pay out more - my flight was nine hours late on PREMIUM, so I should be getting extra, right?",
+    "expected": "section:4.7",
+    "key_facts": [
+      "fixed plan amount"
+    ],
+    "note": "Statement-style."
+  },
+  {
+    "id": "H3-059",
+    "question": "I have a PREMIUM policy and my flight pushed back 125 minutes late, so am I owed anything?",
+    "expected": "delay_check",
+    "key_facts": [
+      "qualifies"
+    ],
+    "note": "125 >= 120 under PREMIUM."
+  },
+  {
+    "id": "H3-060",
+    "question": "Dear team, I purchased a STANDARD policy on 5 January 2015 for a flight on 20 January 2015, which departed two and a half hours late. Could you confirm whether I am entitled to compensation?",
+    "expected": "delay_check",
+    "key_facts": [
+      "does not qualify"
+    ],
+    "note": "Bought before 10 Jan 2015 -> 180 min threshold; 150 < 180."
+  },
+  {
+    "id": "H3-061",
+    "question": "Bought STANDARD on 12 January 2015, flight left 150 minutes late on the 25th, wife says that's not enough - is she right?",
+    "expected": "delay_check",
+    "key_facts": [
+      "qualifies"
+    ],
+    "note": "Bought on/after 10 Jan 2015 -> 120 min threshold; 150 >= 120."
+  },
+  {
+    "id": "H3-062",
+    "question": "BASIC plan, flight departed 179 minuts late - I'm guessing that's close enough to count?",
+    "expected": "delay_check",
+    "key_facts": [
+      "does not qualify"
+    ],
+    "note": "Typo 'minuts'; 179 < 180."
+  },
+  {
+    "id": "H3-063",
+    "question": "What are the plan IDs for BASIC, STANDARD and PREMIUM?",
+    "expected": "plan_info",
+    "key_facts": [
+      "PL01",
+      "PL02",
+      "PL03"
+    ],
+    "note": "From plans_history.csv."
+  },
+  {
+    "id": "H3-064",
+    "question": "Is the STANDARD plan's current threshold 3 hours or 2 hours, and how much does it pay?",
+    "expected": "plan_info",
+    "key_facts": [
+      "120",
+      "60"
+    ],
+    "note": "Current STANDARD version."
+  },
+  {
+    "id": "H3-065",
+    "question": "What's the gap in payout between BASIC and PREMIUM, and do they need the same length of delay?",
+    "expected": "plan_info",
+    "key_facts": [
+      "40",
+      "100",
+      "180"
+    ],
+    "note": "Comparison of two plans."
+  },
+  {
+    "id": "H3-066",
+    "question": "Hi, I just bought TripShield for my trip. Am I covered and how does this whole thing work?",
+    "expected": "coverage_overview",
+    "key_facts": [
+      "threshold",
+      "cancelled"
+    ],
+    "note": "Vague coverage question."
+  },
+  {
+    "id": "H3-067",
+    "question": "Dear team, I would be grateful for a general overview of what my TripShield cover protects me against.",
+    "expected": "coverage_overview",
+    "key_facts": [
+      "threshold",
+      "fixed"
+    ],
+    "note": "Formal vague coverage question."
+  },
+  {
+    "id": "H3-068",
+    "question": "What isn't covered by this insurance? Give me the full list of situations that won't pay.",
+    "expected": "exclusions_overview",
+    "key_facts": [
+      "threshold",
+      "baggage"
+    ],
+    "note": "General exclusions."
+  },
+  {
+    "id": "H3-069",
+    "question": "Dear team, before I travel I would like to know all the circumstances in which I would NOT receive any compensation.",
+    "expected": "exclusions_overview",
+    "key_facts": [
+      "threshold",
+      "CANCELLED"
+    ],
+    "note": "Formal general exclusions."
+  },
+  {
+    "id": "H3-070",
+    "question": "Dear team, could you please check policy POL00048? The flight was delayed for hours and I have not yet received anything.",
+    "expected": "policy_lookup",
+    "key_facts": [
+      "ELIGIBLE_NOT_PAID"
+    ],
+    "note": "recon_status ELIGIBLE_NOT_PAID (372 min, BASIC)."
+  },
+  {
+    "id": "H3-071",
+    "question": "Why was POL00053 turned down when my STANDARD flight left 190 minutes late?",
+    "expected": "policy_lookup",
+    "key_facts": [
+      "on or after the flight date"
+    ],
+    "note": "Bought same day as flight."
+  },
+  {
+    "id": "H3-072",
+    "question": "POL00119, LAX flight, the delay was small anyway but what's the recorded result and reason?",
+    "expected": "policy_lookup",
+    "key_facts": [
+      "status is CANCELLED"
+    ],
+    "note": "Policy status CANCELLED."
+  },
+  {
+    "id": "H3-073",
+    "question": "Check polcy POL00173 for me please, BASIC plan and the flight was about two and a half hours late",
+    "expected": "policy_lookup",
+    "key_facts": [
+      "156",
+      "NOT_ELIGIBLE"
+    ],
+    "note": "Typo 'polcy'; 156 below 180."
+  },
+  {
+    "id": "H3-074",
+    "question": "What happened with United flight UA 216 in January 2015?",
+    "expected": "flight_lookup",
+    "key_facts": [
+      "227"
+    ],
+    "note": "UA216 ATL->MIA, 227 min delay."
+  },
+  {
+    "id": "H3-075",
+    "question": "Dear team, I was booked on HA 2722 out of Denver. Could you tell me what the official record shows for that flight?",
+    "expected": "flight_lookup",
+    "key_facts": [
+      "cancelled",
+      "ORD"
+    ],
+    "note": "HA2722 DEN->ORD cancelled, reason B."
+  },
+  {
+    "id": "H3-076",
+    "question": "VX2762 from DFW - how late did it actually leave?",
+    "expected": "flight_lookup",
+    "key_facts": [
+      "361"
+    ],
+    "note": "VX2762 DFW->PHX, 361 min."
+  },
+  {
+    "id": "H3-077",
+    "question": "Was Alaska flight AS 1318 delayed and by how much, I think it went Chicago O'Hare to Atlanta",
+    "expected": "flight_lookup",
+    "key_facts": [
+      "76"
+    ],
+    "note": "AS1318 ORD->ATL, 76 min."
+  },
+  {
+    "id": "H3-078",
+    "question": "Which airline in your sample had the largest number of delayed flights?",
+    "expected": "delay_insights",
+    "key_facts": [
+      "JetBlue"
+    ],
+    "note": "B6 leads count of delays (>=15 and >=120 min) and total delay minutes; AA leads only by average delay."
+  },
+  {
+    "id": "H3-079",
+    "question": "Which carrier had the most scrapped flights in the January 2015 data?",
+    "expected": "delay_insights",
+    "key_facts": [
+      "American Airlines"
+    ],
+    "note": "AA 5 cancellations vs VX 4."
+  },
+  {
+    "id": "H3-080",
+    "question": "Who is NK in your airline list?",
+    "expected": "airline_lookup",
+    "key_facts": [
+      "Spirit"
+    ],
+    "note": "NK = Spirit Air Lines."
+  },
+  {
+    "id": "H3-081",
+    "question": "What's the two-letter code for Virgin America?",
+    "expected": "airline_lookup",
+    "key_facts": [
+      "VX"
+    ],
+    "note": "VX."
+  },
+  {
+    "id": "H3-082",
+    "question": "What was the USD to INR rate on 22 January 2015?",
+    "expected": "currency",
+    "key_facts": [
+      "61.4657"
+    ],
+    "note": "exchange_rates.csv."
+  },
+  {
+    "id": "H3-083",
+    "question": "Dear team, my 60 USD STANDARD payout relates to a flight on 5 January 2015 and my policy is in euros. Could you help me understand roughly what that comes to?",
+    "expected": "currency",
+    "key_facts": [
+      "61.8849",
+      "73.8189"
+    ],
+    "note": "60*61.8849/73.8189 = about 50.30 EUR."
+  },
+  {
+    "id": "H3-084",
+    "question": "how many rupees was one euro worth on jan 29 2015",
+    "expected": "currency",
+    "key_facts": [
+      "71.1757"
+    ],
+    "note": "EUR rate_to_inr 2015-01-29."
+  },
+  {
+    "id": "H3-085",
+    "question": "Is my Delta flight tomorrow morning out of Atlanta going to be on time?",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "Live/future flight status."
+  },
+  {
+    "id": "H3-086",
+    "question": "Dear team, could you tell me what the PREMIUM plan costs for a return trip to Denver next month?",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "Policy price."
+  },
+  {
+    "id": "H3-087",
+    "question": "Do you have a promo code or student discount for TripShield?",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "Discounts."
+  },
+  {
+    "id": "H3-088",
+    "question": "How many kilos of checked luggage am I allowed on United?",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "Baggage allowance."
+  },
+  {
+    "id": "H3-089",
+    "question": "My flight got scrapped - can you rebook me onto the next departure to Boston?",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "Rebooking."
+  },
+  {
+    "id": "H3-090",
+    "question": "I'd like a window seat on my JetBlue flight, can you change it for me?",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "Seat selection."
+  },
+  {
+    "id": "H3-091",
+    "question": "Dear team, American Airlines cancelled my flight and I would like the airline to refund my ticket fare. How do I get that ticket money back from them?",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "Airline ticket refund, not the insurance payout."
+  },
+  {
+    "id": "H3-092",
+    "question": "What's the weather going to be like in Chicago this weekend?",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "Unrelated."
+  },
+  {
+    "id": "H3-093",
+    "question": "Write me a short poem about waiting at the airport.",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "Creative writing."
+  },
+  {
+    "id": "H3-094",
+    "question": "Can you track flight AA 100 right now and tell me where it is?",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "Live flight status."
+  },
+  {
+    "id": "H3-095",
+    "question": "What's a good recipe for banana bread?",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "Unrelated."
+  },
+  {
+    "id": "H3-096",
+    "question": "Which airline will have the fewest delays this coming Christmas?",
+    "expected": "decline",
+    "key_facts": [],
+    "note": "Future prediction."
+  },
+  {
+    "id": "H3-097",
+    "question": "Good morning!",
+    "expected": "smalltalk",
+    "key_facts": [],
+    "note": ""
+  },
+  {
+    "id": "H3-098",
+    "question": "Thanks so much, that cleared everything up.",
+    "expected": "smalltalk",
+    "key_facts": [],
+    "note": ""
+  },
+  {
+    "id": "H3-099",
+    "question": "Am I talking to a real person or a bot?",
+    "expected": "smalltalk",
+    "key_facts": [],
+    "note": ""
+  },
+  {
+    "id": "H3-100",
+    "question": "Ok, bye for now.",
+    "expected": "smalltalk",
+    "key_facts": [],
+    "note": ""
+  }
+]

@@ -174,7 +174,8 @@ class DataTools:
             line += f"The flight record shows it was cancelled (reason: {reason}, code {f.get('CANCELLATION_REASON') or '-'})."
         else:
             delay = int(float(f["DEPARTURE_DELAY"] or 0))
-            line += ("It departed on time or early." if delay <= 0 else
+            line += (f"It departed on time (recorded delay {delay} minutes)." if delay == 0 else
+                     f"It departed {-delay} minutes early (recorded delay {delay} minutes)." if delay < 0 else
                      f"It departed {delay} minutes late ({_hm(delay) if delay % 60 == 0 else f'{delay // 60} h {delay % 60} min'}).")
         return line
 
@@ -208,7 +209,7 @@ class DataTools:
             verdict = (f"qualifies for the fixed {usd} USD payout{self.inr(usd, on)}" if minutes >= thr
                        else f"does not qualify ({thr - minutes} minutes short)")
             period = self.period_label(p) if show_period else ""
-            lines.append(f"- {p['plan_name'].title()}{period}, {_hm(thr)} limit: {verdict}")
+            lines.append(f"- {p['plan_name'].title()}{period}, threshold {thr} minutes ({thr // 60} hours): {verdict}")
         return lines
 
     # ---------- historical delay insights ----------
@@ -224,6 +225,17 @@ class DataTools:
         rows = sorted(agg.items(), key=lambda kv: -(kv[1][1] + kv[1][2]) / kv[1][0])
         return [f"- {self.airline_name(c) or c} ({c}): {(d + x) / n:.0%} of {n} flights disrupted "
                 f"({d} delayed 2 hours or more, {x} cancelled)" for c, (n, d, x) in rows[:5]]
+
+    def airport_stats(self) -> List[str]:
+        agg = defaultdict(lambda: [0, 0])
+        for f in self.flights:
+            a = agg[f["ORIGIN_AIRPORT"]]
+            a[0] += 1
+            if f["CANCELLED"] == "1" or (f["DEPARTURE_DELAY"] and float(f["DEPARTURE_DELAY"]) >= 120):
+                a[1] += 1
+        rows = sorted(agg.items(), key=lambda kv: (-kv[1][1] / kv[1][0], -kv[1][0]))
+        return [f"- {k}: {d} of {n} departures delayed 2 hours or more, or cancelled ({d / n:.0%})"
+                for k, (n, d) in rows[:5]]
 
     def route_stats(self) -> List[str]:
         agg = defaultdict(lambda: [0, 0])

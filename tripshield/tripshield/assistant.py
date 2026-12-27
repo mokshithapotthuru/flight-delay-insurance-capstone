@@ -18,6 +18,7 @@ from . import config
 from .data_tools import HIST_NOTE, DataTools, _hm, _nice
 from .knowledge import load_chunks
 from .llm import NOT_FOUND, generate
+from .matcher import Matcher
 from .retriever import build_retriever, tokenize
 
 PLAN_NAMES = {"PL01": "BASIC", "PL02": "STANDARD", "PL03": "PREMIUM"}
@@ -25,6 +26,9 @@ WORD_NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "sev
             "nine": 9, "ten": 10, "half an": 0.5, "an": 1, "a": 1}
 
 FLIGHT_RE = re.compile(r"\b([A-Z][A-Z0-9]|[0-9][A-Z])\s?-?\s?(\d{1,4})\b")
+# lower-case flights: "flight ua 1962", "flight no 6e 2134", or glued "ua1962"
+FLIGHT_LC_RE = re.compile(r"\bflight\s+(?:no\.?\s*|number\s*)?([a-z][a-z0-9]|[0-9][a-z])\s?-?\s?(\d{1,4})\b"
+                          r"|\b([a-z]{2})(\d{2,4})\b", re.I)
 POLICY_RE = re.compile(r"\bPOL\s?-?(\d{1,6})\b", re.I)
 MONTHS = r"(jan(?:uary)?|dec(?:ember)?)"
 DATE_RE = re.compile(rf"\b(?:{MONTHS}\s+(\d{{1,2}})|(\d{{1,2}})(?:st|nd|rd|th)?\s+(?:of\s+)?{MONTHS})\b"
@@ -76,12 +80,49 @@ def parse_delay_minutes(text: str) -> Optional[int]:
     return int(m.group(1)) if m else None
 
 
+BOT_Q = r"\b(are you a (bot|robot|human|real person)|real person or|is this a bot|am i (talking|chatting) to)\b"
+SMALLTALK = [
+    (r"^(hi+|hello+|hey+|hai|hlo|yo+|sup|hiya|namaste|good (morning|afternoon|evening))\b", "Hello! I'm TripShield. Ask me anything "
+     "about your flight delay cover: whether a delay or cancellation qualifies, what's not covered, payout amounts, "
+     "currency and timing. I can also check a flight number or your policy ID."),
+    (r"\b(thank|thanks|thx|thnx|thanx|tq|ty)\b", "You're welcome! Anything else about your cover?"),
+    (r"^(bye|goodbye|see you|cya)\b", "Goodbye, and safe travels!"),
+    (r"^(ok|okay|k|fine|cool|great|nice|got it|alright|hmm+)[!. ]*$", "Great. Is there anything else I can help with?"),
+    (r"\bhow are you\b", "I'm doing well, thanks for asking! How can I help with your flight delay cover?"),
+    (BOT_Q,
+     "I'm TripShield, an automated assistant. I answer from TripShield's policy documents and data, and I'll tell "
+     "you when something is outside them; for anything else, our customer support team can help."),
+    (r"^(help|what can you do|who are you|what are you|what do you do)\b", "I'm TripShield, the assistant for your "
+     "flight delay cover. I can:\n- explain what is and isn't covered\n- check a delay against your plan "
+     "(e.g. \"Basic plan, 3 hours 20 minutes late\")\n- compare plans and payout amounts\n- explain payout "
+     "timing and currency, with today's exchange rate\n- look up a flight (e.g. UA 1962) or your policy ID "
+     "(e.g. POL00048)"),
+]
+ACTION_REQUEST_RE = re.compile(
+    r"\b(can|could|will|would|pls|please|how (?:do|can) i|i want to|help me)\s+(you\s+)?(please\s+)?"
+    r"(re-?book|book|change|upgrade|reschedule|refund)\s+(me|my|a|the|to)\b"
+    r"|^(please\s+)?(book|re-?book|reschedule|upgrade)\b|\bpnr\b|\bticket refund|refund (?:of|for|on) (?:my |the )?"
+    r"(?:air )?ticket|\b(?:seat|window seat|aisle seat|lounge|wifi)\b"
+    r"|\b(?:write|compose|tell)\b.{0,20}\b(?:poem|joke|story|song|essay|rap)\b", re.I)
+# the price of a policy is not in our documents ("premium" here means the price, not the plan)
+PRICE_RE = re.compile(r"\b(price|pricing|how much (?:do|does|will|is) (?:it|the policy|the plan|a policy|the cover|"
+                      r"tripshield|this insurance) cost|(?:policy|plan|insurance|cover|tripshield) cost|"
+                      r"cost of (?:the |a )?(?:policy|plan|insurance|cover)|premium (?:amount|price|cost)\b|"
+                      r"the premium (?:for|of)\b|how much is the premium\b|discount|coupon|promo)", re.I)
+KNOWLEDGE_MIN = 0.34
+PHRASING_MIN = 0.3           # the question's wording must resemble a known way of asking          # below this combined score, decline rather than guess
+DECLINE_HELP = (" I can help with your flight delay cover: delays and cancellations, what's not covered, plans "
+                "and payout amounts, payout timing and currency, a flight number or your policy ID.")
+
+
 class TripShield:
     def __init__(self):
         self.chunks = load_chunks()
         self.retriever = build_retriever(self.chunks)
         self.data = DataTools()
         self.by_id = {c.chunk_id: c for c in self.chunks}
+        self.matcher = Matcher(doc_texts=[c.text for c in self.chunks])
+        self.section_chunk = {f"section:{c.section.split()[0]}": c for c in self.chunks}
 
     # ------------------------------------------------------------------ public
     def ask(self, question: str, history: Optional[List[str]] = None) -> Dict:
@@ -102,17 +143,29 @@ class TripShield:
                 return res
         if not q:
             return self._out("empty", "Please type a question about your flight delay cover.", [])
-        if re.fullmatch(r"(hi|hello|hey|help|good (morning|afternoon|evening))[!. ]*", q, re.I):
-            return self._out("greeting", "Hello, and welcome to TripShield. I can explain your cover, check a "
-                             "delay against your plan, look up a January 2015 flight, or explain a payout result "
-                             "if you give me your policy number.", [])
+        q = self.matcher.correct(q)                     # "cancled" -> cancelled, "premuim" -> premium
+        small = self._smalltalk(q)
+        if small:
+            return small
+        if (PRICE_RE.search(q) and not re.search(r"payout|pay out|compensation|paid", q, re.I)) or \
+                ACTION_REQUEST_RE.search(q):
+            res = self._out("out_of_scope", NOT_FOUND + DECLINE_HELP, [], declined=True)
+            res["understood_as"] = q
+            return res
         for route in (self._policy_lookup, self._flight_lookup, self._live_status, self._delay_insights,
                       self._airline_lookup, self._currency, self._delay_check, self._plan_compare,
                       self._exclusions_overview, self._coverage_overview):
             res = route(q)
             if res:
+                res["understood_as"] = q
                 return res
-        return self._policy_qa(q)
+        multi = self._multi_part(q)              # "is X covered and how long does Y take?" -> answer both
+        if multi:
+            multi["understood_as"] = q
+            return multi
+        res = self._knowledge(q)
+        res["understood_as"] = q
+        return res
 
     @property
     def mode(self) -> str:
@@ -200,12 +253,24 @@ class TripShield:
                 lines.append(f"\nA payout of {amount} is due but has not been sent yet. We have flagged it for "
                              "the payments team. If you have not received it within 30 days of the flight, please "
                              "contact customer support.")
+        lines.append(f"\nRecorded status: {p['recon_status']}.")
         return self._out("policy_lookup", "".join(lines),
                          ["Payout records"] + self._cite("01_coverage_and_eligibility#1.2", "04_faq#4.1"))
 
     def _flight_lookup(self, q):
-        for m in FLIGHT_RE.finditer(q):
-            code, num = m.group(1).upper(), m.group(2)
+        if LIVE_RE.search(q) and not config.AVIATIONSTACK_API_KEY and not parse_date(q):
+            return None                                   # "is UA 1962 on time tonight?" -> no live data
+        found = [(m.group(1), m.group(2)) for m in FLIGHT_RE.finditer(q)]
+        for m in re.finditer(r"\b([a-z][a-z0-9]|[0-9][a-z])\s?-?\s?(\d{2,4})\b(?!\s*(?:h|hours?|hrs?|min\w*|m\b|usd|"
+                             r"eur|inr|rs|rupees?|dollars?|euros?|days?|%))", q):
+            if self.data.airline_name(m.group(1).upper()):
+                found.append((m.group(1), m.group(2)))
+        for m in FLIGHT_LC_RE.finditer(q):
+            code, num = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+            if self.data.airline_name(code.upper()) or m.group(1):
+                found.append((code, num))
+        for code, num in found:
+            code = code.upper()
             if not self.data.airline_name(code):
                 # not a 2015 US carrier: only a live lookup can answer (e.g. AI 101, 6E 2134)
                 if config.AVIATIONSTACK_API_KEY and parse_date(q) is None:
@@ -269,15 +334,16 @@ class TripShield:
         return self._out("live_flight", "\n".join(parts), ["Live flight status (AviationStack)"] +
                          self._cite("01_coverage_and_eligibility#1.3"))
 
-    def _live_status(self, q):
-        if LIVE_RE.search(q) and re.search(r"flight|delay|status|depart|arriv|cancel|weather", q, re.I):
+    def _live_status(self, q, force=False):
+        if force or (LIVE_RE.search(q) and re.search(r"delay|status|on time|late|depart|arriv|cancel|weather|"
+                                                     r"track|where is", q, re.I)):
             if config.AVIATIONSTACK_API_KEY:
                 return self._out("live_status",
                                  "I can check live status for a specific flight. Please give me the flight number, "
                                  "for example \"Is flight AI 101 delayed today?\". I can't predict future delays.",
                                  self._cite("04_faq#4.6"))
             return self._out("live_status",
-                             "I'm not able to give live or future flight status, or predict delays. My flight "
+                             "I cannot give live or future flight status, and I cannot predict delays. My flight "
                              "information covers historical records from January 2015 only. For your upcoming "
                              "flight, please check your airline's website or app.",
                              self._cite("04_faq#4.6"), declined=True)
@@ -285,12 +351,15 @@ class TripShield:
 
     def _delay_insights(self, q):
         ql = q.lower()
-        if not re.search(r"\b(most|worst|highest|least|best|top|which airlines?|which routes?|hotspots?)\b", ql):
+        if not re.search(r"\b(most|worst|highest|least|best|top|which airlines?|which routes?|which airports?|"
+                         r"hotspots?|ranking|rank)\b", ql):
             return None
         if not re.search(r"delay|cancel|late|disrupt|reliab|punctual", ql):
             return None
         if "route" in ql:
             body = "Routes with the most disruption in our records:\n" + "\n".join(self.data.route_stats())
+        elif "airport" in ql:
+            body = "Departure airports with the most disruption in our records:\n" + "\n".join(self.data.airport_stats())
         else:
             body = "Airlines with the highest share of disrupted flights in our records:\n" + \
                    "\n".join(self.data.airline_stats())
@@ -298,11 +367,12 @@ class TripShield:
                          ["Flight records, January 2015"])
 
     def _airline_lookup(self, q):
-        if not re.search(r"airline|carrier|iata|code", q, re.I):
+        if not re.search(r"airline|carrier|iata|code|\bwho is\b|\bwhat is\b", q, re.I):
             return None
-        m = re.search(r"\b(?:code|is|for)\s+([A-Z][A-Z0-9]|[0-9][A-Z])\b", q)
-        if m and self.data.airline_name(m.group(1)):
-            c = m.group(1)
+        codes = [w.upper() for w in re.findall(r"\b([A-Za-z][A-Za-z0-9]|[0-9][A-Za-z])\b", q)
+                 if self.data.airline_name(w.upper()) and (w.isupper() or re.search(r"code|means|name|which", q, re.I))]
+        if codes and not re.search(r"\d{2,}", q):
+            c = codes[0]
             return self._out("airline_lookup", f"{c} is the airline code for {self.data.airline_name(c)}.",
                              ["Airline reference list"])
         c = self.data.find_airline_by_name(q)
@@ -316,7 +386,12 @@ class TripShield:
         ql = q.lower()
         plan = self._plan_in(q)
         am = AMOUNT_RE.search(ql)
-        wants_rate = re.search(r"exchange rate|conversion rate|\brates?\b", ql)
+        if re.search(r"currenc", ql) and re.search(r"convert|support|available|list|exchange between", ql) and not am:
+            return self._out("currency", "I convert between US dollars (USD), euros (EUR) and Indian rupees (INR): "
+                             "payouts are paid in your policy currency (USD, EUR or INR), and I can show any amount "
+                             "in all three. " + self.data.rate_note(), self._cite("03_payout_and_currency#3.4"))
+        wants_rate = re.search(r"exchange rate|conversion rate|\brates?\b", ql) or \
+            len({CUR_WORDS[w] for w in re.findall(CUR_RE, ql)}) >= 2
         wants_conv = re.search(r"convert|how much|worth|equal|in (indian )?rupees|in inr|to inr|into inr|"
                                r"in (us )?dollars|in usd|in euros?|in eur\b", ql)
         if not ((am and wants_conv) or (plan and wants_conv and re.search(CUR_RE, ql)) or
@@ -331,7 +406,8 @@ class TripShield:
         when = _nice(rd)
         rate_phrase = f"today's live rate ({self.data.live_source}, {when})" if live else f"the {when} rate"
         usd_r, eur_r = self.data.rates[(rd, "USD")], self.data.rates[(rd, "EUR")]
-        rate_line = f"(1 USD = ₹{usd_r:.2f}, 1 EUR = ₹{eur_r:.2f})"
+        dp = 2 if live else 4                             # stored daily rates are shown exactly as recorded
+        rate_line = f"(1 USD = ₹{usd_r:.{dp}f}, 1 EUR = ₹{eur_r:.{dp}f})"
         if am:
             sym_or_code = am.group(1) or am.group(4)
             amount = float((am.group(2) or am.group(3)).replace(",", ""))
@@ -342,7 +418,7 @@ class TripShield:
         else:
             heading = (f"Today's live exchange rates ({self.data.live_source}, {when})" if live
                        else f"Exchange rates on {when}")
-            body = (f"{heading}:\n- 1 US dollar = ₹{usd_r:.2f}\n- 1 euro = ₹{eur_r:.2f}\n"
+            body = (f"{heading}:\n- 1 USD (US dollar) = ₹{usd_r:.{dp}f} INR\n- 1 EUR (euro) = ₹{eur_r:.{dp}f} INR\n"
                     f"- 1 euro = {eur_r / usd_r:.4f} US dollars\n\nWe use the rate for your flight date to convert "
                     "your payout into your policy currency, and to report all amounts in rupees.")
             if not on:
@@ -363,13 +439,30 @@ class TripShield:
 
     def _delay_check(self, q):
         minutes = parse_delay_minutes(q)
-        if minutes is None or not re.search(r"delay|late|wait|paid|pay|payout|covered|qualif|eligible|claim", q, re.I):
+        ql = q.lower()
+        story = re.search(r"tarmac|before take ?off|took off|stuck|sat (on|in)|waited|left|departed|early", ql)
+        if minutes is None or not (re.search(r"delay|late|wait|paid|pay|payout|covered|qualif|eligible|claim|get anything",
+                                             ql) or story or self._plan_in(q)):
             return None
+        if re.search(r"\bearly\b", ql) and not re.search(r"\blate\b|delay", ql):
+            minutes = -minutes                            # "left 20 min early"
+        if re.search(r"arriv|landed|landing", ql) and (not re.search(r"depart|took off|left", ql) or "on time" in ql):
+            return None                                   # "landed late" -> how delay is measured (1.4)
+        if re.search(r"policy\b.{0,30}\bcancel|status\b.{0,20}\bcancel|cancel\w*\s+(?:my\s+)?(?:tripshield\s+)?"
+                     r"(?:policy|cover|insurance)", ql):
+            return None                                   # cancelled policy (2.3)
+        values = {parse_delay_minutes(m.group(0)) for m in HOURS_RE.finditer(ql)} | \
+            {int(x) for x in MINS_RE.findall(HOURS_RE.sub(" ", ql))}
+        if len(values) >= 2 or \
+                re.search(r"more money|bigger|more than|extra money|increase", ql):
+            return None                                   # longer delay, more money? (4.7)
         plan = self._plan_in(q)
         bought = None
         m = re.search(r"(?:bought|purchased|took out|got)\b(.{0,50})", q, re.I)
         if m:
             bought = parse_date(m.group(1))
+            if bought is None and re.search(r"\bdec(ember)?\b|\b2014\b", m.group(1), re.I):
+                bought = date(2014, 12, 15)               # any December 2014 date is before the rule change
         cites = self._cite("01_coverage_and_eligibility#1.3", "01_coverage_and_eligibility#1.2")
         if plan:
             versions = self.data.version_for(plan, bought)
@@ -398,23 +491,34 @@ class TripShield:
                 "\n".join(self.data.thresholds_for_delay(minutes)))
         return self._out("delay_check", f"{body}\n\n{CONDITIONS} {self.data.rate_note()}", cites)
 
-    def _plan_compare(self, q):
+    def _plan_compare(self, q, force=False):
         ql = q.lower()
-        named = re.findall(r"\b(basic|standard|premium)\b", ql)
+        named = re.findall(r"\b(basic|standard|premium)\b", ql) + \
+            [{"pl01": "basic", "pl02": "standard", "pl03": "premium"}[c] for c in re.findall(r"\bpl0[123]\b", ql)]
+        if not force and parse_delay_minutes(q) is not None and not re.search(r"compar|difference", ql):
+            return None
+        if re.search(r"\bpl0[123]\b", ql):
+            force = True
         about_rules = re.search(r"limit|threshold|how long|how many hours|delay (?:needed|required)|minimum delay|"
                                 r"how late|payout (?:for|of)|how much (?:does|is|will)", ql)
-        if not (re.search(r"compar|difference|differ|versus|\bvs\b|which plan|all (?:the )?plans|"
+        if not force and re.search(r"rule|chang|before the|purchase date|bought (?:it )?(?:on|before|in)", ql) \
+                and not re.search(r"compar|difference", ql):
+            return None                                   # which rule applies (4.1)
+        plan_ctx = named or re.search(r"\bplans?\b", ql)
+        if not (re.search(r"compar|difference between|which plan|all (?:the )?plans|"
                           r"plans? (?:offer|available)|what (?:are|is) (?:the|your) plans?|list .*plans?|"
                           r"tell me about (?:the |your )?plans?|types? of plans?|best plan", ql)
+                or (plan_ctx and re.search(r"\bdiffer|versus|\bvs\b", ql))
                 or (named and re.search(r" and |,| or ", ql))
-                or (named and about_rules)):
+                or (named and about_rules) or force):
             return None
         rows = []
         versions = [p for p in self.data.plan_versions() if not named or p["plan_name"].lower() in named]
         for p in versions:
             rows.append(f"- {p['plan_name'].title()}{self.data.period_label(p)}: pays {p['payout_amount_usd']} USD"
                         f"{self.data.inr(float(p['payout_amount_usd']))} "
-                        f"when the flight departs {int(p['threshold_minutes']) // 60} or more hours late")
+                        f"when the departure delay is {int(p['threshold_minutes'])} minutes "
+                        f"({int(p['threshold_minutes']) // 60} hours) or more")
         intro = "Here is how our plans compare:" if len({p["plan_name"] for p in versions}) > 1 else \
             f"The {versions[0]['plan_name'].title()} plan:"
         body = (intro + "\n" + "\n".join(rows) +
@@ -422,39 +526,125 @@ class TripShield:
                 "it does not increase with a longer delay.\n" + self.data.rate_note())
         return self._out("plan_compare", body, self._cite("01_coverage_and_eligibility#1.3", "04_faq#4.2"))
 
-    def _exclusions_overview(self, q):
+    def _exclusions_overview(self, q, force=False):
         """'What is not covered?' with no specific topic -> every exclusion, one line each."""
-        if not re.search(r"not covered|isn'?t covered|aren'?t covered|exclusions?|excluded|don'?t cover|"
-                         r"doesn'?t cover|not include", q, re.I):
+        if not force and not re.search(r"not covered|isn'?t covered|aren'?t covered|exclusions?|excluded|don'?t cover|"
+                         r"doesn'?t cover|not include|will not (?:you )?pay|won'?t (?:you )?pay|not (?:get|be) paid|"
+                         r"(?:do|does|will|would) (?:you |they )?not (?:get|pay)|catches|fine print", q, re.I):
             return None
-        if [t for t in self._content_words(q) if t not in ("exclusion", "include")]:
+        if not force and [t for t in self._content_words(q) if t not in ("exclusion", "include")]:
             return None
         items = [c for c in self.chunks if c.chunk_id.startswith("02_exclusions#")]
-        first = lambda c: re.split(r"(?<=[.!?])\s", c.text.strip())[0]
-        body = "These are not covered:\n" + "\n".join(f"- {c.section.split(' ', 1)[1]}: {first(c)}" for c in items)
+        line = lambda c: self.matcher.answer(f"section:{c.section.split()[0]}") or c.text
+        body = "These are not covered:\n" + "\n".join(f"- {c.section.split(' ', 1)[1]}: {line(c)}" for c in items)
         return self._out("exclusions_overview", body, [items[0].doc_title + " (all sections)"])
 
-    def _coverage_overview(self, q):
+    def _coverage_overview(self, q, force=False):
         """General 'am I covered / what does it cover / will I get paid' questions with no specifics."""
-        if not re.search(r"cover|insur|policy|paid|pay|payout|claim|eligib|qualif|compensat|money", q, re.I):
+        if not force and re.search(r"\b(not|never|no|except|exclu)", q, re.I):
             return None
-        if self._content_words(q):
+        if not force and not re.search(r"cover|insur|policy|paid|pay|payout|claim|eligib|qualif|compensat|money", q, re.I):
+            return None
+        if not force and self._content_words(q):
             return None
         rows = "\n".join(
             f"- {p['plan_name'].title()}{self.data.period_label(p)}: delay of {int(p['threshold_minutes']) // 60} hours "
             f"or more pays {p['payout_amount_usd']} USD{self.data.inr(float(p['payout_amount_usd']))}"
             for p in self.data.plan_versions())
-        body = ("Your policy pays a fixed amount when your covered flight is delayed beyond your plan's limit, "
-                "or is cancelled. You are covered when all of these are true:\n"
-                "- your policy is active on the flight date\n"
+        body = ("Your policy pays a fixed amount when your covered flight is delayed beyond your plan's delay "
+                "threshold, or is cancelled. You don't need to file a claim. You are covered when all of these are true:\n"
+                "- your policy is ACTIVE on the flight date\n"
                 "- you bought it before the flight date\n"
-                "- the flight was cancelled, or departed late by at least your plan's limit\n\n"
-                f"The limits by plan:\n{rows}\n\n"
+                "- the flight was cancelled, or its departure delay was at least your plan's threshold\n\n"
+                f"Delay thresholds by plan:\n{rows}\n\n"
                 "Tell me your plan and how late the flight was (for example \"Basic, 3 hours 20 minutes\"), "
                 "or your policy number, and I'll check it for you. " + self.data.rate_note())
         return self._out("coverage_overview", body,
                          self._cite("01_coverage_and_eligibility#1.2", "01_coverage_and_eligibility#1.3",
                                     "01_coverage_and_eligibility#1.5"))
+
+    def _smalltalk(self, q):
+        ql = q.lower().strip()
+        if len(ql.split()) > 6 and not re.search(BOT_Q, ql):
+            return None
+        for pat, reply in SMALLTALK:
+            if re.search(pat, ql):
+                rest = re.sub(pat, "", ql).strip(" !.,?")
+                # "hi, is a cancelled flight covered?" -> answer the question, not the greeting
+                if len(tokenize(rest)) >= 2 and not pat.startswith("^(help"):
+                    return None
+                return self._out("smalltalk", reply, [])
+        return None
+
+    def _knowledge(self, q):
+        """Answer from the trained knowledge bank + the policy documents."""
+        if ACTION_REQUEST_RE.search(q):        # asks us to book/rebook/change/refund a ticket: not our job
+            return self._out("policy_qa", NOT_FOUND + DECLINE_HELP, [], declined=True)
+        ex = {t: s for t, s, _ in self.matcher.match(q, top=8)}
+        doc = {}
+        for c, sim, cov in self.retriever.search(q, k=5):
+            doc[f"section:{c.section.split()[0]}"] = min(1.0, sim * (0.5 + cov))
+        boost = self.matcher.boosts(q)
+        scores = {t: ex.get(t, 0.0) + 0.3 * doc.get(t, 0.0) + boost.get(t, 0.0) for t in set(ex) | set(doc) | set(boost)}
+        if not scores:
+            return self._out("policy_qa", NOT_FOUND + DECLINE_HELP, [], declined=True)
+        best = max(sorted(scores), key=lambda t: round(scores[t], 3))
+        # ties go to the general answers (overview / out of scope), then alphabetically: same result every run
+        best_ex = max(sorted(ex), key=lambda t: (round(ex[t], 3), not t.startswith("section:"))) if ex else None
+        if best_ex == "out_of_scope" and ex[best_ex] >= 0.3 and not boost:
+            best = "out_of_scope"                 # closest to a question we must decline
+        elif best_ex in ("coverage_overview", "exclusions_overview", "plan_info") and ex[best_ex] >= 0.5:
+            best = best_ex                        # general questions: no document bonus for the overview answers
+        if not boost.get(best) and ex.get(best, 0.0) < PHRASING_MIN:
+            best = "out_of_scope"                 # only a shared word or two with the documents: don't guess
+        if best == "out_of_scope" or scores[best] < KNOWLEDGE_MIN:
+            return self._out("policy_qa", NOT_FOUND + DECLINE_HELP, [], declined=True)
+        if best == "coverage_overview":
+            return self._coverage_overview(q, force=True)
+        if best == "exclusions_overview":
+            return self._exclusions_overview(q, force=True)
+        if best == "plan_info":
+            return self._plan_compare(q, force=True)
+        if best == "smalltalk":
+            return self._out("smalltalk", SMALLTALK[0][1], [])
+        chunk = self.section_chunk.get(best)
+        if best == "section:4.6":
+            return self._live_status("live flight status", force=True)
+        if config.llm_enabled() and chunk:
+            answer = generate(q, [(chunk, 1.0, 1.0)])
+            if answer.strip() == NOT_FOUND:
+                return self._out("policy_qa", NOT_FOUND + DECLINE_HELP, [], declined=True)
+            answer = re.sub(r"\n*\s*Source:.*$", "", answer, flags=re.S).strip()
+        else:
+            answer = self.matcher.answer(best) or (chunk.text if chunk else "")
+        plan = self._plan_in(q)
+        if plan and best in ("section:3.3", "section:4.7", "section:1.5", "section:2.1"):
+            v = self.data.version_for(plan, None)[-1]
+            answer += (f"\n\nOn the {plan.title()} plan that fixed payout is {v['payout_amount_usd']} USD"
+                       f"{self.data.inr(float(v['payout_amount_usd']))}, for a delay of {v['threshold_minutes']} "
+                       "minutes or more.")
+        res = self._out("policy_qa", answer, [chunk.citation] if chunk else [])
+        res["score"] = round(scores[best], 3)
+        return res
+
+    def _multi_part(self, q):
+        """'Is a cancellation covered and how long does payment take?' -> answer both parts."""
+        parts = [p.strip() for p in re.split(r"\?|;|,?\s*\band\s+(?=(?:what|how|is|are|can|do|does|will|when|which|"
+                                             r"where|why|who)\b)", q, flags=re.I) if p and p.strip()]
+        parts = [p for p in parts if len(p.split()) >= 3]
+        if len(parts) < 2:
+            return None
+        answers, sources, seen = [], [], set()
+        for p in parts[:3]:
+            r = self.ask(p)
+            if r["declined"] or r["answer"] in seen:
+                continue
+            seen.add(r["answer"])
+            answers.append(r["answer"])
+            sources += [x for x in r["sources"] if x not in sources]
+        if len(answers) < 2:
+            return None
+        return self._out("multi_part", "\n\n".join(answers), sources)
 
     def _policy_qa(self, q):
         hits = self.retriever.search(q)

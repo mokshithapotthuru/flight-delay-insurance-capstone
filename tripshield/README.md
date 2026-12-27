@@ -41,6 +41,45 @@ python3 tests/run_eval.py
 
 Current result: **38/38 passed** in local mode. See [tests/eval_results.md](tests/eval_results.md).
 
+## How TripShield learns and how accurate it is
+
+**Learning from data.** `data/knowledge_bank.json` is the chatbot's training data:
+- for each of the 29 policy sections: a short, precise answer written in the policy's own words, plus many
+  example questions (about 300 in total) showing how customers ask
+- general intents: coverage overview, exclusions overview, plans, small talk
+- out-of-scope examples: questions it must decline
+- `strong_phrases`: wording that points clearly to one section (e.g. "diverted" -> 2.5)
+
+`tripshield/matcher.py` learns from it with no extra packages:
+1. **Spelling correction** against the vocabulary of the documents ("cancled" -> cancelled, "premuim" -> premium),
+   never changing real English words, numbers or IDs.
+2. **Matching** on character 3-grams (robust to typos) and words (robust to word order), TF-IDF weighted.
+3. **Combining** that with the document search and the strong phrases. It declines when the wording doesn't
+   resemble any known way of asking.
+
+To teach it a new way of asking, add an example to `knowledge_bank.json` and restart. Questions with two
+parts ("is X covered and how long does Y take?") get both answers.
+
+**Measured accuracy.** Exams of realistic customer questions were written by separate agents that read only
+the policy documents and data, never the code. They include typos, texting style, stories, off-topic questions
+and edge cases.
+
+| Exam | Questions | Old version | Current version |
+|---|---|---|---|
+| Exam 1 (used for tuning) | 160 | 62% | 99% |
+| Exam 2: fresh, scored before tuning | 120 | 45% | **73%** before tuning, 98% after |
+| Exam 3: fresh, final check (never tuned on) | 100 | 35% | **70%** |
+
+"Fully right" = the right kind of answer AND every key fact present. On genuinely new questions the
+current version gets about 70-75% fully right, double the old version. Questions with unusual synonyms
+("voided policy", "scrapped flight") or long formal emails are the main remaining misses; a language model
+(Azure OpenAI, or a free local model) closes most of that gap. Run them yourself:
+
+```bash
+python3 tests/run_exam.py
+python3 tests/run_exam.py --exam heldout_questions_2.json
+```
+
 ## Live data
 
 - **Exchange rates are live by default.** Today's USD/EUR to INR rate comes from the European Central Bank

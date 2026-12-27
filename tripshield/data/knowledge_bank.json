@@ -1,0 +1,639 @@
+{
+  "_about": "Training data for TripShield. For each policy section: a short, precise answer written from that section, and example questions customers ask about it. Add more examples to teach the chatbot new ways of asking. Route intents (coverage_overview, exclusions_overview, plan_info, smalltalk, live_status) send the question to a data-driven answer instead. out_of_scope = examples of questions TripShield must decline (not in the documents or data). strong_phrases = regular expressions that, when found in a question, point clearly to one section (they add to its score).",
+  "sections": {
+    "1.1": {
+      "answer": "TripShield Flight Delay Cover is parametric travel insurance: it pays a fixed amount when your covered flight is delayed beyond your plan's delay threshold, or is cancelled. You do not need to prove a financial loss or send receipts or bills: payment depends only on the official flight record.",
+      "examples": [
+        "what is this insurance",
+        "what is parametric insurance",
+        "what does tripshield flight delay cover mean",
+        "explain this policy",
+        "what kind of insurance is this",
+        "how is this different from normal travel insurance",
+        "what is flight delay insurance",
+        "what do i get with this product",
+        "tell me about this cover",
+        "is this travel insurance",
+        "do i have to prove my loss",
+        "what is parametric cover",
+        "explain in simple words",
+        "what exactly is this cover",
+        "what is tripshield flight delay cover",
+        "how does this insurance work"
+      ]
+    },
+    "1.2": {
+      "answer": "A policy qualifies for a payout only when all of these are true: (1) the policy status is ACTIVE on the flight date; (2) it was purchased before the flight date; (3) the flight was cancelled, or its departure delay was equal to or greater than your plan's delay threshold; (4) the threshold used is the one of the plan version in force on your purchase date.",
+      "examples": [
+        "who is eligible for a payout",
+        "what are the conditions to get paid",
+        "eligibility criteria",
+        "when do i qualify",
+        "what do i need to get compensation",
+        "requirements for payout",
+        "when will i get money",
+        "conditions for claim",
+        "how do i become eligible",
+        "what makes me eligible",
+        "rules to get paid",
+        "when does the policy pay",
+        "is there more to it than the flight being late",
+        "do i get paid no matter what"
+      ]
+    },
+    "1.3": {
+      "answer": "Delay thresholds by plan (departure delay): Basic: at least 180 minutes (3 hours), fixed payout 40 USD. Standard: at least 180 minutes (3 hours) if bought before 10 January 2015, or at least 120 minutes (2 hours) if bought on or after 10 January 2015; fixed payout 60 USD. Premium: at least 120 minutes (2 hours), fixed payout 100 USD.",
+      "examples": [
+        "how long must the delay be",
+        "minimum delay to get paid",
+        "delay threshold for each plan",
+        "how many hours delay is needed",
+        "what is the delay limit",
+        "how late must my flight be",
+        "threshold for premium",
+        "basic plan limit",
+        "standard plan delay hours",
+        "how much delay for payout",
+        "required delay time",
+        "what counts as a long enough delay"
+      ]
+    },
+    "1.4": {
+      "answer": "The delay is the departure delay in minutes from the official flight record: actual departure time minus scheduled departure time. Arrival delay is not used. Early or on-time departures don't qualify, and the cause of the delay (weather, airline, air traffic or anything else) does not matter.",
+      "examples": [
+        "how is the delay measured",
+        "is it departure or arrival delay",
+        "does arrival delay count",
+        "how do you calculate the delay",
+        "my flight landed late but left on time",
+        "does the reason for the delay matter",
+        "is weather delay covered",
+        "delay because of technical problem covered",
+        "air traffic delay covered",
+        "which time do you use for delay",
+        "what if the plane departed late but arrived on time",
+        "delay due to fog or rain",
+        "landed late but departed on time",
+        "delay counted from departure or landing",
+        "holding before landing"
+      ]
+    },
+    "1.5": {
+      "answer": "Yes. A cancelled flight is covered under every plan: an ACTIVE policy bought before the flight date receives the full amount, the full fixed payout of its plan (Basic 40, Standard 60, Premium 100 USD), whatever the cancellation reason: airline, weather, strike, air traffic control or national air system. In the flight record, cancellation codes are A for airline, B for weather and C for national air system.",
+      "examples": [
+        "is a cancelled flight covered",
+        "my flight got cancelled what do i get",
+        "flight cancelled payout",
+        "cancellation covered",
+        "airline cancelled my flight",
+        "what if my flight is cancelled",
+        "cancelled due to weather",
+        "flight cancelled because of strike",
+        "do you pay for cancellation",
+        "will i get money if flight is cancelled",
+        "how much for cancelled flight",
+        "cancelled flight compensation",
+        "what do the cancellation codes mean",
+        "cancellation reason codes",
+        "do all plans pay if flight is cancelled"
+      ]
+    },
+    "1.6": {
+      "answer": "Each policy covers exactly one flight, identified by a flight key made from the airline code, flight number, flight date and origin airport. Other flights, connecting flights and return flights are not covered unless each has its own policy.",
+      "examples": [
+        "does my policy cover my connecting flight",
+        "is my return flight covered",
+        "how many flights does one policy cover",
+        "does it cover all legs of my trip",
+        "one policy for round trip",
+        "multiple flights one policy",
+        "is the second leg covered",
+        "connecting flight delay",
+        "do i need a policy for each flight",
+        "does it cover my whole journey",
+        "how is the flight key made",
+        "what identifies my flight",
+        "flight key"
+      ]
+    },
+    "1.7": {
+      "answer": "TripShield is the assistant that explains the policy rules and payout results. It does not approve, reject or pay claims: eligibility is decided automatically by the payout platform from the flight data and your policy record.",
+      "examples": [
+        "what is tripshield",
+        "who are you",
+        "can you approve my claim",
+        "can you pay me",
+        "do you decide my claim",
+        "are you a real person",
+        "what can tripshield do",
+        "can you process my payout",
+        "will you approve my claim",
+        "who decides my payout"
+      ]
+    },
+    "2.1": {
+      "answer": "A delay shorter than your plan's delay threshold is not covered. For example, a 150-minute delay is not covered under Basic (threshold 180 minutes) but is covered under Premium (threshold 120 minutes). Tell me your plan and the delay for an exact check.",
+      "examples": [
+        "is a short delay covered",
+        "my delay was only one hour",
+        "delay below the limit",
+        "small delays covered",
+        "what if the delay is less than the limit",
+        "30 minute delay covered",
+        "delay not long enough",
+        "is a minor delay covered",
+        "why is my short delay not covered",
+        "less than 2 hours delay",
+        "is a delay shorter than the threshold covered",
+        "delay under the threshold"
+      ]
+    },
+    "2.2": {
+      "answer": "No. A policy purchased on the same day as the flight, or after the flight date, is not covered: cover must be bought before the flight date. If you buy after your flight has departed, you cannot claim a payout for that flight.",
+      "examples": [
+        "can i buy after my flight",
+        "bought policy after flight",
+        "bought on the same day as flight",
+        "i bought my policy after the flight left can i claim",
+        "purchase on travel day",
+        "can i buy insurance at the airport",
+        "bought after departure",
+        "can i get cover after the delay happened",
+        "same day purchase covered",
+        "bought policy late"
+      ]
+    },
+    "2.3": {
+      "answer": "If the policy status is CANCELLED, or the policy is not ACTIVE on the flight date, no payout is made, even if the flight was delayed or cancelled.",
+      "examples": [
+        "my policy was cancelled will i get paid",
+        "inactive policy",
+        "policy not active",
+        "cancelled policy payout",
+        "does a cancelled policy pay",
+        "my policy expired",
+        "policy status cancelled",
+        "policy was not active on flight day",
+        "policy status cancelled but flight delayed",
+        "my policy shows cancelled"
+      ]
+    },
+    "2.4": {
+      "answer": "Only the single flight named on your policy is covered. Other flights, connecting flights, return flights, and flights booked after a rebooking are not covered unless they have their own policy.",
+      "examples": [
+        "i was rebooked onto another flight",
+        "is the new flight covered after rebooking",
+        "different flight not on policy",
+        "covered if i change my flight",
+        "flight not on my policy",
+        "i took a different flight",
+        "rebooked flight delayed",
+        "changed flight covered"
+      ]
+    },
+    "2.5": {
+      "answer": "A diverted flight is not treated as a cancellation. If the flight departed and was diverted to another airport, it is judged only on its recorded departure delay.",
+      "examples": [
+        "what if my flight is diverted",
+        "diverted flight covered",
+        "flight landed at another airport",
+        "diversion counts as cancellation",
+        "plane diverted",
+        "flight was diverted to another city",
+        "is diversion covered"
+      ]
+    },
+    "2.6": {
+      "answer": "This policy only pays the fixed amount for a qualifying delay or cancellation. It does not pay for lost or delayed baggage, hotel or meal costs, missed connections, medical costs, trip cancellation by you, visa refusal or any other personal loss.",
+      "examples": [
+        "will you pay for my hotel",
+        "are meals covered",
+        "lost baggage covered",
+        "missed connection covered",
+        "medical expenses covered",
+        "do you reimburse food",
+        "hotel stay during delay",
+        "luggage delayed",
+        "my bag was lost",
+        "visa rejected refund",
+        "i cancelled my trip myself",
+        "extra costs because of delay",
+        "taxi costs covered",
+        "accommodation costs"
+      ]
+    },
+    "2.7": {
+      "answer": "If no official flight record matches the flight on your policy, it can't be assessed automatically. It goes to manual review, and no automatic payout is made until the record is matched.",
+      "examples": [
+        "my flight record is missing",
+        "flight not found in records",
+        "what if you cannot find my flight",
+        "no record of my flight",
+        "manual review",
+        "flight details do not match",
+        "wrong flight number on policy"
+      ]
+    },
+    "2.8": {
+      "answer": "Only one payout is made per policy. If a payment is sent twice by mistake, the extra payment is recovered.",
+      "examples": [
+        "i got paid twice",
+        "duplicate payment",
+        "can i get two payouts",
+        "received payout two times",
+        "double payment",
+        "multiple payouts one policy",
+        "paid twice by mistake what happens"
+      ]
+    },
+    "3.1": {
+      "answer": "There is no claim form and no claim to file: payouts are automatic. You do not need to prove a financial loss or send any documents, bills, receipts or proof. After the flight date, the payout platform matches your policy to the official flight record and checks the eligibility rules.",
+      "examples": [
+        "how do i claim",
+        "do i need to file a claim",
+        "what documents do i need",
+        "do i need to send receipts",
+        "claim process",
+        "how to apply for payout",
+        "where do i submit my claim",
+        "is the payout automatic",
+        "do i have to do anything to get paid",
+        "proof required",
+        "claim form",
+        "where can i download the claim form",
+        "claim form download",
+        "do i have to show bills"
+      ]
+    },
+    "3.2": {
+      "answer": "An eligible payout is normally paid within 7 days after the flight date. If the flight record needs manual review, payment can take up to 30 days. Payout turnaround is measured as the number of days between the flight date and the paid date.",
+      "examples": [
+        "how long does payment take",
+        "when will i receive the money",
+        "how many days to get paid",
+        "how soon is the payout",
+        "payment timeline",
+        "when will i get my payout",
+        "how fast do you pay",
+        "how long to receive compensation",
+        "payout time",
+        "it has been 5 days where is my money",
+        "manual review how long will it take",
+        "how is payout turnaround measured",
+        "no money yet after manual review",
+        "turnaround time"
+      ]
+    },
+    "3.3": {
+      "answer": "Each plan pays a fixed amount set in US dollars: Basic 40 USD, Standard 60 USD, Premium 100 USD. Once the threshold is met, the amount does not depend on the length of the delay, and it does not depend on the premium paid.",
+      "examples": [
+        "how much will i get",
+        "payout amount",
+        "how much does each plan pay",
+        "how much money do i get for a delay",
+        "what is the compensation amount",
+        "fixed amount per plan",
+        "how much is the payout for premium",
+        "basic plan payout amount",
+        "standard plan how much money"
+      ]
+    },
+    "3.4": {
+      "answer": "You're paid in your policy's currency: USD, EUR or INR. The fixed USD amount is converted at the exchange rate for the flight date. If your policy currency is missing from our records, you're paid in USD.",
+      "examples": [
+        "which currency will i be paid in",
+        "can i get paid in rupees",
+        "payout in euros",
+        "will i get inr",
+        "currency of payout",
+        "i paid in euros what currency is my payout",
+        "do you pay in dollars",
+        "payout currency",
+        "paid in indian rupees"
+      ]
+    },
+    "3.5": {
+      "answer": "We keep a daily exchange rate for USD, EUR and INR. Your payout is converted into your policy currency at the rate for the flight date. For internal reporting, all premiums and payouts are also converted to INR; this reporting conversion does not change the amount you receive.",
+      "examples": [
+        "how are payouts converted",
+        "which exchange rate do you use",
+        "conversion to inr",
+        "exchange rate used",
+        "how do you convert currency",
+        "rate for conversion",
+        "reporting in inr"
+      ]
+    },
+    "3.6": {
+      "answer": "The payout is sent to the original payment method you used to buy the policy.",
+      "examples": [
+        "where will the money be sent",
+        "how will i receive the payout",
+        "which account do you pay into",
+        "payout to my bank account",
+        "can you send it to a different card",
+        "where does the payout go",
+        "payment method for payout",
+        "do you pay to my card",
+        "payout to a different bank account",
+        "can i change the account for payout"
+      ]
+    },
+    "3.7": {
+      "answer": "Each payout has a status; PAID means the money was sent. If an eligible policy hasn't been paid after 30 days, contact customer support with your policy ID. You can also give me your policy ID to check its recorded result.",
+      "examples": [
+        "what is my payment status",
+        "how do i check if i was paid",
+        "payout status",
+        "i have not received my money",
+        "not paid after 30 days",
+        "payment pending",
+        "check claim status",
+        "status of my payout",
+        "where is my payment"
+      ]
+    },
+    "4.1": {
+      "answer": "The rule in force on your purchase date applies. On 10 January 2015 the Standard threshold changed from 180 minutes (3 hours) to 120 minutes (2 hours). A Standard policy bought before 10 January 2015 keeps the 180-minute threshold; one bought on or after that date uses the 120-minute threshold.",
+      "examples": [
+        "does the plan change if i bought before the rule changed",
+        "which rule applies to me",
+        "rule change standard plan",
+        "old rules or new rules",
+        "my policy was bought before the change",
+        "plan terms changed after i bought",
+        "does the new limit apply to my old policy",
+        "when did the standard plan change",
+        "which threshold applies to me",
+        "bought standard before the rule change"
+      ]
+    },
+    "4.2": {
+      "answer": "Basic pays 40 USD for a delay of at least 180 minutes (3 hours). Standard pays 60 USD for at least 180 minutes, or 120 minutes (2 hours) if bought from 10 January 2015. Premium pays 100 USD for at least 120 minutes. All three plans pay their full amount for a cancelled flight.",
+      "examples": [
+        "which plan should i choose",
+        "compare the plans",
+        "difference between basic standard and premium",
+        "which plan is best",
+        "plans available",
+        "what plans do you have",
+        "premium vs basic",
+        "is premium worth it",
+        "tell me about the plans"
+      ]
+    },
+    "4.3": {
+      "answer": "You can buy cover any time before the flight date. Cover bought on the day of the flight or later is not valid for a payout.",
+      "examples": [
+        "can i buy at the last minute",
+        "how late can i buy cover",
+        "last minute purchase",
+        "can i buy the day before",
+        "latest time to buy policy",
+        "buy just before flight",
+        "when should i buy"
+      ]
+    },
+    "4.4": {
+      "answer": "Yes, you can cancel your policy. A cancelled policy has status CANCELLED and is no longer eligible for any payout, even if the flight is delayed later. Premium refunds are not covered in our policy documents, so please contact customer support about a refund.",
+      "examples": [
+        "can i cancel my policy",
+        "how to cancel my insurance",
+        "cancel my cover",
+        "i want to cancel the policy",
+        "refund if i cancel my policy",
+        "stop my policy",
+        "terminate policy",
+        "if i cancel my policy will i still get paid",
+        "cancelled my policy and flight delayed later"
+      ]
+    },
+    "4.5": {
+      "answer": "Give me your policy ID (for example POL00048) and I'll show the recorded result and the reason: eligible and paid, not eligible because the delay was below the threshold, or not eligible because the policy was bought after the flight. Without the ID, customer support can find it for you.",
+      "examples": [
+        "how do i check my payout result",
+        "was my claim approved",
+        "check my policy result",
+        "why was i not paid",
+        "check my payout",
+        "did my policy pay out",
+        "see my result",
+        "track my claim",
+        "where can i see whether i was eligible",
+        "i do not have my policy number",
+        "check eligibility without policy id"
+      ]
+    },
+    "4.7": {
+      "answer": "No. Once the delay meets your plan's limit, the fixed plan amount is paid. A 3-hour delay and a 6-hour delay get the same payout on the same plan.",
+      "examples": [
+        "does a longer delay pay more",
+        "more money for longer delay",
+        "will i get more if the delay is 6 hours",
+        "is the payout bigger for longer delays",
+        "does payout increase with delay",
+        "extra money for very long delay",
+        "6 hours delay more money than 3 hours",
+        "longer delay bigger payout"
+      ]
+    }
+  },
+  "intents": {
+    "coverage_overview": [
+      "am i covered",
+      "will my flight delay be covered",
+      "what does my policy cover",
+      "how does it work",
+      "will i get paid",
+      "do i get money",
+      "what am i covered for",
+      "is my flight covered",
+      "will the policy cover me",
+      "what is covered",
+      "how does this work",
+      "how this insurance works",
+      "i do not understand how it works",
+      "what do i actually get with tripshield",
+      "what do i get"
+    ],
+    "exclusions_overview": [
+      "what is not covered",
+      "exclusions",
+      "what is excluded",
+      "list of exclusions",
+      "what does the policy not cover",
+      "when will you not pay",
+      "what are the exceptions",
+      "what won't you pay for",
+      "in which cases do i not get money",
+      "when will i not be paid",
+      "anything excluded",
+      "list of exclusions please",
+      "give me all the catches",
+      "the fine print",
+      "every situation where you will not pay out",
+      "when do you not pay"
+    ],
+    "plan_info": [
+      "what plans are there",
+      "list the plans",
+      "plan details",
+      "how much does each plan pay",
+      "plan limits",
+      "what is the payout for each plan"
+    ],
+    "smalltalk": [
+      "hi",
+      "hello",
+      "hey",
+      "good morning",
+      "thanks",
+      "thank you",
+      "ok",
+      "okay",
+      "bye",
+      "goodbye",
+      "who are you",
+      "what can you do",
+      "help",
+      "how are you",
+      "nice",
+      "great",
+      "cool"
+    ],
+    "out_of_scope": [
+      "can i get a discount",
+      "is there a family discount",
+      "how much does the premium plan cost",
+      "price of the policy",
+      "what is the premium amount for basic",
+      "baggage allowance",
+      "how many bags can i carry",
+      "cabin luggage weight limit",
+      "can you rebook me",
+      "change my flight booking",
+      "book a flight for me",
+      "cancel my flight ticket",
+      "refund my air ticket",
+      "seat selection",
+      "upgrade my seat",
+      "check in online",
+      "what is the weather tomorrow",
+      "flight status today",
+      "tell me a joke",
+      "who won the cricket match",
+      "what is the capital of india",
+      "recommend a hotel",
+      "visa requirements for usa",
+      "airport lounge access",
+      "meal on board",
+      "is wifi available on the flight",
+      "do you sell travel insurance for health",
+      "car rental",
+      "how to reach the airport",
+      "promo code",
+      "discount code",
+      "coupon",
+      "pnr status",
+      "check my pnr",
+      "ticket refund from airline",
+      "how do i rebook my flight",
+      "change my seat",
+      "book a hotel",
+      "price of the plan",
+      "how much is the premium",
+      "cricket score",
+      "weather forecast this weekend",
+      "what is the weather in paris",
+      "do i need a visa",
+      "visa for the uk",
+      "which stocks should i buy",
+      "investment advice",
+      "get my ticket money back from the airline",
+      "what time is it",
+      "translate this",
+      "news today"
+    ]
+  },
+  "strong_phrases": {
+    "1.2": [
+      "no matter what",
+      "more to it",
+      "all the (conditions|rules)",
+      "what (are the )?conditions"
+    ],
+    "1.5": [
+      "\\bletters? a,? b,? (and )?c\\b",
+      "\\ba,? b,? (and |or )?c\\b.*(mean|cancel)",
+      "cancellation (reason )?codes?",
+      "codes? .*cancel"
+    ],
+    "1.6": [
+      "flight key"
+    ],
+    "2.5": [
+      "\\bdivert"
+    ],
+    "2.8": [
+      "\\b(2|two) payouts?\\b",
+      "paid twice",
+      "twice",
+      "double (payment|payout)",
+      "duplicate"
+    ],
+    "3.1": [
+      "boarding pass",
+      "upload",
+      "\\bproof\\b",
+      "\\bbills?\\b",
+      "receipts?"
+    ],
+    "3.2": [
+      "manual review.*(long|normal|weeks?|days?|wait|panic)",
+      "(long|normal|weeks?|days?|wait).*manual review",
+      "turnaround"
+    ],
+    "3.3": [
+      "premium (i )?paid",
+      "bigger premium",
+      "higher premium",
+      "more premium"
+    ],
+    "3.7": [
+      "\\bpaid status\\b",
+      "status .*\\bpaid\\b",
+      "\\b(payment|payout) status\\b",
+      "(\\d+|thirty|forty|fifty) days.*(not|nothing|no).*(paid|money|received)",
+      "not (been )?(paid|received).*(\\d+|thirty) days"
+    ],
+    "4.1": [
+      "rule change",
+      "rules? changed",
+      "before the change"
+    ],
+    "4.4": [
+      "cancel\\w* (my )?(tripshield )?(policy|cover|insurance)"
+    ],
+    "4.5": [
+      "reason .*(rejected|not paid|declined|denied)",
+      "why .*(rejected|denied|declined)",
+      "(rejected|denied) .*reason"
+    ],
+    "4.7": [
+      "more than the normal",
+      "(longer|bigger|very long|\\d+ hours?) .*(more money|pay more|extra)",
+      "(more|extra) .*for (a )?longer"
+    ],
+    "4.6": [
+      "live data",
+      "real.?time data",
+      "what (flight )?data do you use",
+      "is (it|your data|the data) live",
+      "predict (delays|future)"
+    ],
+    "3.5": [
+      "\\breports?\\b",
+      "reporting"
+    ]
+  }
+}
