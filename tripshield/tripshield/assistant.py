@@ -115,7 +115,41 @@ PRICE_RE = re.compile(r"\b(price|pricing|how much (?:do|does|will|is) (?:it|the 
                       r"tripshield|this insurance) cost|(?:policy|plan|insurance|cover|tripshield) cost|"
                       r"cost of (?:the |a )?(?:policy|plan|insurance|cover)|premium (?:amount|price|cost)\b|"
                       r"the premium (?:for|of)\b|how much is the premium\b|discount|coupon|promo)", re.I)
-EXACT_ROUTES = {"policy_lookup", "flight_lookup", "live_flight", "live_status", "currency", "airline_lookup",
+# "which policy did I take?": we cannot know who is asking, so ask for the policy ID
+MY_POLICY_RE = re.compile(
+    r"\b(?:which|what)\s+(?:is\s+)?(?:policy|plan|cover|insurance)\s+(?:did i|have i|do i have|am i|i (?:took|have|bought))\b"
+    r"|\b(?:which|what)\s+(?:is|was)\s+my\s+(?:policy|plan)\b"
+    r"|^(?:please\s+)?(?:show|check|find|see|view|tell me)\s+(?:me\s+)?(?:about\s+)?my\s+(?:policy|plan)(?:\s+(?:details?|status|number|id))?\W*$"
+    r"|^(?:what(?:'s| is)\s+)?my\s+(?:policy|plan)(?:\s+(?:details?|status|number|id))?\W*$", re.I)
+PAY_TIME_RE = re.compile(r"^when\s+(?:will|do|would|can)\s+(?:i|we)\s+(?:get|receive)\s+(?:paid|(?:my|the)\s+(?:money|payout|payment))\W*$", re.I)
+ASK_ID = ("I can't tell which policy you bought from this chat alone. Please type your policy ID "
+          "(for example POL00048). It is on your confirmation email, and I'll show the plan and payout status.")
+# common questions the rules used to get wrong: (pattern, section to cite, direct answer)
+FAQ = [(re.compile(rx, re.I), sec, text) for rx, sec, text in [
+    (r"^(what is|tell me about|explain) (this|the|your|tripshield)( flight delay)? (insurance|cover|policy)\W*$", "1.1",
+     "TripShield Flight Delay Cover pays a fixed amount if your covered flight is cancelled, or delayed by at least your plan's limit. You don't need to prove a loss or send receipts."),
+    (r"^am i (covered|eligible)( (under|by|for) (the|my|this) (policy|plan|cover|insurance|payout))?\W*$", "1.2",
+     "You qualify if your policy was active, you bought it before the flight date, and the flight was cancelled or its departure delay reached your plan's limit. To check your own, type your policy ID (for example POL00048)."),
+    (r"^how (do|can) (i|we) (claim|file a claim|apply for (a |the )?(payout|claim))\W*$", "3.1",
+     "You don't need to claim. Payouts are automatic, with no forms or documents: your policy is matched to the official flight record after the flight date."),
+    (r"\bcancel\w*\b.*\b(weather|storm|fog|strikes?|air traffic)\b|\b(weather|storm|fog|strikes?|air traffic)\b.*\bcancel(led|lation|ed|ation)\b", "1.5",
+     "Yes. A cancelled flight is covered under every plan, whatever the reason, including weather or a strike. Your policy must be active and bought before the flight date."),
+    (r"\b(weather|storm|fog|rain|snow|strikes?|air traffic)\b.*\b(cover\w*|delay\w*|cancel\w*|paid|payout)\b|\b(cover\w*|delay\w*|cancel\w*)\b.*\b(weather|storm|fog|strikes?|air traffic)\b|^(what about )?(weather|strikes?)\W*$", "1.4",
+     "Yes. The cause of a delay doesn't matter: weather, airline, air traffic or any other reason is covered the same way. Your departure delay still has to reach your plan's limit. Cancellations are covered too, including for weather or a strike."),
+    (r"^how much (will|do|would|can) (i|we) (get|receive|be paid)\W*$", "3.3",
+     "It depends on your plan: Basic pays 40 USD, Standard 60 USD and Premium 100 USD."),
+    (r"^(what is|what's|tell me about|explain) (the )?(basic|standard|premium) plan\W*$", "1.3", ""),
+    (r"^why (was|am|have|did) i (not |n't )?(been )?(paid|get paid|receive)|^why (wasn't|haven't|didn't) i", "1.2",
+     "Please type your policy ID (for example POL00048) so I can check. Common reasons: the delay was below your plan's limit, the policy was cancelled, or it was bought on or after the flight date."),
+    (r"\b(contact|call|email|phone number|helpline)\b.*\b(support|you|customer)\b|\b(customer care|support number|helpline)\b", "3.7",
+     "Our policy documents don't list a phone number or email. If an eligible payout hasn't arrived after 30 days, contact customer support with your policy ID."),
+    (r"^(my )?flight (is|was|got) (late|delayed)\W*$", "1.3",
+     "Sorry about the delay. How late did it depart, and which plan do you have? For example: \"Standard plan, 2 hours 30 minutes\"."),
+]]
+PLAN_TEXT = {"basic": "The Basic plan pays 40 USD when your departure delay is 3 hours or more, or the flight is cancelled.",
+             "standard": "The Standard plan pays 60 USD when your departure delay reaches its limit: 2 hours if bought from 10 January 2015, 3 hours if bought earlier. Cancellations are covered too.",
+             "premium": "The Premium plan pays 100 USD when your departure delay is 2 hours or more, or the flight is cancelled."}
+EXACT_ROUTES = {"my_policy", "policy_lookup", "flight_lookup", "live_flight", "live_status", "currency", "airline_lookup",
                 "delay_insights", "delay_check", "out_of_scope", "smalltalk"}
 KNOWLEDGE_MIN = 0.34
 PHRASING_MIN = 0.3           # the question's wording must resemble a known way of asking          # below this combined score, decline rather than guess
@@ -137,6 +171,18 @@ class TripShield:
     def ask(self, question: str, history: Optional[List[str]] = None) -> Dict:
         """history = the customer's earlier questions in this chat, oldest first."""
         q = question.strip()
+        if MY_POLICY_RE.search(q) and not POLICY_RE.search(q):
+            return self._out("my_policy", ASK_ID, [])
+        fixed = self.matcher.correct(q) if q else q
+        if not POLICY_RE.search(fixed) and parse_delay_minutes(fixed) is None:
+            for rx, sec, text in FAQ:
+                if rx.search(fixed):
+                    plan = self._plan_in(fixed)
+                    return self._out("policy_qa", text or PLAN_TEXT[plan.lower()],
+                                     self._cite(self.section_chunk[f"section:{sec}"].chunk_id))
+        if PAY_TIME_RE.search(q):
+            q = "How long does payment take?"
+            history = None
         if history and self._is_follow_up(q):
             # "will I get it?", "what about Premium?" -> read together with the last full question
             base = next((h for h in reversed(history) if h.strip() and not self._is_follow_up(h)), None)
